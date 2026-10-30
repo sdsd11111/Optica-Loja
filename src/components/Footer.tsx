@@ -41,7 +41,7 @@ export function Footer() {
             {/* Oculto solo en móvil vía CSS para no repetir con el logo */}
             <h3 className="ftr__brand-title">ÓPTICA LOJA</h3>
             <p className="ftr__tag">
-              {site.tagline}. Salud visual integral, lunas alemanas ZEISS y atención de vanguardia en Loja.
+              Más de 25 años cuidando la salud visual en Loja. {site.tagline}
             </p>
           </div>
 
@@ -153,8 +153,8 @@ export function Footer() {
         <div className="ftr__col-center">
           <div className="ftr__logo-stage">
             <img
-              src="/Logo-svg.svg"
-              alt="Óptica Loja - ¡Lo mejor para tus ojos!"
+              src="/logo-optica-blanco.png"
+              alt="Óptica Loja – ¡Lo mejor para tus ojos!"
               className="ftr__main-logo"
             />
           </div>

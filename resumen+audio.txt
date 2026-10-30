@@ -1,0 +1,418 @@
+"# Correcciones y lineamientos para la página de Óptica Loja
+
+## 1. Objetivo general
+
+La página debe presentar a **Óptica Loja** como una óptica y centro de atención visual/oftalmológica local, con una imagen más corporativa, limpia y profesional. Debe informar claramente los servicios, facilitar el contacto y dejar preparada la base para futuras funciones de agendamiento, automatización y venta en línea.
+
+La prioridad actual es terminar la página institucional con los cambios de contenido, estructura, imágenes y enlaces. Las funciones avanzadas —agendamiento automático, pagos, bot de WhatsApp, CRM y tienda en línea— deben tratarse como proyectos o módulos adicionales, no como parte de la entrega básica actual.
+
+---
+
+## 2. Cambios prioritarios para la versión actual
+
+### 2.1. Identidad visual y fotografías
+
+- Reemplazar las fotografías actuales que corresponden a **Lomas Visión** o a una fachada anterior.
+
+- Usar fotografías actuales de **Óptica Loja**, especialmente de la óptica ubicada en la **10 de Agosto**.
+
+- Actualizar la fachada, el rótulo, los colores y cualquier imagen que ya no represente al negocio.
+
+- Colocar el logo de **Óptica Loja** más grande, con una presencia más corporativa y en mayor definición.
+
+- Mantener una línea gráfica coherente; la identidad visual todavía está en proceso de definirse.
+
+- En la página de inicio debe haber una imagen principal grande y limpia en el hero. La idea es que funcione como un “gancho” visual que capte la atención desde el primer momento.
+
+- Evitar elementos que interrumpan la navegación, como publicidades o componentes que aparezcan constantemente y hagan que la página se sienta cargada.
+
+### 2.2. Hero y mensaje principal de la página de inicio
+
+La marca **Óptica Loja** debe tener mayor protagonismo en la primera pantalla. El mensaje debe comunicar de forma directa los servicios principales, por ejemplo:
+
+- Exámenes visuales.
+
+- Atención oftalmológica.
+
+- Lentes y soluciones ópticas.
+
+- Diagnóstico y tratamiento de enfermedades oculares.
+
+La página debe orientar rápidamente al visitante hacia los servicios o hacia el contacto por WhatsApp, sin saturar la primera pantalla con demasiado texto.
+
+### 2.3. Organización de servicios
+
+Los servicios deben mostrarse de manera clara y ordenada. Cada servicio o categoría debe llevar a su propia página o sección informativa.
+
+#### A. Exámenes y diagnóstico oftalmológico
+
+Crear una categoría específica para los exámenes y procedimientos de diagnóstico, detallando —según el inventario final que entregue el cliente— servicios como:
+
+- Examen visual completo.
+
+- OCT.
+
+- Pentacam.
+
+- Topografía corneal.
+
+- Otros exámenes, estudios o procedimientos relacionados con el ojo.
+
+La conversación también sugiere que debe incorporarse el contenido de **diagnóstico y tratamiento de**:
+
+- Queratocono —la palabra mencionada como “geratocono” probablemente se refiere a queratocono—.
+
+- Glaucoma.
+
+- Catarata.
+
+- Enfermedades o afecciones de retina.
+
+El énfasis comercial y de posicionamiento debe estar en que el diagnóstico, los exámenes y los tratamientos oftalmológicos son una fortaleza de Óptica Loja.
+
+#### B. Consulta y atención oftalmológica
+
+Separar la consulta y la atención profesional de la categoría de exámenes. Esta sección puede incluir:
+
+- Consulta oftalmológica.
+
+- Medición o valoración visual.
+
+- Atención clínica.
+
+- Cirugía ocular, si corresponde y si el servicio se ofrece directamente o mediante profesionales asociados.
+
+- Terapias y seguimiento.
+
+Se pidió evitar el término “atención oftalmológica directa” si no corresponde; usar una denominación más clara como **Atención oftalmológica**, **Consulta oftalmológica** o la que confirme el cliente.
+
+#### C. Terapia visual
+
+Incluir una categoría propia de terapia visual con sus dos líneas principales:
+
+- Estrabismo.
+
+- Ambliopía, explicando entre paréntesis que también se conoce como “ojo vago”.
+
+#### D. Lentes y laboratorio óptico
+
+Crear una categoría que reúna los productos y servicios ópticos, incluyendo:
+
+- Lentes.
+
+- Lunas.
+
+- Fabricación o adaptación de lentes en el laboratorio óptico.
+
+- Lentes para control de miopía.
+
+- Prótesis oculares.
+
+- Líquidos y productos relacionados, si forman parte del catálogo.
+
+#### E. Lentes de contacto
+
+Incluir una sección independiente de lentes de contacto. Debe explicar los tipos de lentes de contacto que se manejan y permitir que el visitante encuentre fácilmente esta categoría mediante búsquedas como “lentes de contacto”.
+
+#### F. Productos ópticos
+
+Solicitar al cliente el listado completo de productos y servicios, idealmente en Excel, para organizarlo por categorías. No necesariamente se requiere un inventario con cantidades; por ahora se necesita una **categorización clara** de lo que venden y ofrecen.
+
+---
+
+## 3. Contenido y posicionamiento
+
+- La página debe informar más que las páginas de cadenas comerciales, sin perder una presentación visual limpia.
+
+- El contenido debe orientarse al posicionamiento en buscadores, especialmente para búsquedas locales y relacionadas con salud visual.
+
+- Considerar palabras clave como:
+  - Óptica Loja.
+  - Examen visual en Loja.
+  - Oftalmología en Loja.
+  - Ojos rojos.
+  - Lentes.
+  - Lentes de contacto.
+  - Queratocono.
+  - Glaucoma.
+  - Catarata.
+  - Retina.
+
+- No llenar la página de inicio con bloques extensos de texto. La información más detallada debe ir en páginas o secciones específicas de cada servicio.
+
+### Blog
+
+El blog es una fase posterior, pero se considera importante para mejorar el posicionamiento. Debería permitir que el cliente publique artículos sin tocar código, agregando texto, imágenes y actualizaciones desde un panel sencillo.
+
+---
+
+## 4. Contacto, redes y ubicación
+
+- Mantener un contacto visible y directo por WhatsApp.
+
+- Incluir enlaces directos a:
+  - Instagram.
+  - Facebook.
+  - Google.
+  - TikTok.
+
+- Falta agregar o corregir el enlace de TikTok.
+
+- En la sección de dirección, incluir un croquis o mapa de ubicación.
+
+- Revisar que el enlace de Google lleve al perfil correcto de Óptica Loja.
+
+- La sección de testimonios puede existir, pero el botón de calificación no debe enviar necesariamente de forma agresiva o automática a publicar una reseña. La decisión expresada fue dejarlo de forma más discreta y dirigir al usuario al perfil de Google.
+
+---
+
+## 5. Preguntas frecuentes y testimonios
+
+- Ordenar y mejorar las preguntas frecuentes tomando como referencia la forma en que las presentan cadenas como GMO y Óptica Los Andes.
+
+- Revisar que las preguntas respondan dudas reales de pacientes y clientes, por ejemplo:
+  - Qué incluye un examen visual completo.
+  - Qué tipos de lentes de contacto existen.
+  - Qué servicios de diagnóstico se realizan.
+  - Cómo solicitar una consulta.
+  - Dónde está ubicada la óptica.
+
+- Mantener una sección de testimonios si hay material disponible.
+
+- Para las reseñas, dirigir al perfil de Google de Óptica Loja, sin forzar al visitante a publicar una calificación inmediata.
+
+---
+
+## 6. Información que debe enviar el cliente
+
+Para poder aplicar los cambios sin nuevas rondas desordenadas, pedir y consolidar estos materiales:
+
+1. Fotografías actuales de la fachada y del interior de Óptica Loja, especialmente de la sede de la 10 de Agosto.
+
+1. Logo actualizado en la mejor resolución disponible.
+
+1. Colores o lineamientos de identidad visual, si ya están definidos.
+
+1. Listado en Excel de todos los servicios, productos y categorías.
+
+1. Detalle de lo que incluye el examen visual completo.
+
+1. Lista confirmada de exámenes diagnósticos: OCT, Pentacam, topografía y otros.
+
+1. Información confirmada sobre diagnóstico y tratamiento de queratocono, glaucoma, catarata y retina.
+
+1. Currículum resumido de la doctora.
+
+1. Currículum o perfil profesional de Víctor, si corresponde incluirlo.
+
+1. Enlaces correctos de Instagram, Facebook, Google y TikTok.
+
+1. Dirección exacta y ubicación para el croquis o mapa.
+
+1. Textos, imágenes o videos que deban utilizarse en la sección de testimonios.
+
+El cliente indicó que compartirá la página con su familia para recibir una opinión consolidada. Conviene esperar ese feedback agrupado para hacer una sola ronda de cambios y evitar solicitudes contradictorias de varias personas.
+
+---
+
+## 7. Funcionalidades mencionadas como fases posteriores
+
+Estas ideas fueron consideradas viables, pero no forman parte de la corrección inmediata de la página institucional:
+
+### Agendamiento profesional
+
+- Agenda conectada al calendario.
+
+- Disponibilidad de horarios en tiempo real.
+
+- Selección de fecha y hora por parte del paciente.
+
+- Confirmación automática de la cita.
+
+- Posible conexión con un enlace de pago.
+
+### Bot de WhatsApp
+
+- Responder consultas fuera del horario de atención.
+
+- Orientar al paciente según lo que busca.
+
+- Agendar citas automáticamente.
+
+- Evitar perder contactos que escriben por la noche o cuando el equipo no puede responder.
+
+### CRM y fidelización
+
+- Registrar los datos y las consultas de cada paciente.
+
+- Dar seguimiento posterior a la atención.
+
+- Enviar recordatorios o mensajes de seguimiento, por ejemplo, para revisar el estado de los lentes después de algunos meses.
+
+### Tienda o comercio electrónico
+
+- Crear páginas individuales de productos.
+
+- Permitir compras directamente desde la web.
+
+- Organizar productos por categorías.
+
+- Integrar el pago con Payphone u otra plataforma.
+
+### Blog autoadministrable
+
+- Crear y publicar artículos sin editar código.
+
+- Subir imágenes y actualizar contenidos.
+
+- Usar el blog como apoyo para SEO y posicionamiento local.
+
+Todos estos puntos deben presupuestarse y explicarse como módulos o proyectos adicionales para no confundirlos con la página básica actualmente contratada.
+
+---
+
+## 8. Prioridad sugerida para Abel
+
+### Prioridad 1 — Aplicar ahora
+
+1. Sustituir fotos antiguas por fotos reales de Óptica Loja.
+
+1. Dar mayor tamaño y protagonismo al logo y nombre Óptica Loja.
+
+1. Rediseñar o limpiar el hero con una imagen principal atractiva.
+
+1. Reorganizar los servicios en categorías claras.
+
+1. Crear o completar las secciones de exámenes, diagnóstico, consulta, terapia visual, lentes, lentes de contacto y productos ópticos.
+
+1. Incorporar el enfoque de diagnóstico, exámenes y tratamientos de queratocono, glaucoma, catarata y retina, previa confirmación del alcance exacto.
+
+1. Corregir enlaces de redes sociales, especialmente TikTok.
+
+1. Añadir mapa o croquis de ubicación.
+
+1. Ordenar preguntas frecuentes.
+
+1. Revisar el enlace al perfil de Google y manejar las reseñas de forma discreta.
+
+### Prioridad 2 — Aplicar cuando llegue la información del cliente
+
+1. Cargar el listado de servicios y productos desde el Excel.
+
+1. Completar el detalle del examen visual.
+
+1. Cargar currículums y perfiles profesionales.
+
+1. Reemplazar o complementar fotografías con material actualizado.
+
+1. Ajustar textos SEO y preguntas frecuentes.
+
+### Prioridad 3 — Cotizar por separado
+
+1. Blog autoadministrable.
+
+1. Agendamiento conectado al calendario.
+
+1. Pagos en línea.
+
+1. Bot de WhatsApp.
+
+1. CRM y automatización de seguimiento.
+
+1. Tienda en línea o e-commerce.
+
+---
+
+## 9. Mensaje breve para enviar a Abel
+
+> Abel, el cliente pide actualizar la página para que represente realmente a Óptica Loja y no a la imagen anterior de Lomas Visión. Hay que reemplazar las fotos, hacer más grande y corporativo el logo, colocar una imagen principal limpia y reorganizar los servicios.La estructura sugerida es: exámenes y diagnóstico oftalmológico; consulta y atención oftalmológica; terapia visual —estrabismo y ambliopía—; lentes y laboratorio óptico; lentes de contacto; y productos ópticos como lunas, prótesis oculares, líquidos y lentes para control de miopía.También quieren destacar diagnóstico, exámenes y tratamientos de queratocono, glaucoma, catarata y retina. La palabra “geratocono” de la grabación probablemente corresponde a “queratocono”, pero conviene confirmarla con el cliente antes de publicar.Hay que corregir los enlaces de redes —incluido TikTok—, añadir mapa de ubicación, ordenar las preguntas frecuentes, revisar el enlace al perfil de Google y mantener una sección de testimonios/reseñas sin forzar la publicación directa.El agendamiento automático, pagos, bot de WhatsApp, CRM, blog y tienda en línea se conversaron como fases posteriores y deben manejarse como módulos adicionales, no como parte de estas correcciones inmediatas."
+"Ya. Entonces, en la home lo que haríamos es ponerle una fachada de la óptica Loja. Mira, de Lomas Visión sí teníamos así antes, pero esta fachada ya no es, ya cambiamos el rótulo, los colores, todo. Entonces, ya es fotos más bien ya no ya no van. Esto es de Lomas Visión, por ejemplo. Esto sí es óptica loja. Mm.
+Ya, eso como referencia. Y dentro de esto necesitamos poner, por ejemplo, óptica log. Hacemos examen visual, lentes de Exacto. Te le anoto en un ojito.
+Sí, eso exactamente. Eso es lo que vamos haciendo aquíito. Se meas Nuestra idea principal aquí es como primer recomendación Óptica Loja. más grande y una foto
+en la
+en la cama, en el hero.
+Exacto. Antes de agendar la cita por WhatsApp, no sé si podemos o de una agendar, no sé cómo será, tú me recomiendas. Aquí tenemos los servicios aquí. Claro, ahí te mandé justo una introducción que le hice como una historia de todo lo que veníamos haciendo.
+Y aquí dentro de los estos son las los servicios No, cierto.
+Entonces, lo que primero que hacemos son exámenes visuales. Atencióntalmológica directa, no le pongamos, pongámosle atención. Aquí están los servicios. Cada uno de estos va a llevar a la página de eso.
+Exactamente. Entonces, dentro de otra rama que tenemos es terapia visual. Otra, lentes de contacto. Entonces, dentro de terapia visual manejamos dos líneas, lo que es estrabismo,
+y ambliopía, ojo, lo que se conoce como el ojo vago. Ya. Dentro de oftalmología tenemos dos líneas igual, clínica y cirugía ocular. Y dentro de exámenes visuales, pues hacemos un examen visual completo, que fuera bueno detallar qué hacemos en el examen visual.
+Buenazo. Con un papelito de tu examen, me pas Ya. Lentes de contacto. Ahora laboratorio óptico sería el otro que hacemos lentes, vendemos lunas y hacemos, ¿cómo se llama? Lo que es el tema de prótesis oculares. Perdón, me paso para acá. Técnica óptica familiar. Estas fotos, como te digo, hay que poner otras un poquito más de aquí de La óptica de la 10 de agosto. Esos
+de la 10 de agosto. M. Ya. Y te pase el currículum. Te voy a pasar el de la vez. Es expresadísimo ese currículum. Porfa, Alison, usted me había reenviado una vez un currículum de la doctora. Pásemelo otra vez por Ya no tengo el chat. Y Y si tal vez tienen currículum de Víctor también envíen mejor. A ver, ¿qué más nos falta? Verás hay que fijarnos en las páginas, por ejemplo, que tiene Óptica Losandes GMO, que son las más grandes. Vamos a ver cómo tienen ellos.com. Entonces, mira, igual estas son así s No están así cargadas de texto.
+Quiero esto, pero para Óptica Loja. Aquí están enfocados mucho más en el tema de marketing y ventas, que sería lo ideal llegar a tener nosotros ahí oftalmología, 50, pum, y que te agende directamente la cita,
+que eso es lo que yo quisiera hacer.
+Ya.
+Ahora, como todavía no tenemos eso y me dices que es como que algo adicional, no pasa nada, que quede así mismo detallado. Una imagen más limpia de la página. los servicios que hacemos en inicio. Esto por ejemplo estorba esas publicidades que están cada rato saliendo.
+Mira, no tienen nada más que ya se van directo a la venta, pero nosotros sí tenemos que informar un poquito más.
+CL porque aquí estoy preguntándole a al posicionamiento.
+Mm. Exactamente. Entonces, no es esto, pero tienen salud visual. Vemos que tienen salud visual. Entonces, mira, aquí esto es la parte de lentes. Entonces, En la parte de lente que te hablaba de laboratorio óptico en los andes tenemos todo esto más size obviamente me dar una captura.
+Sí, estoy en lentes. Eso es otra cosa que va en lentes. Son lentes para control de miopía. Este, eso también hay que hacer. Entonces, preguntas frecuentes, los contactos, obviamente. Déjame ver qué más tienen óptica los antes. ¿Sabes? Se han vuelto muy comerciales estos manos. De pronto veamos el GMO. Mira, igual molesta, ¿no? No fluye la página bonita. Pero a lo que empiezas, tú ves de una imagen grande
+o así un carruselm
+imagen grande. Esto se llama el gancho que atrape.
+Mm.
+Un gancho necesitamos para que coja la página. Algo impresionante de óptica. Entonces, aquí están con lo que hacen. Mira, ellos también ya tienen esto. Es la tendencia ahorita.
+Mm.
+Que ya el cliente de una
+Sí. Sí. No, no tiene tiempo.
+Exacto. Entonces, mira, recién llegados y aquí casi que le mete Acá el tema de lentes de contacto. Igual fijémonos en esto de lentes de contacto. Aquí hay los tipos de lentes de contacto.
+Entonces eso también iría de GMO. Otra cosa que hacemos, por ejemplo, podemos hacer un un sitio para testimonios. Creo que sí le vi.
+Sí, claro.
+Para los testimonios. Y vamos a ver aquí. A ver. C A.
+Verás, voy a compartir esta página con el grupo de la familia
+para que todos opinen y si un cambio más para no estar haciendo cambio sino en una sola todito.
+Si no aquí créeme que uno dice una cosa, el otro otra y así pasa el tiempo y no hacemos nada. Entonces mejor Aquí sería bueno el celular y las redes sociales. Un enlace directo.
+Así está.
+A Instagram.
+Ahí está.
+Esto a ver.
+Ah, ya. Instagram, Facebook, Google y TikTok.
+Enlace TikTok. Falta falta enlace TikTok. Aquí fuera en dirección un croquis. Este igual el logo de Óptica Loja, siempre más grande, más corporativo. y más definición.
+Ahorita está, es que como todavía no tenemos la línea gráfica.
+Sí, exactamente, ya ha reciendo de una vez. Eso, esto sí les puesto preguntas frecuentes, pero esto hay que ordenarle un poquito más igual en base a la a los las grandes cadenas GMO y óptica los antes.
+En base a ellos vamos haciéndoles el lling.
+Mira esta parte, ahí están los estos
+y también te le pusimos el que te califiquen ya y aquí que te envía a las reseñas directamente. Entonces, Ah, no lo he cambiado. Bueno, ahí te tienen que enviar directamente a la reseña. Por ejemplo, esta página recib una clienta.
+¿Sabes que? Y aquí cuando hacemos también hagámosle el enlace a Google porque este Google es super completo el que tenemos también videos, fotos, así como me enví ahorita.
+Verad lo de la reseña sí quisiera, pero también hay gente que a veces publica cosas feas cuando se van contentos. Mejor eso lo manejamos. No, no tan de frente.
+Ya. Entonces, dejémoslo tal como está que envíe simplemente al perfil de Google.
+Exactamente. Que envía al perfil de Google.
+Ya.
+¿Qué otra cosa te puedo recomendar aquí? Esto nos dura que tiempo el dijiste un año.
+Sí, pero eso es es la renovación simplemente es hosting dominio, el son 72 al año, nada más. Eso es lo que digamos lo de todas las páginas. Ya volverlo a hacer, ya no. Eh, a ver. Aquí hablamos ya de la página. Entonces, tú tienes aquí lo lo que te decía. Iniciamos con la de con la de 800 va con la de 500 que tiene todo esto. Aquí modificamos todo lo que tú quieras y listo. Ahora, ¿qué sucede aquí? Podemos empezar a a crecer. Tú quieres eh manejar el blog, ¿ya? El blog es lo que te va a hacer funcionar. ¿Qué quiere decir esto? Que la página empieza a generar más páginas. ¿Okay? Entonces, para generar más páginas, tú vas a crear, no sé, un artículo hoy día, incluso revisas de la competencia, dices, "Es que Hablemos hoy día de esto, pa. Escribes de eso, pero obviamente orientado al SEO. Entonces, para eso, ¿qué tenemos que hacer? Añadirle un una página de blog y crearte un software para que tú desde tu computadora sin necesidad de topar código, simplemente subes, papa, actualizas, pones fotos, lo que sea y se publica. ¿Ya? Entonces, ese, por ejemplo, es un siguiente eh un siguiente paso, digamos, que se podría hacer, ¿no? Ya, por ejemplo, hacer ese software cuesta $200. Poner la parte del cobro Payphone, nosotros cobramos 150 cualquiera, o sea, en las páginas que ya existen, dicen, "Dame instalando eso." Nosotros instalamos. Entonces, ¿qué te creamos? Desde la cuenta de de Payphone, hacemos toda la instalación. A partir de ahí tú empiezas a enviar a enviar enlaces a quien quieras, le mandas un enlace. Bueno, es que realmente el enlace es ya tua página, ¿no? Por ejemplo, y ya tienes aquí configurado todo ese tipo de de el pago. Mira, te llega así, pues vienes aquí, pagas, añades tus tus datos y pagar.
+Y eso se puede agendar, digamos, paga y se agenda a la consulta de Google, al calendario. Se puede colocar así.
+Buena idea. Sí, yo creo que sí.
+Paraente. Sí, como cuando uno va en el avión, escoges el asiento. Entonces, quiero lunes 10 de la mañana atenderme y ya transfiere y automáticamente se genera la
+Claro que sí.
+El agendamiento.
+Sí, sí, sí. Me parece bien. Pero eso sí entendemos que eso es otra cosa. Ahí sí. No, no incluyen esta,
+no, eso es agendamiento, eso es un software.
+Ya es que mira, ahí se va complicando la cosa porque yo quiero como que todo que ya funcione así,
+no hay problema, sino que sí hay que separar para que no se confunda. Por eso digo el para no no mal no haya mal entendido hasta aquí es, digamos, la página con todos los cambios que tú quieras, la página, la de 500 y de ahí sí empezamos. Por ejemplo, el agendamiento. A mí me parece lo más práctico. Yo yo, por ejemplo, como yo no hago esas cosas, yo lo que hago es aquí Listo. Entonces, este viaja mi asistente, revisa mi agenda y me y me agenda. Listo. El se puede hacer algo así, pero por ejemplo tú me dices ya algo mucho más profesional. Oye, en mi calendario, mira, aquí está reservado, ¿no? Entonces, en mi calendario, resérvame y envíale un link de pago y todo eso. 100% el el lo podemos hacer, pero si notas Ya es otra cosa, es un es un detalle y muy interesante porque nosotros lo estamos dejando simplemente con el agendamiento e le dejamos simplemente al WhatsApp, digamos, ¿no?
+Ahorita estás haciendo igual el WhatsApp, ¿no?
+Sí, verás. Dame un minutito para solucionar algún problemita que estamos aquí. ¿Qué pasó, Yamil? Me dice la Alison que no la han podido atender,
+que para est en cirugía, pero no estaba agendada la cirugía. Denme revisando la agenda si le pusieron luego, porfa.
+¿A qué hora le diseron?
+Yo le di cita a las 5:30 que estamos ahorita todavía dentro del tiempo porque son 5:27
+no estáado
+ahorita, ahorita generar la cirugía
+o está agendado, pero no
+no mañana no estaba,
+pero
+dame un segundito para No, ya lo di. ¿Cómo está? Buenas tardes. Comenta que justamente llegado la edifend lo que serían los servicios,
+¿ya? Y lo que tiene que ver con diagnóstico, por ejemplo, OCT, Pentacán, topografía, todos los radiografías, todo lo que se haga del ojo, eso va en una parte,
+el diagnóstico oftalmológico, la otra es la consulta, medición, terapia y todo. Y la otra son los eh lo que vendemos, los lentes, lentes de contacto, las prótesis, los líquidos, o sea, todo eso sí debe estar todo bien detallado en diferentes e Ya. Y si tienes el no el inventario, sino por lo menos categorizados los productos, porque ahorita me me dices eso, pero el rato de pronto salgan más. No me puedes pasar como un Excel, mira, vendemos esto.
+Sí, verás, te voy a te voy a pasar un un Excel de todo lo que lo que hacemos,
+cómo quiero que el paciente sepa porque siempre va a buscar, por ejemplo, buscan lentes de contacto,
+entonces ya el algoritmo tiene que leer esa palabra para poderle sugerir.
+Exacto.
+Palabras claves, ojos rojos, lentes, loja, te pusimos
+ya.
+Ahora toma en cuenta, sí, estábamos viendo unas páginas de del que tiene tienda, ¿no? Entonces, por ejemplo, ese es un siguiente un siguiente paso, es decir, que te puedan comprar el internet en tu página, ¿no? Entonces, ¿qué sucede? Que ahí sí se hace una página individual por cada uno. Eso ya no necesita tanto SEO, nada de eso, más por programática, pero en cambio ya se vuelve un pequeño e-commerce dentro de la misma página. Entonces, tómal en cuenta. Obviamente es un
+proyectito adicional.
+Sí, no importa. A lo que yo es a lo que yo quiero hacer con la página, que a través de la página pueden agendar citas y que al WhatsApp cuando escriban que haya uno como bot que le agende y le responda porque a veces escriben 10, 11 de la noche
+y ya el otro día vienen ya se ocupan, no responden, esa venta se quedó. Entonces, eso debemos como que no perder eh
+esa atención siempre con el paciente.
+Mira, te voy a invitar a ser el primer cliente en eso. Yo lo que hago es vender el sistema, pero me cuesta vender porque porque son caros. Entonces, justo vivimos conversando con Abel por el tema de de papel de Santiago, decimos, "Oye, Montémosles el sistema y cobrémosles un mensual. Listo. $25. Algo tontería como para que primero digan, "Ah, mira, sí funciona. Ahora sí te compro el sistema." Porque claro, el agendamiento no solamente es que agende, tú aprovéchate. Cada interacción que venga es un nombre de alguien que le interesó y cada vez que me deje un detalle, me haga una pregunta de esta luna, de este otro, de este otro, me sigue dando más información. Entonces, se convirtió en un CRM y el rato que se convierte en un CRM, el siguiente paso es la fidel. ización, le monto un sistema para que le llame, le mande un mensaje a los tr meses, César, ¿qué tal están tus lentes? ¿No te has venido? ¿No te has dado una vueltita? ¿Qué tal? Le empie me empiezo a meter en la cabeza de ellos. Sí. Entonces, claro, es un sistema largo, caro, pero yo digo, a ver, hagamos esto, démosles primero a probar que lo que lo consuman unos, no sé, unos cco o se meses. Dicen, "Oye, buenazo, listo, véndeme." ¿Por qué? Porque a la final el tema es de que todo esto funciona a punta de guía. Ya es un software muy completo, largo de hacer. Entonces, eh yo le he ofrecido, pero te digo que hasta ahí le son empresas inmensas, ¿no? Justo eso está dando en el diplomado y la la empresa diplomado también nos lo está ofreciendo, o sea, todo esto del tema, incluso de la página, pero yo ya había quedado contigo, entonces cuando ya tengo la página de pronto veamos. Ahorita lo que necesito es acabar ese diplomado y tener montada la página para presentar la página y tener como la óptica con los tres canales que me piden eh físico que ya lo tenemos, el digital que estamos armándolo aquí
+y potenciación de redes sociales, que es como que el primer módulo, por así decir. Y ya luego en los siguientes módulos vamos a ir implementando lo que es la IA para el tema de los bots.
+Hay unos flujos que se llaman esos flujos hay que to que hacer algunas cosas, pero necesito la página de ley porque de ahí aterrizan todos los pacientes.
+Perfecto, perfecto. Entonces, en todo caso, nosotros avanzamos hasta esta parte. Ya he terminado recibo el feedback de ustedes. Eh, solamente esperaría eso. te digan a Víctor, tu mami, tu ñaña, alguna opinión y nosotros te modificamos y luego ya te invitamos a la otra reunión o venimos acá.
+Ya, día,"

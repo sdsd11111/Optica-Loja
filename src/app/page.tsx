@@ -12,6 +12,7 @@ import { VideoSection } from "@/components/VideoSection";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { ReviewFilter } from "@/components/ReviewFilter";
 import { FaqSection } from "@/components/FaqSection";
+import { BrandWave } from "@/components/BrandWave";
 import { buildMeta } from "@/lib/seo";
 import { site, waLink } from "@/lib/site";
 
@@ -32,6 +33,9 @@ export default function Home() {
       {/* ── 1.1 BARRA HORIZONTAL CON H1, GANCHO Y BOTÓN (Solapada al hero) ── */}
       <HeroActionStrip />
 
+      {/* ── Onda corporativa de marca (azul turquesa + gris) ── */}
+      <BrandWave fromColor="var(--color-bg)" toColor="#f8f9fa" />
+
       {/* ── 2. QUIÉNES SOMOS (Entra desde la izquierda) ── */}
       <div data-reveal="left">
         <AboutCollage />
@@ -46,6 +50,9 @@ export default function Home() {
       <div data-reveal="right">
         <ServicesGrid />
       </div>
+
+      {/* ── Onda corporativa invertida (divide servicios y reseñas) ── */}
+      <BrandWave flip toColor="var(--color-bg-paper, #f8f9fa)" />
 
       {/* ── 5. CALIFICACIONES & RESEÑAS ── */}
       <section className="section section--paper rating-section" aria-labelledby="rate-h">

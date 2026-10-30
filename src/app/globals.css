@@ -1,28 +1,32 @@
 :root {
-  /* ── PALETA OFICIAL DE BRANDING ÓPTICA LOJA (VIBRANTE Y LUMINOSA) ── */
-  --color-primary: #3b7596;       /* Azul medio vivo del logo para botones y links activos */
-  --color-primary-hover: #2f5f7a; /* Azul al pasar el cursor */
-  --color-logo-blue: #5b96ba;     /* Celeste brillante del logo para acentos y badges */
-  --color-logo-sky: #7eb7d9;      /* Azulito celeste claro */
-  --color-logo-gray: #4a5568;     /* Gris elegante */
-  --color-text: #2d3748;          /* Texto nítido y legible */
+  /* ── PALETA OFICIAL DE BRANDING ÓPTICA LOJA ──────────────────────────────
+     Fuente: Manual de Marca Corporativo (MANUAL DE MARCA.pdf)
+     ► Azul Turquesa Oficial: CMYK C:70 M:15 Y:0 K:0 / RGB 39,169,225 / #27a9e1
+     ► Gris Oscuro Oficial:   CMYK C:0  M:0  Y:0 K:80 / RGB 88,88,91  / #58585b
+  ─────────────────────────────────────────────────────────────────────────── */
+  --color-primary: #27a9e1;       /* Azul Turquesa Oficial Manual de Marca */
+  --color-primary-hover: #1b8ec0; /* Azul turquesa hover – contraste AA */
+  --color-logo-blue: #27a9e1;     /* Celeste oficial "LOJA" y pupila del isotipo */
+  --color-logo-sky: #5ecbf0;      /* Tono claro derivado del turquesa oficial */
+  --color-logo-gray: #58585b;     /* Gris Corporativo Oficial K:80% */
+  --color-text: #2b2e34;          /* Texto principal – máxima legibilidad */
   --color-background: #f8fbfe;    /* Fondo luminoso con toque azulino limpio */
-  --color-surface-blue: #eef6fb;  /* Fondo azulado claro y fresco */
-  --color-border: #d4e4ee;        /* Bordes sutiles y limpios */
+  --color-surface-blue: #f0f8fd;  /* Superficie suave derivada del turquesa */
+  --color-border: #cce8f6;        /* Borde sutil turquesa claro */
 
   /* Mapeo armónico de variables del sistema */
-  --ink: #1e3545;                 /* Títulos con contraste moderno */
-  --ink-2: #3e4c59;               /* Contenido y párrafos */
-  --muted: #64748b;               /* Gris suave */
-  --lens: #3b7596;                /* Azul principal */
-  --lens-deep: #295169;           /* Azul de soporte */
-  --mist: #eef6fb;                /* Superficie azulada clara */
+  --ink: #2b2e34;                 /* Títulos – contraste máximo neutro */
+  --ink-2: #58585b;               /* Párrafos – Gris Corporativo Oficial */
+  --muted: #7a7d82;               /* Gris suave auxiliar */
+  --lens: #27a9e1;                /* Azul Turquesa Oficial como acento primario */
+  --lens-deep: #1580ad;           /* Versión profunda del turquesa para hovers */
+  --mist: #f0f8fd;                /* Superficie azul turquesa muy claro */
   --paper: #f8fbfe;               /* Fondo general fresco */
   --white: #ffffff;
   --sun: #f6c453;
   --sun-soft: #fff3d1;
   --coral-soft: #fff1ec;
-  --line: #d4e4ee;                /* Borde */
+  --line: #cce8f6;                /* Borde turquesa sutil */
   --wrap: 1180px;
 }
 
@@ -169,21 +173,21 @@ p { margin: 0 0 1em; }
 }
 
 .btn--primary {
-  background: linear-gradient(180deg, #4b89ad 0%, #356b8a 100%);
+  background: linear-gradient(180deg, #38bdf8 0%, #27a9e1 100%);
   color: #ffffff;
-  border-color: #2b5670;
+  border-color: #1b8ec0;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 2px 6px rgba(53, 107, 138, 0.35),
-    0 6px 18px rgba(53, 107, 138, 0.2);
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    0 2px 6px rgba(39, 169, 225, 0.35),
+    0 6px 18px rgba(39, 169, 225, 0.2);
 }
 .btn--primary:hover {
-  background: linear-gradient(180deg, #5b9bc0 0%, #3d7699 100%);
+  background: linear-gradient(180deg, #27a9e1 0%, #1b8ec0 100%);
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 4px 14px rgba(53, 107, 138, 0.4);
+    0 4px 14px rgba(39, 169, 225, 0.4);
   transform: translateY(-1px);
 }
 
@@ -2265,12 +2269,12 @@ p { margin: 0 0 1em; }
 
 /* ── 3. SECCIÓN VIDEO ── */
 .section--video { 
-  background: radial-gradient(circle at 50% 20%, #1e3a4c 0%, #11232f 100%); 
+  background: radial-gradient(circle at 50% 20%, #1a2f3b 0%, #111a21 100%); 
   color: #fff; 
   padding-block: 4.5rem; 
-  border-block: 1px solid rgba(91, 150, 186, 0.2);
+  border-block: 1px solid rgba(39, 169, 225, 0.2);
 }
-.section--video .eyebrow-accent { color: #7eb7d9; }
+.section--video .eyebrow-accent { color: #27a9e1; border-color: rgba(39, 169, 225, 0.35); background: rgba(39, 169, 225, 0.12); }
 .video-heading { color: #fff; font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 0.5em; }
 .video-lead { color: #cbd5e1; max-width: 65ch; margin-inline: auto; margin-bottom: 2.5rem; }
 .video-container { max-width: 940px; margin-inline: auto; }
@@ -2298,19 +2302,19 @@ p { margin: 0 0 1em; }
   width: 5rem;
   height: 5rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5b96ba 0%, #3b7596 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #27a9e1 100%);
   color: #fff;
   border: 0;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 0 0 10px rgba(91, 150, 186, 0.35);
+  box-shadow: 0 0 0 10px rgba(39, 169, 225, 0.35);
   transition: all 0.25s ease;
   margin-bottom: 1.2rem;
 }
-.video-play-btn:hover { transform: scale(1.12); background: linear-gradient(135deg, #7eb7d9 0%, #4b89ad 100%); box-shadow: 0 0 0 16px rgba(91, 150, 186, 0.5); }
+.video-play-btn:hover { transform: scale(1.12); background: linear-gradient(135deg, #38bdf8 0%, #1b8ec0 100%); box-shadow: 0 0 0 16px rgba(39, 169, 225, 0.45); }
 .video-poster-caption { text-align: center; }
-.video-poster-caption span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: #7eb7d9; text-transform: uppercase; }
+.video-poster-caption span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: #27a9e1; text-transform: uppercase; }
 .video-poster-caption p { margin: 0.2rem 0 0; font-size: 1.05rem; font-weight: 600; color: #f8fafc; }
 .video-frame-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 1.8rem; overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
 .video-iframe, .video-native { width: 100%; height: 100%; border: 0; object-fit: contain; }
@@ -2321,13 +2325,13 @@ p { margin: 0 0 1em; }
   margin-top: 2rem;
 }
 .video-stat-card {
-  background: rgba(30, 58, 76, 0.6);
-  border: 1px solid rgba(126, 183, 217, 0.25);
+  background: rgba(26, 47, 59, 0.7);
+  border: 1px solid rgba(39, 169, 225, 0.25);
   border-radius: 1.2rem;
   padding: 1.2rem 1rem;
   text-align: center;
 }
-.stat-num { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #7eb7d9; line-height: 1; margin-bottom: 0.4rem; }
+.stat-num { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #27a9e1; line-height: 1; margin-bottom: 0.4rem; }
 .stat-txt { font-size: 0.85rem; color: #cbd5e1; line-height: 1.35; }
 
 /* ── 4. SECCIÓN SERVICIOS GRID ── */
