@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { ServicePageView } from "@/components/ServicePageView";
+import { ExamenVisualView } from "@/components/ExamenVisualView";
 import { buildMeta } from "@/lib/seo";
-import { services } from "@/content/services";
-
-const data = services.examen;
 
 export const metadata: Metadata = buildMeta({
-  title: data.metaTitle,
-  description: data.metaDescription,
-  path: data.path,
+  title: "Examen Visual Computarizado en Loja | Óptica Loja",
+  description:
+    "Examen visual computarizado en Loja: refracción con autorrefractómetro digital y foróptero, evaluación binocular, descarte preventivo y entrega de receta médica clara.",
+  path: "/examen-visual-loja",
 });
 
 export default function Page() {
-  return <ServicePageView data={data} />;
+  return <ExamenVisualView />;
 }

@@ -129,7 +129,13 @@ function SignalsSection({ data }: { data: ServicePage }) {
             </a>
           </div>
           <div className="sp-signals__card" data-reveal="right">
-            <div className="sp-signals__card-icon">🎯</div>
+            <div className="sp-signals__card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
             <h3 className="sp-signals__card-title">La prevención protege tu visión a largo plazo</h3>
             <p className="sp-signals__card-text">
               Muchas enfermedades oculares no duelen hasta que el daño ya está hecho.
@@ -223,7 +229,7 @@ function BlocksSection({ data }: { data: ServicePage }) {
                   </div>
                 </div>
                 <div className="sp-bento__meta-item">
-                  <span className="sp-bento__meta-icon">🎯</span>
+                  <span className="sp-bento__meta-icon">✓</span>
                   <div>
                     <strong>Atención Personalizada</strong>
                     <p>Evaluación sin costo con tus lunas</p>
@@ -238,7 +244,7 @@ function BlocksSection({ data }: { data: ServicePage }) {
                   rel="noopener noreferrer"
                   className="btn btn--primary btn--sm"
                 >
-                  <span>📲 Consultar esta opción</span>
+                  <span>Consultar esta opción</span>
                 </a>
               </div>
             </div>
@@ -247,7 +253,13 @@ function BlocksSection({ data }: { data: ServicePage }) {
 
         {data.note && (
           <div className="sp-blocks__note" data-reveal="up">
-            <span className="sp-blocks__note-icon">ℹ️</span>
+            <span className="sp-blocks__note-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+            </span>
             <p>{data.note}</p>
           </div>
         )}
@@ -345,7 +357,7 @@ function StepsSection({ data }: { data: ServicePage }) {
             href={waLink(`Hola Óptica Loja, quiero información sobre: ${data.cta.service}.`)}
             target="_blank" rel="noopener noreferrer"
           >
-            📲 Preguntarnos por WhatsApp
+            Preguntarnos por WhatsApp
           </a>
         </div>
       </div>
@@ -501,7 +513,7 @@ function VisitFeedbackCta({ data }: { data: ServicePage }) {
                     rel="noopener noreferrer"
                     style={{ background: "#ffffff", color: "var(--color-primary)", borderColor: "#ffffff" }}
                   >
-                    ⭐ Publicar en Google Maps
+                    Publicar en Google Maps
                   </a>
                 </div>
               )}
@@ -538,7 +550,7 @@ function VisitFeedbackCta({ data }: { data: ServicePage }) {
                 rel="noopener noreferrer"
                 className="btn btn--primary sp-visit-cta__main-btn"
               >
-                <span>📅 ¿Sin cita? Agendar ahora</span>
+                <span>Agendar consulta ahora</span>
               </a>
             </div>
           </div>

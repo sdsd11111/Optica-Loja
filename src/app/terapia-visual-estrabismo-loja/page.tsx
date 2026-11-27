@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { ServicePageView } from "@/components/ServicePageView";
+import { TerapiaVisualView } from "@/components/TerapiaVisualView";
 import { buildMeta } from "@/lib/seo";
-import { services } from "@/content/services";
-
-const data = services.terapia;
 
 export const metadata: Metadata = buildMeta({
-  title: data.metaTitle,
-  description: data.metaDescription,
-  path: data.path,
+  title: "Terapia Visual para Estrabismo y Ambliopía en Loja | Óptica Loja",
+  description:
+    "Único centro especializado en terapia visual en Loja: corrección de estrabismo, ojo vago (ambliopía) y fatiga visual escolar mediante entrenamiento neuromuscular.",
+  path: "/terapia-visual-estrabismo-loja",
 });
 
 export default function Page() {
-  return <ServicePageView data={data} />;
+  return <TerapiaVisualView />;
 }

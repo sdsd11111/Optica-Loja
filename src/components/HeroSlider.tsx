@@ -118,7 +118,28 @@ export function HeroSlider() {
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [heroHeight, setHeroHeight] = useState<string | undefined>(undefined);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  /* En móvil (≤768px): fuerza la altura del hero via JS para garantizar que
+     la MobileActionBar fija (74px) no tape el contenido del hero.
+     Se actualiza en resize para cubrir cambios de orientación. */
+  useEffect(() => {
+    const MOBILE_BREAKPOINT = 768;
+    const BOTTOM_BAR_H = 74; // px — altura de la MobileActionBar
+
+    function updateHeight() {
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        setHeroHeight(`${window.innerHeight - BOTTOM_BAR_H}px`);
+      } else {
+        setHeroHeight(undefined); // desktop → CSS se encarga (90dvh)
+      }
+    }
+
+    updateHeight();
+    window.addEventListener("resize", updateHeight);
+    return () => window.removeEventListener("resize", updateHeight);
+  }, []);
   const prefersReducedMotion =
     typeof window !== "undefined"
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -180,6 +201,7 @@ export function HeroSlider() {
   return (
     <section
       className="hs"
+      style={heroHeight ? { height: heroHeight } : undefined}
       aria-label="Slider principal de Óptica Loja"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -213,10 +235,100 @@ export function HeroSlider() {
               draggable={false}
             />
           </picture>
-          {/* Sutil viñeta en los bordes para resaltar las flechas y dots */}
-          <div className="hs__subtle-vignette" aria-hidden="true" />
+          {/* Degradado sobre la imagen para contraste y legibilidad impecable */}
+          <div className="hs__overlay" aria-hidden="true" />
         </div>
       ))}
+
+      {/* ── Contenido central sobre el Hero: H1 Óptica Loja + Slug + Botones ── */}
+      <div className="hs__content-wrapper">
+        <div className="wrap">
+          <div className="hs__content-box">
+            <span className="hs__tag-badge">
+              <span className="dot-pulse" /> SALUD VISUAL &amp; TECNOLOGÍA ZEISS
+            </span>
+            <h1 className="hs__main-title">Óptica Loja</h1>
+            <p className="hs__main-slug">Lo mejor para tus ojos en Óptica Loja</p>
+
+            {/* Fila 1 de Acciones: Agendar cita & Ver catálogo */}
+            <div className="hs__actions">
+              <a
+                href={waLink("Hola Óptica Loja, deseo agendar una cita.")}
+                className="btn hs__btn hs__btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Agendar cita</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <a
+                href="#servicios"
+                className="btn hs__btn hs__btn--secondary"
+              >
+                <span>Ver catálogo</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            {/* Fila 2: Credenciales de Confianza */}
+            <div className="hs__badges-row">
+              {/* Botón 1: Estado del Horario (Visible siempre: desktop y móvil) */}
+              <a href="#contacto" className="hs__pill-badge hs__pill-badge--status">
+                <span className="hs__status-dot" aria-hidden="true" />
+                <span className="hs__pill-text">
+                  <strong>Abierto ahora</strong> · hasta las 19:00
+                </span>
+              </a>
+
+              {/* Botón 2: Reseñas y Estrellas (Solo desktop/tablet para aligerar móvil) */}
+              <a href="#resenas" className="hs__pill-badge hs__pill-badge--reviews hs__pill-badge--desktop-only">
+                <span className="hs__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span className="hs__pill-text">
+                  <strong>4.9</strong> · 190+ reseñas en Google
+                </span>
+              </a>
+
+              {/* Botón 3: Locales (Solo desktop/tablet para aligerar móvil) */}
+              <a href="#locales" className="hs__pill-badge hs__pill-badge--branches hs__pill-badge--desktop-only">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span className="hs__pill-text">
+                  <strong>3 locales</strong> en Loja
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* ── Flecha izquierda (Anterior) ── */}
       <button

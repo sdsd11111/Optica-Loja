@@ -7,11 +7,11 @@ export const site = {
   tagline: "¡Lo mejor para tus ojos!",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://optica-loja.vercel.app").replace(/\/$/, ""),
 
-  // VERIFICAR: teléfonos tomados de una captura de Instagram parcialmente cortada.
+  // Teléfonos oficiales de Óptica Loja
   phone: "072 586217",
   phoneHref: "tel:+59372586217",
-  whatsapp: "593998123492",
-  whatsappDisplay: "099 812 3492",
+  whatsapp: "593984570666",
+  whatsappDisplay: "098 457 0666",
 
   // VERIFICAR: la dirección se leía cortada en la captura.
   address: {
@@ -52,13 +52,33 @@ export const site = {
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
+export const navGroups = [
+  {
+    title: "Optometría & Salud Visual",
+    items: [
+      { href: "/examen-visual-loja", label: "Examen Visual Computarizado" },
+      { href: "/terapia-visual-estrabismo-loja", label: "Terapia Visual (Estrabismo y Ambliopía)" },
+      { href: "/lentes-de-contacto-loja", label: "Adaptación de Lentes de Contacto" },
+      { href: "/baja-vision-loja", label: "Baja Visión & Ayudas Ópticas" },
+      { href: "/lentes-zeiss-loja", label: "Lunas ZEISS & Laboratorio" },
+    ],
+  },
+  {
+    title: "Oftalmología & Diagnóstico Clínico",
+    items: [
+      { href: "/centro-oftalmologico-loja", label: "Consulta & Atención Oftalmológica" },
+      { href: "/diagnostico-oftalmologico-loja", label: "Diagnóstico Tecnológico (Pentacam, OCT)" },
+    ],
+  },
+];
+
 export const nav = [
-  { href: "/examen-visual-loja",              label: "Examen visual" },
-  { href: "/centro-oftalmologico-loja",        label: "Diagnóstico oftalmológico" },
-  { href: "/terapia-visual-estrabismo-loja",   label: "Terapia visual" },
-  { href: "/laboratorio-optico-loja",          label: "Lentes y laboratorio" },
-  { href: "/lentes-de-contacto-loja",         label: "Lentes de contacto" },
-  { href: "/productos-opticos-loja",           label: "Productos ópticos" },
-  { href: "/sobre-nosotros",                   label: "Sobre nosotros" },
-  // Blog oculto por ahora
+  { href: "/examen-visual-loja", label: "Examen visual" },
+  { href: "/terapia-visual-estrabismo-loja", label: "Terapia visual" },
+  { href: "/lentes-de-contacto-loja", label: "Lentes de contacto" },
+  { href: "/baja-vision-loja", label: "Baja visión" },
+  { href: "/lentes-zeiss-loja", label: "Lunas ZEISS" },
+  { href: "/centro-oftalmologico-loja", label: "Consulta oftalmológica" },
+  { href: "/diagnostico-oftalmologico-loja", label: "Diagnóstico tecnológico" },
+  { href: "/sobre-nosotros", label: "Sobre nosotros" },
 ];

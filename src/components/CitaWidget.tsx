@@ -3,11 +3,47 @@
 import { useState, useEffect, useRef } from "react";
 import { site, waLink } from "@/lib/site";
 
+const SUCURSALES = [
+  {
+    id: "matriz",
+    label: "10 de Agosto",
+    badge: "Matriz",
+    address: "Bernardo Valdivieso y 10 de Agosto, Loja",
+    gmaps: "https://maps.app.goo.gl/auvJga39Z6uuZjGU7",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.4!2d-79.2042!3d-3.9985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cb3a5a8a3d1a4f%3A0x1!2sOptica+Loja+10+de+Agosto!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec",
+    mapsQuery: "Optica+Loja+Calle+10+de+Agosto+Loja+Ecuador",
+    proximamente: false,
+  },
+  {
+    id: "24mayo",
+    label: "24 de Mayo",
+    badge: "Sucursal",
+    address: "José Antonio Eguiguren y 24 de Mayo (Esq.), Loja",
+    gmaps: "https://maps.app.goo.gl/13qziwxprYgy7VVr5",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.5!2d-79.2010!3d-3.9960!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cb3a5b1234abcd%3A0x2!2sOptica+Lomas+Vision+24+de+Mayo+Loja!5e0!3m2!1ses!2sec!4v1700000000001!5m2!1ses!2sec",
+    mapsQuery: "Lomas+Vision+Jose+Antonio+Eguiguren+24+de+Mayo+Loja+Ecuador",
+    proximamente: false,
+  },
+  {
+    id: "centro",
+    label: "Nueva Sede",
+    badge: "Próx.",
+    address: "Sector comercial del centro de Loja",
+    gmaps: null,
+    embedUrl: null,
+    mapsQuery: null,
+    proximamente: true,
+  },
+];
+
 export function CitaWidget() {
   const [badgeVisible, setBadgeVisible] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [formData, setFormData] = useState({ nombre: "", telefono: "", servicio: "Examen visual" });
+  const [tabActivo, setTabActivo] = useState("matriz");
+  const [formData, setFormData] = useState({ nombre: "", telefono: "", servicio: "Examen visual completo" });
   const modalRef = useRef<HTMLDivElement>(null);
 
   // Comprobar al montar si ya fue cerrado en esta sesión
@@ -18,27 +54,17 @@ export function CitaWidget() {
     }
   }, []);
 
-  // Al llegar al 50% de scroll, aparece el botón/tarjeta flotante (solo si no fue cerrado)
+  // Al llegar al 50% de scroll aparece el widget
   useEffect(() => {
-    if (dismissed) {
-      setBadgeVisible(false);
-      return;
-    }
+    if (dismissed) { setBadgeVisible(false); return; }
 
     function handleScroll() {
       if (sessionStorage.getItem("optica_cta_dismissed") === "true") {
-        setBadgeVisible(false);
-        setDismissed(true);
-        return;
+        setBadgeVisible(false); setDismissed(true); return;
       }
-
       const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
       if (totalScrollable <= 0) return;
-
-      const scrollPercent = window.scrollY / totalScrollable;
-      if (scrollPercent >= 0.5) {
-        setBadgeVisible(true);
-      }
+      if (window.scrollY / totalScrollable >= 0.5) setBadgeVisible(true);
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -46,90 +72,72 @@ export function CitaWidget() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [dismissed]);
 
-  // Quitar el botón flotante al hacer clic en su "X"
   function handleDismissBadge(e: React.MouseEvent | React.TouchEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    setBadgeVisible(false);
-    setDismissed(true);
-    sessionStorage.setItem("optica_cta_dismissed", "true");
+    e.preventDefault(); e.stopPropagation();
+    setBadgeVisible(false); setDismissed(true);
+    try { sessionStorage.setItem("optica_cta_dismissed", "true"); } catch { /* noop */ }
   }
 
-  // Cerrar el modal al hacer clic en su X o fondo
-  function handleCloseModal() {
-    setModalOpen(false);
-  }
+  function handleCloseModal() { setModalOpen(false); }
 
-  // Cerrar modal con tecla Escape
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setModalOpen(false);
-    }
+    function onKey(e: KeyboardEvent) { if (e.key === "Escape") setModalOpen(false); }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>) {
-    if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
-      handleCloseModal();
-    }
+    if (modalRef.current && !modalRef.current.contains(e.target as Node)) handleCloseModal();
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const msg = `Hola Óptica Loja, soy ${formData.nombre}. Quiero agendar una cita para: ${formData.servicio}. Mi teléfono de contacto: ${formData.telefono}`;
+    const sucursal = SUCURSALES.find((s) => s.id === tabActivo)!;
+    const msg = `Hola Óptica Loja, soy ${formData.nombre}. Quiero agendar una cita para: ${formData.servicio}. Sede de preferencia: ${sucursal.label}. Mi teléfono: ${formData.telefono}`;
     window.open(waLink(msg), "_blank");
     handleCloseModal();
   }
 
-  const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
+  const sucursalActiva = SUCURSALES.find((s) => s.id === tabActivo)!;
 
   return (
     <>
-      {/* ── BOTÓN / WIDGET FLOTANTE LATERAL DERECHO ── */}
-      <div
-        className={`cita-floating-card ${badgeVisible ? "cita-floating-card--visible" : ""}`}
-        onClick={() => setModalOpen(true)}
-        role="button"
-        tabIndex={0}
-        aria-label="Agendar cita y ver dónde estamos ubicados"
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") setModalOpen(true);
-        }}
-      >
-        {/* Botón X para quitar el widget flotante */}
-        <button
-          className="cita-floating-card__close"
-          onClick={handleDismissBadge}
-          onTouchEnd={handleDismissBadge}
-          aria-label="Cerrar aviso"
-          title="Ocultar aviso"
-          type="button"
+      {/* ── BOTÓN FLOTANTE ── */}
+      {!dismissed && badgeVisible && (
+        <div
+          className="cita-floating-card cita-floating-card--visible"
+          onClick={() => setModalOpen(true)}
+          role="button"
+          tabIndex={0}
+          aria-label="Agendar cita y ver dónde estamos"
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setModalOpen(true); }}
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+          <button
+            className="cita-floating-card__close"
+            onClick={handleDismissBadge}
+            onTouchEnd={handleDismissBadge}
+            aria-label="Cerrar aviso"
+            title="Ocultar aviso"
+            type="button"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
 
-        {/* Icono con pulso y movimiento llamativo */}
-        <div className="cita-floating-card__icon-wrap">
-          <div className="cita-floating-card__pulse" />
-          <span className="cita-floating-card__icon">📍</span>
+          <div className="cita-floating-card__icon-wrap">
+            <div className="cita-floating-card__pulse" />
+            <span className="cita-floating-card__icon">📍</span>
+          </div>
+
+          <div className="cita-floating-card__content">
+            <span className="cita-floating-card__title">Agenda tu Cita aquí</span>
+            <span className="cita-floating-card__sub">¿Dónde estamos? &rarr;</span>
+          </div>
         </div>
+      )}
 
-        {/* Textos: Agenda tu cita + Dónde estamos ubicados */}
-        <div className="cita-floating-card__content">
-          <span className="cita-floating-card__title">
-            Agenda tu Cita aquí
-          </span>
-          <span className="cita-floating-card__sub">
-            ¿Dónde estamos ubicados? &rarr;
-          </span>
-        </div>
-      </div>
-
-      {/* ── POPUP / MODAL CENTRADO (SÓLO SE ABRE AL DAR CLIC EN EL BOTÓN) ── */}
+      {/* ── MODAL ── */}
       <div
         className={`cita-modal-overlay ${modalOpen ? "cita-modal-overlay--open" : ""}`}
         onClick={handleBackdropClick}
@@ -137,21 +145,15 @@ export function CitaWidget() {
       >
         <div
           ref={modalRef}
-          className="cita-modal-dialog"
+          className="cita-modal-dialog cita-modal-dialog--wide"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cita-modal-title"
         >
-          {/* Botón X de cerrar el modal */}
-          <button
-            className="cita-modal-close"
-            onClick={handleCloseModal}
-            aria-label="Cerrar ventana"
-            type="button"
-          >
+          {/* X cerrar */}
+          <button className="cita-modal-close" onClick={handleCloseModal} aria-label="Cerrar ventana" type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
 
@@ -163,43 +165,65 @@ export function CitaWidget() {
             <h3 id="cita-modal-title" className="cita-modal-title">
               ¡Agenda tu cita o visítanos en Óptica Loja!
             </h3>
-            <p className="cita-modal-desc">
-              Estamos en pleno centro: <strong>Bernardo Valdivieso y 10 de Agosto</strong>, Loja.
-            </p>
           </div>
 
-          {/* Grid: Mapa a la izquierda + Formulario a la derecha */}
+          {/* TABS DE SUCURSALES */}
+          <div className="cita-tabs-bar" role="tablist" aria-label="Sucursales">
+            {SUCURSALES.map((s) => (
+              <button
+                key={s.id}
+                role="tab"
+                type="button"
+                aria-selected={tabActivo === s.id}
+                className={`cita-tab-btn ${tabActivo === s.id ? "is-active" : ""} ${s.proximamente ? "is-soon" : ""}`}
+                onClick={() => { if (!s.proximamente) setTabActivo(s.id); else setTabActivo(s.id); }}
+              >
+                <span className="cita-tab-badge">{s.badge}</span>
+                <span className="cita-tab-label">{s.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Grid mapa + formulario */}
           <div className="cita-modal-grid">
-            {/* Columna Mapa */}
+            {/* Columna mapa */}
             <div className="cita-modal-map-col">
-              <div className="cita-modal-map-wrapper">
-                {modalOpen && (
-                  <iframe
-                    src={mapsEmbedUrl}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Ubicación exacta de Óptica Loja"
-                  />
-                )}
-              </div>
-              <div className="cita-modal-location-footer">
-                <span className="loc-icon">📍</span>
-                <div>
-                  <span className="loc-label">Bernardo Valdivieso y 10 de Agosto</span>
-                  <a
-                    href="https://maps.google.com/?q=Bernardo+Valdivieso+y+10+de+Agosto+Loja"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="loc-link"
-                  >
-                    Abrir en Google Maps &rarr;
-                  </a>
+              {sucursalActiva.proximamente ? (
+                <div className="cita-map-soon">
+                  <span className="cita-map-soon__icon">🏗️</span>
+                  <p className="cita-map-soon__title">Nueva sucursal en adecuación</p>
+                  <p className="cita-map-soon__desc">Próximamente en el sector comercial del centro de Loja. ¡Muy pronto te atendemos aquí!</p>
                 </div>
-              </div>
+              ) : (
+                <>
+                  <div className="cita-modal-map-wrapper">
+                    {modalOpen && (
+                      <iframe
+                        key={sucursalActiva.id}
+                        src={`https://www.google.com/maps?q=${sucursalActiva.mapsQuery}&output=embed`}
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0 }}
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title={`Ubicación ${sucursalActiva.label}`}
+                      />
+                    )}
+                  </div>
+                  <div className="cita-modal-location-footer">
+                    <span className="loc-icon">📍</span>
+                    <div>
+                      <span className="loc-label">{sucursalActiva.address}</span>
+                      {sucursalActiva.gmaps && (
+                        <a href={sucursalActiva.gmaps} target="_blank" rel="noopener noreferrer" className="loc-link">
+                          Abrir en Google Maps &rarr;
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Columna Formulario */}
@@ -250,11 +274,15 @@ export function CitaWidget() {
                     <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                     <path d="M8 12h.01M12 12h.01M16 12h.01" strokeWidth="3" />
                   </svg>
-                  Confirmar cita por WhatsApp
+                  {sucursalActiva.proximamente
+                    ? "Consultar por WhatsApp"
+                    : "Confirmar cita por WhatsApp"}
                 </button>
 
                 <p className="cita-form-hint">
-                  Atención directa con el Dr. Fernando Lomas o su equipo.
+                  {sucursalActiva.proximamente
+                    ? "Esta sede abre próximamente. Te informamos cuando esté lista."
+                    : "Atención directa con el Dr. Fernando Lomas o su equipo."}
                 </p>
               </form>
 

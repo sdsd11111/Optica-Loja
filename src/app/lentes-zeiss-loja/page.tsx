@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { ServicePageView } from "@/components/ServicePageView";
+import { LentesZeissView } from "@/components/LentesZeissView";
 import { buildMeta } from "@/lib/seo";
-import { services } from "@/content/services";
-
-const data = services.zeiss;
 
 export const metadata: Metadata = buildMeta({
-  title: data.metaTitle,
-  description: data.metaDescription,
-  path: data.path,
+  title: "Lentes ZEISS en Loja | Precios 2025 y Laboratorio Óptico",
+  description:
+    "Lista de precios ZEISS Ecuador 2025 actualizada: lunas terminadas desde $43, monofocales desde $93 y progresivos desde $244 por par. Distribuidor autorizado con taller de biselado propio en Loja.",
+  path: "/lentes-zeiss-loja",
 });
 
 export default function Page() {
-  return <ServicePageView data={data} />;
+  return <LentesZeissView />;
 }

@@ -1,46 +1,82 @@
 import { waLink } from "@/lib/site";
 
 interface HeroActionStripProps {
-  tag?: string;
   title?: string;
   subtitle?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  ctaAppointmentLabel?: string;
+  ctaAppointmentHref?: string;
+  ctaCatalogLabel?: string;
+  ctaCatalogHref?: string;
 }
 
 export function HeroActionStrip({
-  title = "ÓPTICA LOJA",
-  subtitle = "La óptica líder en salud visual y tecnología alemana ZEISS en Loja. Examen computarizado y armazones exclusivos.",
-  ctaLabel = "Agendar cita",
-  ctaHref,
+  title = "Óptica Loja",
+  subtitle = "Lo mejor para tus ojos",
+  ctaAppointmentLabel = "Agendar cita",
+  ctaAppointmentHref,
+  ctaCatalogLabel = "Ver catálogo",
+  ctaCatalogHref = "#servicios",
 }: HeroActionStripProps) {
-  const targetHref = ctaHref || waLink("Hola Óptica Loja, quiero agendar mi examen visual.");
+  const appointmentTarget =
+    ctaAppointmentHref || waLink("Hola Óptica Loja, quiero agendar mi cita.");
 
   return (
     <section className="has-strip-container" aria-label="Información principal y contacto">
       <div className="wrap">
         <div className="has-card-pill">
-          {/* Título arriba centrado e imponente */}
+          {/* H1 Principal Grande y Corporativo */}
           <h1 className="has-card-pill__title">{title}</h1>
 
-          {/* Fila inferior: Gancho a la izquierda y Botón a la derecha a la misma altura */}
+          {/* Fila: Eslogan / Slug y los 2 botones de acción */}
           <div className="has-card-pill__body">
             <p className="has-card-pill__desc">
-              <span className="desc-full">La óptica líder en salud visual y tecnología alemana ZEISS en Loja. Examen computarizado.</span>
-              <span className="desc-mobile">Líderes en salud visual y tecnología alemana ZEISS en Loja.</span>
+              <span className="has-card-pill__tagline">{subtitle}</span>
             </p>
 
-            <div className="has-card-pill__action">
+            <div className="has-card-pill__actions">
+              {/* Botón 1: Agendar Cita */}
               <a
-                href={targetHref}
-                className="btn has-card-pill__btn"
+                href={appointmentTarget}
+                className="btn has-card-pill__btn has-card-pill__btn--primary"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>{ctaLabel}</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <span>{ctaAppointmentLabel}</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              {/* Botón 2: Ver Catálogo (scroll abajo) */}
+              <a
+                href={ctaCatalogHref}
+                className="btn has-card-pill__btn has-card-pill__btn--secondary"
+              >
+                <span>{ctaCatalogLabel}</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
                 </svg>
               </a>
             </div>

@@ -1,0 +1,130 @@
+<section class="bloque citas" id="citas" aria-labelledby="t-citas">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="rotulo">Agenda tu cita</span>
+        <h2 id="t-citas">Tu cita, <span class="azul">en un minuto</span></h2>
+        <p class="sub">Elige el local, el servicio y la hora. Te confirmamos por WhatsApp.</p>
+        <div class="ficha-cita">
+          <div class="dato"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reloj"/></svg><b>Duración</b><span id="dato-duracion"></span></div>
+          <div class="dato"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ojo"/></svg><b>Te atiende</b><span id="dato-atiende"></span></div>
+          <div class="dato"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolsa"/></svg><b>Qué traer</b><span id="dato-traer"></span></div>
+          <div class="dato"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dolar"/></svg><b>Costo del examen</b><span id="dato-costo"></span></div>
+        </div>
+        <p class="sin-compromiso"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b>Sin compromiso:</b> hazte el examen y decide con calma.</span></p>
+        <ol class="pasos">
+          <li><b>Examen visual</b><span>Con equipo moderno, explicado paso a paso.</span></li>
+          <li><b>Asesoría de armazón</b><span>Según tu rostro, tu estilo y tu presupuesto.</span></li>
+          <li><b>Tus lentes listos</b><span>Con la medida exacta. Te avisamos por WhatsApp.</span></li>
+        </ol>
+        <a class="lentes-listos" id="lentes-listos" href="#" target="_blank" rel="noopener">¿Ya encargaste tus lentes? Pregunta si están listos</a>
+      </div>
+
+      <!-- Formulario en 5 pasos, como lo pidió Opti+: local → servicio → datos → fecha y hora → confirmar.
+           Termina en WhatsApp con todo escrito; la confirmación automática con agenda real es la plataforma Opti+ Central. -->
+      <form class="form-cita aparece" id="form-cita" novalidate>
+        <div class="form-cabeza">
+          <h3>Datos para tu cita</h3>
+          <ol class="progreso" id="progreso" aria-hidden="true"><li>Local</li><li>Servicio</li><li>Tus datos</li><li>Fecha</li><li>Confirmar</li></ol>
+        </div>
+
+        <fieldset class="paso-form" data-paso="1">
+          <legend tabindex="-1">¿En cuál de nuestros locales quieres atenderte?</legend>
+          <div class="opciones-local" id="opciones-local"></div>
+          <p class="error-paso" data-error="1" hidden>Elige un local para seguir.</p>
+          <div class="navegar"><button class="boton boton-azul" type="button" data-ir-paso="2">Siguiente →</button></div>
+        </fieldset>
+
+        <fieldset class="paso-form" data-paso="2" hidden>
+          <legend tabindex="-1">¿Cómo podemos ayudarte hoy?</legend>
+          <div class="opciones-servicio" id="servicios"></div>
+          <p class="error-paso" data-error="2" hidden>Elige un servicio para seguir.</p>
+          <div class="navegar"><button class="boton atras" type="button" data-ir-paso="1">← Atrás</button><button class="boton boton-azul" type="button" data-ir-paso="3" id="siguiente-servicio">Siguiente →</button></div>
+        </fieldset>
+
+        <fieldset class="paso-form" data-paso="3" hidden>
+          <legend tabindex="-1">Tus datos</legend>
+          <div class="campo">¿Para quién es la cita?
+            <div class="chips">
+              <label><input type="radio" name="quien" value="mi" checked>Para mí</label>
+              <label><input type="radio" name="quien" value="otro">Para un familiar u otra persona</label>
+            </div>
+          </div>
+          <div class="fila">
+            <label class="campo">Nombres del paciente<input type="text" name="nombres" id="nombres" placeholder="Ej.: María José" autocomplete="given-name" required></label>
+            <label class="campo">Apellidos<input type="text" name="apellidos" id="apellidos" placeholder="Ej.: González Ruiz" autocomplete="family-name" required></label>
+          </div>
+          <label class="campo" data-si-otro hidden>Tu nombre (quien reserva)<input type="text" name="reserva" id="reserva" placeholder="Ej.: Juan González" autocomplete="name"></label>
+          <div class="fila">
+            <label class="campo">WhatsApp<input type="tel" name="whatsapp" id="whatsapp" placeholder="098 123 4567" inputmode="tel" autocomplete="tel-national" required></label>
+            <label class="campo">Edad del paciente<span class="edad"><input type="number" name="edad" id="edad" min="1" max="110" inputmode="numeric" placeholder="Ej.: 32" required><select name="unidad" aria-label="Edad en"><option value="años">años</option><option value="meses">meses</option></select></span></label>
+          </div>
+          <small class="ayuda-campo">Te enviamos la confirmación y los recordatorios de tu cita a este WhatsApp.</small>
+          <div class="campo" data-solo="examen control"><span>¿Qué molestias tienes? <small>Puedes elegir varias</small></span>
+            <div class="chips" id="sintomas"></div>
+            <label class="campo" id="otra-molestia" hidden>¿Cuál otra molestia? <small>(opcional)</small><input type="text" name="otra" placeholder="Cuéntanos en pocas palabras"></label>
+            <p class="alerta-urgente">Si perdiste la visión de golpe, sientes un dolor fuerte en el ojo o te lo lastimaste, no esperes una cita: acude de inmediato a emergencias.</p>
+          </div>
+          <div class="campo" data-solo="examen control"><span>¿Usas lentes ahora? <small>(opcional)</small></span>
+            <div class="chips">
+              <label><input type="radio" name="usa" value="Sí, lentes de medida">Sí, de medida</label>
+              <label><input type="radio" name="usa" value="Sí, lentes de contacto">Sí, de contacto</label>
+              <label><input type="radio" name="usa" value="No uso lentes">No uso lentes</label>
+            </div>
+          </div>
+          <!-- Los datos de la ficha (historia clínica) de Opti+. Opcionales: si los llena, su ficha queda lista al llegar. -->
+          <details class="ficha-extra">
+            <summary><b>Completa tu ficha</b> <small>(opcional · así entras más rápido)</small></summary>
+            <div class="fila">
+              <label class="campo">Cédula<input type="text" name="cedula" id="cedula" inputmode="numeric" maxlength="10" placeholder="10 dígitos"></label>
+              <label class="campo">Ocupación<input type="text" name="ocupacion" placeholder="Ej.: estudiante, contadora"></label>
+            </div>
+            <div class="fila">
+              <label class="campo">Ciudad o cantón<input type="text" name="ciudad" placeholder="Loja" autocomplete="address-level2"></label>
+              <label class="campo">Correo<input type="email" name="correo" id="correo" placeholder="tu@correo.com" autocomplete="email"></label>
+            </div>
+            <label class="campo">Dirección<input type="text" name="direccion" placeholder="Calle y número, barrio" autocomplete="street-address"></label>
+            <div class="campo" data-solo="examen control"><span>Antecedentes <small>Marca si tienes alguno</small></span>
+              <div class="chips" id="antecedentes"></div>
+              <input type="text" name="antecedente-otro" placeholder="¿Otro antecedente o medicación? (opcional)" aria-label="Otro antecedente">
+            </div>
+          </details>
+          <div class="campo" data-solo="asesoria"><span>¿Qué tipo de armazones buscas? <small>Puedes elegir varios</small></span>
+            <div class="chips" id="busca"></div>
+          </div>
+          <label class="consentimiento"><input type="checkbox" name="acepto" id="acepto" required><span>Acepto que Opti+ use estos datos, incluidos los de mi salud visual, solo para mi cita y mi historia clínica, y que me escriba por WhatsApp. <button type="button" class="enlace" id="ver-privacidad">Aviso de privacidad</button></span></label>
+          <p class="error-paso" data-error="3" hidden></p>
+          <div class="navegar"><button class="boton atras" type="button" data-ir-paso="2">← Atrás</button><button class="boton boton-azul" type="button" data-ir-paso="4">Siguiente →</button></div>
+        </fieldset>
+
+        <fieldset class="paso-form" data-paso="4" hidden>
+          <legend tabindex="-1">¿Cuándo te gustaría visitarnos?</legend>
+          <label class="campo">Día<select name="dia" id="dia"></select></label>
+          <div class="campo" id="campo-hora">Hora <small>Turnos de 30 minutos</small><div class="chips horas" id="horas"></div></div>
+          <div class="aviso-domingo" id="aviso-domingo" hidden>
+            <b>¿Necesitas una cita para el domingo? 👓</b>
+            <p>En Opti+ también te atendemos los domingos, con cita previa y según la disponibilidad de nuestro equipo. Te confirmamos por WhatsApp.</p>
+          </div>
+          <p class="error-paso" data-error="4" hidden>Elige una hora para seguir.</p>
+          <div class="navegar"><button class="boton atras" type="button" data-ir-paso="3">← Atrás</button><button class="boton boton-azul" type="button" data-ir-paso="5" id="siguiente-fecha">Siguiente →</button></div>
+        </fieldset>
+
+        <fieldset class="paso-form" data-paso="5" hidden>
+          <legend tabindex="-1">Revisa tu cita</legend>
+          <dl class="resumen-cita" id="resumen-cita"></dl>
+          <div class="navegar"><button class="boton atras" type="button" data-ir-paso="4">← Atrás</button><button class="boton boton-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span id="texto-enviar">Confirmar por WhatsApp</span></button></div>
+          <p class="nota-form">Se abre WhatsApp con tu cita ya escrita: solo toca enviar. Tu cita queda confirmada cuando Opti+ te responda.</p>
+        </fieldset>
+      </form>
+
+      <dialog class="test" id="privacidad" aria-labelledby="t-privacidad">
+        <div class="asa" aria-hidden="true"></div>
+        <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+        <h3 id="t-privacidad">Aviso de privacidad</h3>
+        <div class="texto-legal">
+          <p>Opti+ usa tus nombres, edad, WhatsApp, las molestias que nos cuentas y, si los llenas, tu cédula, ocupación, ciudad, correo, dirección y antecedentes, solo para agendar tu cita, abrir o actualizar tu historia clínica y enviarte la confirmación y los recordatorios por WhatsApp.</p>
+          <p>Tus datos de salud (molestias y antecedentes) los ve solo el personal autorizado y no reemplazan el examen. No vendemos ni compartimos tus datos.</p>
+          <p>Puedes pedir ver, corregir o borrar tus datos cuando quieras, escribiéndonos por WhatsApp. Tratamos tus datos según la Ley Orgánica de Protección de Datos Personales del Ecuador.</p>
+        </div>
+      </dialog>
+    </div>
+  </section>

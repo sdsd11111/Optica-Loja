@@ -1,0 +1,2166 @@
+{
+ "12": [
+  {
+   "b": 1,
+   "y": 767,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    882,
+    795,
+    708,
+    621,
+    null,
+    null,
+    null,
+    528,
+    474
+   ]
+  },
+  {
+   "b": 1,
+   "y": 843,
+   "idx": "MR7",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision AntiVirus Platinum UV",
+   "v": [
+    882,
+    795,
+    708,
+    621,
+    null,
+    null,
+    null,
+    528,
+    474
+   ]
+  },
+  {
+   "b": 1,
+   "y": 917,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Platinum UV / DV Flash UV",
+   "v": [
+    859,
+    772,
+    685,
+    598,
+    null,
+    null,
+    null,
+    505,
+    451
+   ]
+  },
+  {
+   "b": 1,
+   "y": 955,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Silver UV",
+   "v": [
+    820,
+    733,
+    646,
+    559,
+    null,
+    null,
+    null,
+    465,
+    412
+   ]
+  },
+  {
+   "b": 1,
+   "y": 991,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Chrome UV",
+   "v": [
+    null,
+    697,
+    610,
+    523,
+    null,
+    null,
+    null,
+    null,
+    376
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1030,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    729,
+    643,
+    555,
+    468,
+    null,
+    null,
+    null,
+    375,
+    322
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1103,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    768,
+    684,
+    600,
+    516,
+    460,
+    422,
+    385,
+    417,
+    365
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1142,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision AntiVirus Platinum UV",
+   "v": [
+    768,
+    684,
+    600,
+    516,
+    460,
+    422,
+    385,
+    417,
+    365
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1179,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    745,
+    661,
+    576,
+    492,
+    436,
+    399,
+    361,
+    394,
+    342
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1253,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    757,
+    669,
+    580,
+    492,
+    436,
+    399,
+    361,
+    394,
+    342
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1328,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    745,
+    661,
+    576,
+    492,
+    436,
+    399,
+    361,
+    394,
+    342
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1365,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV",
+   "v": [
+    721,
+    637,
+    553,
+    469,
+    412,
+    375,
+    337,
+    370,
+    318
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1403,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision Silver UV / DV Sun UV",
+   "v": [
+    680,
+    596,
+    512,
+    428,
+    371,
+    334,
+    297,
+    329,
+    277
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1440,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Chrome UV",
+   "v": [
+    null,
+    558,
+    474,
+    390,
+    334,
+    297,
+    259,
+    null,
+    239
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1477,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Chrome UV Hart",
+   "v": [
+    587,
+    503,
+    419,
+    334,
+    278,
+    241,
+    203,
+    235,
+    184
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1551,
+   "idx": "",
+   "color": "Photofusion X BlueGuardUV",
+   "coat": "DuraVision Gold UV",
+   "v": [
+    813,
+    727,
+    641,
+    556,
+    null,
+    null,
+    null,
+    463,
+    411
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1626,
+   "idx": "MR8",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Drivesafe UV DuraVision? AntiVirus Platinum UV",
+   "v": [
+    813,
+    727,
+    641,
+    556,
+    null,
+    null,
+    null,
+    463,
+    411
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1701,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Blueprotect UV DuraVision? Platinum UV / DV Flas",
+   "v": [
+    790,
+    704,
+    619,
+    533,
+    null,
+    null,
+    null,
+    441,
+    388
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1738,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV DuraVision@ Silver UV",
+   "v": [
+    752,
+    666,
+    580,
+    494,
+    null,
+    null,
+    null,
+    402,
+    349
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1775,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Silver UV DuraVision? Chrome UV",
+   "v": [
+    null,
+    630,
+    544,
+    459,
+    null,
+    null,
+    null,
+    null,
+    314
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1813,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Chrome UV Hart",
+   "v": [
+    663,
+    577,
+    491,
+    405,
+    null,
+    null,
+    null,
+    313,
+    261
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1887,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    765,
+    682,
+    599,
+    515,
+    null,
+    null,
+    null,
+    423,
+    374
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1962,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision? Silver UV / DV Sun UV",
+   "v": [
+    704,
+    620,
+    537,
+    454,
+    null,
+    null,
+    null,
+    362,
+    312
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2000,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "Hart",
+   "v": [
+    615,
+    532,
+    448,
+    365,
+    null,
+    null,
+    null,
+    273,
+    223
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2074,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    718,
+    633,
+    549,
+    465,
+    409,
+    371,
+    334,
+    366,
+    314
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2112,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision? AntiVirus Platinum UV",
+   "v": [
+    718,
+    633,
+    549,
+    465,
+    409,
+    371,
+    334,
+    366,
+    314
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2150,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    694,
+    610,
+    525,
+    441,
+    385,
+    348,
+    310,
+    342,
+    291
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2223,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    703,
+    615,
+    527,
+    441,
+    385,
+    348,
+    310,
+    342,
+    291
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2299,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    694,
+    610,
+    525,
+    441,
+    385,
+    348,
+    310,
+    342,
+    291
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2335,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DV Platinum UV / DV Flash UV",
+   "v": [
+    670,
+    586,
+    502,
+    417,
+    361,
+    324,
+    287,
+    319,
+    267
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2373,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision Silver UV / DV Sun UV",
+   "v": [
+    629,
+    545,
+    461,
+    376,
+    320,
+    283,
+    246,
+    278,
+    226
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2410,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    null,
+    508,
+    424,
+    339,
+    283,
+    246,
+    208,
+    null,
+    189
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2447,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    535,
+    451,
+    367,
+    283,
+    227,
+    189,
+    152,
+    185,
+    132
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2522,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Gold UV",
+   "v": [
+    773,
+    686,
+    599,
+    512,
+    null,
+    null,
+    null,
+    419,
+    365
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2634,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    736,
+    653,
+    571,
+    488,
+    null,
+    null,
+    null,
+    399,
+    348
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2672,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Silver UV",
+   "v": [
+    698,
+    616,
+    533,
+    450,
+    null,
+    null,
+    null,
+    361,
+    310
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2709,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    null,
+    581,
+    498,
+    416,
+    null,
+    null,
+    null,
+    null,
+    276
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2747,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    613,
+    530,
+    447,
+    364,
+    null,
+    null,
+    null,
+    275,
+    224
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2821,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    705,
+    618,
+    531,
+    444,
+    null,
+    null,
+    null,
+    347,
+    296
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2895,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision? Silver UV / DV Sun UV",
+   "v": [
+    652,
+    572,
+    491,
+    411,
+    null,
+    null,
+    null,
+    322,
+    274
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2933,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "Hart",
+   "v": [
+    567,
+    486,
+    406,
+    325,
+    null,
+    null,
+    null,
+    236,
+    188
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3007,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    669,
+    586,
+    502,
+    418,
+    362,
+    325,
+    288,
+    320,
+    268
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3046,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    650,
+    569,
+    487,
+    406,
+    351,
+    315,
+    279,
+    310,
+    260
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3119,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    658,
+    573,
+    487,
+    406,
+    351,
+    315,
+    279,
+    310,
+    260
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3194,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    650,
+    569,
+    487,
+    406,
+    351,
+    315,
+    279,
+    310,
+    260
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3231,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    627,
+    546,
+    464,
+    383,
+    328,
+    292,
+    256,
+    287,
+    237
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3269,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision Silver UV",
+   "v": [
+    588,
+    506,
+    425,
+    344,
+    289,
+    253,
+    217,
+    248,
+    198
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3306,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    null,
+    470,
+    389,
+    307,
+    253,
+    217,
+    181,
+    null,
+    162
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3342,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    497,
+    416,
+    335,
+    253,
+    199,
+    163,
+    127,
+    158,
+    107
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3456,
+   "idx": "1.5",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Duravision Platinum UV / DV Flash UV",
+   "v": [
+    750,
+    664,
+    578,
+    493,
+    null,
+    null,
+    null,
+    401,
+    348
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3494,
+   "idx": "CR39",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Duravision Silver UV",
+   "v": [
+    711,
+    625,
+    539,
+    454,
+    null,
+    null,
+    null,
+    362,
+    309
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3531,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Duravision Chrome UV",
+   "v": [
+    null,
+    590,
+    504,
+    418,
+    null,
+    null,
+    null,
+    null,
+    273
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3569,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    622,
+    536,
+    450,
+    365,
+    null,
+    null,
+    null,
+    273,
+    220
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3642,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "Duravision Platinum UV",
+   "v": [
+    655,
+    571,
+    486,
+    402,
+    346,
+    309,
+    271,
+    303,
+    252
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3718,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DV Platinum UV / DV Flash UV",
+   "v": [
+    631,
+    547,
+    462,
+    378,
+    322,
+    285,
+    247,
+    280,
+    228
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3755,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Duravision Silver UV / DV Sun UV",
+   "v": [
+    590,
+    506,
+    422,
+    337,
+    281,
+    244,
+    207,
+    239,
+    187
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3792,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Duravision Chrome UV",
+   "v": [
+    null,
+    469,
+    384,
+    300,
+    244,
+    207,
+    169,
+    null,
+    150
+   ]
+  },
+  {
+   "b": 4,
+   "y": 3830,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    497,
+    412,
+    328,
+    244,
+    188,
+    150,
+    113,
+    146,
+    93
+   ]
+  }
+ ],
+ "13": [
+  {
+   "b": 0,
+   "y": 612,
+   "idx": "",
+   "color": "",
+   "coat": "",
+   "v": [
+    null,
+    null,
+    null,
+    549,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 760,
+   "idx": "1.67",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    882,
+    795,
+    528,
+    474,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 835,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    598,
+    511,
+    474,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1248,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    745,
+    661,
+    394,
+    342,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1283,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    469,
+    371,
+    342,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1545,
+   "idx": "1.6",
+   "color": "PhotofusionX BlueGuardUV",
+   "coat": "Duravisione Goid oy DuraVision? Drivesafe UV",
+   "v": [
+    813,
+    727,
+    463,
+    411,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1619,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? AntiVirus Platinum UV DuraVision? Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    533,
+    447,
+    411,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 1881,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    743,
+    659,
+    400,
+    351,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2218,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    694,
+    610,
+    342,
+    291,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2254,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    417,
+    320,
+    291,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2516,
+   "idx": "1.59",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    758,
+    675,
+    420,
+    370,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2552,
+   "idx": "Policarbonato",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    488,
+    405,
+    370,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2816,
+   "idx": "",
+   "color": "Polarizado",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    690,
+    610,
+    360,
+    312,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3114,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Drivesafe UV",
+   "v": [
+    650,
+    568,
+    310,
+    260,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3151,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Blueprotect UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    383,
+    289,
+    261,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3188,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    254
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3375,
+   "idx": "",
+   "color": "BlueGuardU Photofusion",
+   "coat": "ectv Dur:",
+   "v": [
+    null,
+    null,
+    null,
+    null,
+    493,
+    407,
+    371,
+    null
+   ]
+  }
+ ],
+ "14": [
+  {
+   "b": 0,
+   "y": 619,
+   "idx": "1.67",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    674,
+    606,
+    566,
+    540,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 663,
+   "idx": "MR7",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision AntiVirus Platinum UV",
+   "v": [
+    674,
+    606,
+    566,
+    540,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 708,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV",
+   "v": [
+    650,
+    583,
+    null,
+    516,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 752,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Silver UV",
+   "v": [
+    609,
+    541,
+    500,
+    475,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 795,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    571,
+    503,
+    463,
+    437,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 841,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    515,
+    447,
+    406,
+    381,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 0,
+   "y": 890,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    514,
+    457,
+    420,
+    400,
+    457,
+    400
+   ]
+  },
+  {
+   "b": 0,
+   "y": 936,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ AntiVirus Platinum UV",
+   "v": [
+    514,
+    457,
+    420,
+    400,
+    457,
+    400
+   ]
+  },
+  {
+   "b": 0,
+   "y": 980,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    490,
+    433,
+    396,
+    376,
+    433,
+    376
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1046,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    490,
+    433,
+    396,
+    376,
+    433,
+    376
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1091,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Blueprotect UV",
+   "v": [
+    490,
+    433,
+    396,
+    376,
+    433,
+    376
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1136,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV",
+   "v": [
+    466,
+    410,
+    372,
+    353,
+    410,
+    353
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1180,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Silver UV / DV Sun UV",
+   "v": [
+    426,
+    369,
+    332,
+    312,
+    369,
+    312
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1224,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision Chrome UV",
+   "v": [
+    388,
+    332,
+    294,
+    275,
+    332,
+    275
+   ]
+  },
+  {
+   "b": 0,
+   "y": 1268,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    333,
+    276,
+    239,
+    219,
+    276,
+    219
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1362,
+   "idx": "1.6",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    609,
+    542,
+    503,
+    477,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1407,
+   "idx": "MR8",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? AntiVirus Platinum UV",
+   "v": [
+    609,
+    542,
+    503,
+    477,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1452,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV",
+   "v": [
+    585,
+    518,
+    479,
+    453,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1496,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Silver UV",
+   "v": [
+    544,
+    478,
+    438,
+    412,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1541,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Chrome UV",
+   "v": [
+    507,
+    441,
+    401,
+    375,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1584,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    452,
+    385,
+    346,
+    319,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1653,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    458,
+    401,
+    378,
+    361,
+    401,
+    361
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1697,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision? AntiVirus Platinum UV",
+   "v": [
+    458,
+    401,
+    378,
+    361,
+    401,
+    361
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1743,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    434,
+    378,
+    354,
+    337,
+    378,
+    337
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1815,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    434,
+    378,
+    354,
+    337,
+    378,
+    337
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1860,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Blueprotect UV",
+   "v": [
+    434,
+    378,
+    354,
+    337,
+    378,
+    337
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1905,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV / DV Flash UV",
+   "v": [
+    410,
+    354,
+    330,
+    313,
+    354,
+    313
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1948,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Silver UV / DV Sun UV",
+   "v": [
+    370,
+    313,
+    289,
+    273,
+    313,
+    273
+   ]
+  },
+  {
+   "b": 1,
+   "y": 1993,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    333,
+    276,
+    252,
+    235,
+    276,
+    235
+   ]
+  },
+  {
+   "b": 1,
+   "y": 2037,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    277,
+    220,
+    196,
+    180,
+    220,
+    180
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2120,
+   "idx": "1.59",
+   "color": "Phototusion x BiueGuarduy",
+   "coat": "DuraVision Gold UV",
+   "v": [
+    565,
+    497,
+    457,
+    430,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2157,
+   "idx": "1.59 Policarbonato",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    538,
+    473,
+    435,
+    410,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2202,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision Silver UV",
+   "v": [
+    498,
+    434,
+    396,
+    371,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2246,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision? Chrome UV",
+   "v": [
+    463,
+    398,
+    null,
+    335,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2290,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    409,
+    344,
+    306,
+    281,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2358,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    null,
+    null,
+    307,
+    280,
+    347,
+    280
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2372,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    403,
+    347,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2404,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    null,
+    null,
+    298,
+    272,
+    337,
+    272
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2417,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    392,
+    337,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2509,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Gold UV",
+   "v": [
+    392,
+    337,
+    298,
+    272,
+    337,
+    272
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2554,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Blueprotect UV",
+   "v": [
+    392,
+    337,
+    298,
+    272,
+    337,
+    272
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2599,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision? Platinum UV",
+   "v": [
+    369,
+    314,
+    275,
+    249,
+    314,
+    249
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2644,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Silver UV",
+   "v": [
+    329,
+    275,
+    235,
+    210,
+    275,
+    210
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2688,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Chrome UV",
+   "v": [
+    294,
+    239,
+    200,
+    173,
+    239,
+    173
+   ]
+  },
+  {
+   "b": 2,
+   "y": 2732,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    239,
+    185,
+    146,
+    120,
+    185,
+    120
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2825,
+   "idx": "1.5",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV / DV Flash UV",
+   "v": [
+    512,
+    446,
+    406,
+    380,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2869,
+   "idx": "CR39 UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Silver UV",
+   "v": [
+    472,
+    405,
+    366,
+    340,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2914,
+   "idx": "UV Protect",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "DuraVision@ Chrome UV",
+   "v": [
+    435,
+    368,
+    329,
+    303,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 2958,
+   "idx": "",
+   "color": "Photofusion X BlueGuard UV",
+   "coat": "Hart",
+   "v": [
+    379,
+    312,
+    273,
+    247,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3019,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    null,
+    null,
+    287,
+    272,
+    323,
+    272
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3034,
+   "idx": "",
+   "color": "Clear BlueGuard UV",
+   "coat": "DuraVision@ Platinum UV",
+   "v": [
+    380,
+    323,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3126,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "DuraVision@ Platinum UV / DV Flash UV",
+   "v": [
+    356,
+    300,
+    264,
+    248,
+    300,
+    248
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3170,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Duravision Silver UV / DV Sun UV",
+   "v": [
+    316,
+    259,
+    223,
+    207,
+    259,
+    207
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3214,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Duravision Chrome UV",
+   "v": [
+    278,
+    222,
+    186,
+    170,
+    222,
+    170
+   ]
+  },
+  {
+   "b": 3,
+   "y": 3258,
+   "idx": "",
+   "color": "Clear UV",
+   "coat": "Hart",
+   "v": [
+    223,
+    166,
+    130,
+    114,
+    166,
+    114
+   ]
+  }
+ ]
+}

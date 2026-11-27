@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { ServicePageView } from "@/components/ServicePageView";
+import { CentroOftalmologicoView } from "@/components/CentroOftalmologicoView";
 import { buildMeta } from "@/lib/seo";
-import { services } from "@/content/services";
-
-const data = services.centro;
 
 export const metadata: Metadata = buildMeta({
-  title: data.metaTitle,
-  description: data.metaDescription,
-  path: data.path,
+  title: "Centro Oftalmológico y Quirófano en Loja | Óptica Loja",
+  description:
+    "Centro oftalmológico en Loja: Dra. Rosemary Guamán y Dr. Víctor Lomas. Cirugía ocular, quirófano propio, tratamiento de glaucoma, cataratas y retina con Pentacam y OCT.",
+  path: "/centro-oftalmologico-loja",
 });
 
 export default function Page() {
-  return <ServicePageView data={data} />;
+  return <CentroOftalmologicoView />;
 }

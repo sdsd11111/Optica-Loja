@@ -72,7 +72,7 @@ const timelineCards = [
     year: "Actualidad",
     title: "Dirección Clínica en Óptica Loja",
     desc: "Liderando una óptica clínica honesta, moderna y cercana, respaldada por médicos oftalmólogos para pacientes de toda la provincia de Loja y Zamora.",
-    img: "/images/marca-personal/optometrista-1.jpg",
+    img: "/images/dr. fernando lomas.webp",
     badge: "LIDERAZGO CLÍNICO",
   },
 ];
@@ -88,13 +88,13 @@ const teamDoctors = [
     name: "Dra. Rosemary Guamán",
     role: "Médico Oftalmóloga",
     spec: "Glaucoma, presión intraocular y polo anterior",
-    img: "/images/marca-personal/equipo-2.jpg",
+    img: "/images/dr. rosemary.webp",
   },
   {
     name: "Dr. Víctor Lomas",
     role: "Médico Oftalmólogo Cirujano",
     spec: "Cirugía ocular, retina y vítreo",
-    img: "/images/marca-personal/equipo-3.jpg",
+    img: "/images/dr. victor lomas.webp",
   },
   {
     name: "Dra. Janet Lomas",
@@ -215,7 +215,7 @@ export function DoctorPageView() {
               <div className="doc-hero__card">
                 <div className="doc-hero__card-glow" aria-hidden="true" />
                 <img
-                  src="/images/marca-personal/optometrista-1.jpg"
+                  src="/images/dr. fernando lomas.webp"
                   alt="Opt. Fernando Lomas, optometrista en Loja con bata médica"
                   className="doc-hero__img"
                   loading="eager"

@@ -1,75 +1,38 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/lib/site";
 
-const branches = [
-  {
-    id: "matriz",
-    name: "Matriz 10 de Agosto",
-    badge: "Principal",
-    street: "Calle 10 de Agosto, entre Olmedo y Juan José Peña",
-    city: "Loja, Ecuador",
-    hours: "Lun a Sáb 08:30 – 19:00",
-    phone: "072 586217",
-    embedUrl: "https://maps.google.com/maps?q=-3.996876,-79.1997391&hl=es&z=18&output=embed",
-    mapsUrl: "https://maps.app.goo.gl/fcBPP4TYbzVxaWks9",
-  },
-  {
-    id: "24demayo",
-    name: "Sucursal 24 de Mayo",
-    badge: "24 de Mayo",
-    street: "José Antonio Eguiguren y 24 de Mayo (Esq.)",
-    city: "Loja, Ecuador",
-    hours: "Lun a Sáb 08:30 – 19:00",
-    phone: "072 586217",
-    embedUrl: "https://maps.google.com/maps?q=-3.9961444,-79.1981166&hl=es&z=18&output=embed",
-    mapsUrl: "https://maps.app.goo.gl/AAJb4B2317QnGB9T8",
-  },
-];
-
 export function Footer() {
-  const [activeBranch, setActiveBranch] = useState(branches[0]);
-
   return (
-    <footer className="ftr">
+    <footer className="ftr" role="contentinfo" aria-label="Pie de página de Óptica Loja">
       <div className="wrap ftr__grid">
-        {/* COLUMNA 1: IZQUIERDA - Identidad, Páginas y Contacto/Redes SOLO ICONOS */}
-        <div className="ftr__col-left">
-          <div className="ftr__brand-header">
-            {/* Oculto solo en móvil vía CSS para no repetir con el logo */}
-            <h3 className="ftr__brand-title">ÓPTICA LOJA</h3>
-            <p className="ftr__tag">
-              Más de 25 años cuidando la salud visual en Loja. {site.tagline}
-            </p>
+        {/* ── COLUMNA 1: MARCA, LOGO GRANDE Y REDES ── */}
+        <div className="ftr__col-brand">
+          <div className="ftr__logo-wrap">
+            <Image
+              src="/logo-optica-blanco.png"
+              alt="Óptica Loja – ¡Lo mejor para tus ojos!"
+              width={420}
+              height={130}
+              className="ftr__main-logo"
+              priority={false}
+            />
           </div>
 
-          {/* Navegación rápida */}
-          <nav className="ftr__nav" aria-label="Navegación del sitio">
-            <h4 className="ftr__subh">Páginas</h4>
-            <ul className="ftr__nav-list">
-              <li><Link href="/">Inicio</Link></li>
-              <li><Link href="/examen-visual-loja">Examen visual</Link></li>
-              <li><Link href="/centro-oftalmologico-loja">Diagnóstico oftalmológico</Link></li>
-              <li><Link href="/terapia-visual-estrabismo-loja">Terapia visual</Link></li>
-              <li><Link href="/laboratorio-optico-loja">Lentes y laboratorio</Link></li>
-              <li><Link href="/lentes-de-contacto-loja">Lentes de contacto</Link></li>
-              <li><Link href="/productos-opticos-loja">Productos ópticos</Link></li>
-              <li><Link href="/sobre-nosotros">Sobre nosotros</Link></li>
-            </ul>
-          </nav>
+          <p className="ftr__tag">
+            Más de 25 años cuidando la salud visual en Loja. ¡Lo mejor para tus ojos!
+          </p>
 
-          {/* Redes Sociales y Canales Directos: SOLO ICONOS */}
           <div className="ftr__social-block">
-            <h4 className="ftr__subh">Conéctate con nosotros</h4>
-            <div className="ftr__social-bar">
+            <h4 className="ftr__social-title">Conéctate con nosotros</h4>
+            <div className="ftr__social-bar" aria-label="Redes sociales oficiales">
               {/* Instagram */}
               <a
                 href={site.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram de Óptica Loja"
+                aria-label="Instagram de Óptica Loja (se abre en nueva pestaña)"
                 className="social-icon-btn social-icon-btn--ig"
                 title="Instagram"
               >
@@ -83,7 +46,7 @@ export function Footer() {
                 href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook de Óptica Loja"
+                aria-label="Facebook de Óptica Loja (se abre en nueva pestaña)"
                 className="social-icon-btn social-icon-btn--fb"
                 title="Facebook"
               >
@@ -92,26 +55,26 @@ export function Footer() {
                 </svg>
               </a>
 
-              {/* TikTok Oficial SVG */}
+              {/* TikTok Oficial */}
               <a
                 href="https://www.tiktok.com/@opticaloja"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="TikTok de Óptica Loja"
+                aria-label="TikTok de Óptica Loja (se abre en nueva pestaña)"
                 className="social-icon-btn social-icon-btn--tk"
                 title="TikTok"
               >
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                   <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
                 </svg>
               </a>
 
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/fernando-lomas-946041161/"
+                href="https://www.linkedin.com/in/fernando-lomas-2b13a12a1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn de Fernando Lomas"
+                aria-label="LinkedIn de Fernando Lomas (se abre en nueva pestaña)"
                 className="social-icon-btn social-icon-btn--li"
                 title="LinkedIn"
               >
@@ -120,21 +83,21 @@ export function Footer() {
                 </svg>
               </a>
 
-              {/* WhatsApp (Solo Ícono) */}
+              {/* WhatsApp Oficial */}
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Óptica Loja, quiero hacer una consulta.")}`}
+                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Óptica Loja 👋 Deseo información y agendar una cita.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Escribir por WhatsApp a Óptica Loja"
+                aria-label="Escribir por WhatsApp a Óptica Loja (se abre en nueva pestaña)"
                 className="social-icon-btn social-icon-btn--wa"
-                title="WhatsApp: 099 812 3492"
+                title={`WhatsApp: ${site.whatsappDisplay}`}
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c4.56 0 8.25 3.69 8.25 8.24 0 2.2-.86 4.28-2.42 5.83a8.218 8.218 0 0 1-5.83 2.41c-1.47 0-2.92-.39-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.22-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
                 </svg>
               </a>
 
-              {/* Teléfono (Solo Ícono) */}
+              {/* Teléfono */}
               <a
                 href={site.phoneHref}
                 aria-label={`Llamar a Óptica Loja: ${site.phone}`}
@@ -142,106 +105,102 @@ export function Footer() {
                 title={`Llamar al ${site.phone}`}
               >
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </a>
             </div>
           </div>
         </div>
 
-        {/* COLUMNA 2: CENTRO - LOGO PROTAGONISTA ENORME Y LIMPIO */}
-        <div className="ftr__col-center">
-          <div className="ftr__logo-stage">
-            <img
-              src="/logo-optica-blanco.png"
-              alt="Óptica Loja – ¡Lo mejor para tus ojos!"
-              className="ftr__main-logo"
-            />
-          </div>
-        </div>
-
-        {/* COLUMNA 3: DERECHA - Google Maps Real con Tabs para las 2 Sucursales */}
-        <div className="ftr__col-right">
-          <div className="ftr__branch-header">
-            <h4 className="ftr__subh">Nuestras Sucursales</h4>
-            {/* Tabs de Selección */}
-            <div className="ftr__branch-tabs" role="tablist">
-              {branches.map((b) => {
-                const isActive = activeBranch.id === b.id;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveBranch(b)}
-                    className={`ftr__branch-tab ${isActive ? "ftr__branch-tab--active" : ""}`}
-                  >
-                    <span className="ftr__branch-name">{b.name}</span>
-                    <span className="ftr__branch-badge">{b.badge}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Tarjeta de Ubicación con Google Maps real */}
-          <div className="ftr__croquis-card">
-            {/* Cabecera de Dirección */}
-            <div className="ftr__croquis-info">
-              <p className="ftr__croquis-address">
-                📍 <strong>{activeBranch.street}</strong>
-              </p>
-              <div className="ftr__croquis-meta">
-                <span>🕒 {activeBranch.hours}</span>
-                <span className="ftr__croquis-city">{activeBranch.city}</span>
-              </div>
-            </div>
-
-            {/* Google Maps Real incrustado */}
-            <div className="ftr__map-embed-wrap">
-              <iframe
-                title={`Mapa de ${activeBranch.name}`}
-                src={activeBranch.embedUrl}
-                width="100%"
-                height="145"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="ftr__map-iframe"
-              />
-
-              {/* Overlay clickeable sobre el mapa — abre Google Maps */}
+        {/* ── COLUMNA 2: LOCALES CON ENLACES A GOOGLE MAPS ── */}
+        <div className="ftr__col-locales">
+          <h4 className="ftr__col-title">Locales</h4>
+          <ul className="ftr__locales-list">
+            <li>
               <a
-                href={activeBranch.mapsUrl}
+                href="https://maps.app.goo.gl/auvJga39Z6uuZjGU7"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ftr__map-overlay"
-                aria-label={`Abrir ${activeBranch.name} en Google Maps`}
-              />
-
-              {/* Botón flotante para abrir ruta completa en Google Maps */}
-              <a
-                href={activeBranch.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ftr__croquis-btn"
+                className="ftr__locale-link"
               >
-                <span>Abrir en Maps</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <div className="ftr__locale-header">
+                  <span className="ftr__locale-dot" />
+                  <strong>Matriz 10 de Agosto</strong>
+                  <span className="ftr__locale-arrow">↗</span>
+                </div>
+                <span className="ftr__locale-address">
+                  Calle 10 de Agosto, entre Olmedo y Juan José Peña
+                </span>
               </a>
+            </li>
+
+            <li>
+              <a
+                href="https://maps.app.goo.gl/13qziwxprYgy7VVr5"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ftr__locale-link"
+              >
+                <div className="ftr__locale-header">
+                  <span className="ftr__locale-dot" />
+                  <strong>Sucursal 24 de Mayo</strong>
+                  <span className="ftr__locale-arrow">↗</span>
+                </div>
+                <span className="ftr__locale-address">
+                  José Antonio Eguiguren y 24 de Mayo (Esq.)
+                </span>
+              </a>
+            </li>
+
+            <li className="ftr__locale-item--proximo">
+              <div className="ftr__locale-header">
+                <span className="ftr__locale-dot ftr__locale-dot--gold" />
+                <strong>Nueva Sucursal Centro</strong>
+                <span className="ftr__badge-proximo">Próximamente</span>
+              </div>
+              <span className="ftr__locale-address">
+                Sector comercial central de Loja
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        {/* ── COLUMNA 3: HORARIOS DE ATENCIÓN ── */}
+        <div className="ftr__col-horarios">
+          <h4 className="ftr__col-title">Horario</h4>
+          <div className="ftr__horarios-card">
+            <div className="ftr__horario-row ftr__horario-row--active">
+              <span className="ftr__horario-dias">Lun a Vie</span>
+              <strong className="ftr__horario-horas">08:30 – 19:00</strong>
+            </div>
+
+            <div className="ftr__horario-row">
+              <span className="ftr__horario-dias">Sábados</span>
+              <strong className="ftr__horario-horas">08:30 – 19:00</strong>
+            </div>
+
+            <div className="ftr__horario-row">
+              <span className="ftr__horario-dias">Domingos</span>
+              <span className="ftr__horario-cita">Cerrado</span>
+            </div>
+
+            <div className="ftr__horario-status">
+              <span className="ftr__live-indicator" />
+              <span>
+                <strong>Abierto ahora</strong> · Atención de lunes a sábado en Loja
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Línea legal y créditos */}
+      {/* ── BARRA LEGAL Y CRÉDITOS ── */}
       <div className="wrap ftr__legal">
         <div className="ftr__legal-row">
           <p className="ftr__copy">
+            <strong>Óptica Loja – ¡Lo mejor para tus ojos!</strong> &copy; {new Date().getFullYear()} Loja, Ecuador.
+          </p>
+          <p className="ftr__credits">
             Diseñado por{" "}
             <a
               href="https://cesarreyesjaramillo.com/"
@@ -250,14 +209,12 @@ export function Footer() {
               className="ftr__author-link"
             >
               César Reyes
-            </a>{" "}
-            | Óptica Loja 2026 Loja-Ecuador
-          </p>
-          <p className="ftr__disclaimer">
-            La información de este sitio es educativa y no reemplaza una consulta médica presencial.
+            </a>
           </p>
         </div>
       </div>
     </footer>
   );
 }
+
+export default Footer;

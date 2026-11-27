@@ -4,12 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { nav, waLink } from "@/lib/site";
+import { navGroups, waLink } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [visible, setVisible] = useState(true);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -19,36 +18,11 @@ export function Header() {
     };
   }, [open]);
 
-  // Desaparece al hacer scroll hacia abajo, y aparece al hacer scroll hacia arriba o al estar en el top
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // En el top de la página siempre visible
-      if (currentScrollY <= 20) {
-        setVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 70) {
-        // Scroll hacia abajo: ocultar
-        setVisible(false);
-      } else if (currentScrollY < lastScrollY) {
-        // Scroll hacia arriba: mostrar
-        setVisible(true);
-      }
-
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
-      <header className={`hdr-clean-wrap ${visible ? "hdr-clean-wrap--visible" : "hdr-clean-wrap--hidden"}`}>
+      <header className="hdr-clean-wrap">
         <div className="hdr-clean">
           {/* Botón para abrir el menú lateral desde la izquierda */}
           <button
@@ -68,7 +42,7 @@ export function Header() {
 
           {/* Logo Oficial Óptica Loja */}
           <Link href="/" className="hdr-clean__logo" aria-label="Óptica Loja, ir al inicio">
-            <Logo height={48} />
+            <Logo height={56} />
           </Link>
 
           {/* Acceso rápido a WhatsApp / Cita */}
@@ -98,49 +72,50 @@ export function Header() {
         aria-label="Navegación del sitio"
       >
         <div className="drawer-left__header">
-          <Link href="/" onClick={() => setOpen(false)} aria-label="Inicio">
-            <Logo height={48} />
-          </Link>
           <button
             type="button"
-            className="drawer-left__close"
+            className="drawer-left__close drawer-left__close--left"
             onClick={() => setOpen(false)}
             aria-label="Cerrar menú"
           >
             ✕
           </button>
+          <Link href="/" onClick={() => setOpen(false)} aria-label="Inicio" className="drawer-left__logo-link">
+            <Logo height={44} />
+          </Link>
+          <div className="drawer-left__close-spacer" aria-hidden="true" />
         </div>
 
         <div className="drawer-left__body">
-          <span className="drawer-left__title">Servicios & Especialidades</span>
-          <nav className="drawer-left__nav">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className={isActive(n.href) ? "is-active" : ""}
-                aria-current={isActive(n.href) ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                <span>{n.label}</span>
-                <span className="drawer-arrow">→</span>
-              </Link>
-            ))}
-          </nav>
+          {navGroups.map((group, idx) => (
+            <div key={idx} className="drawer-left__group">
+              <span className="drawer-left__title">{group.title}</span>
+              <nav className="drawer-left__nav">
+                {group.items.map((n) => (
+                  <Link
+                    key={n.href}
+                    href={n.href}
+                    className={`drawer-link-item ${isActive(n.href) ? "is-active" : ""}`}
+                    aria-current={isActive(n.href) ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="drawer-link-item__label">{n.label}</span>
+                    <span className="drawer-arrow">→</span>
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          ))}
 
           <div className="drawer-left__footer">
             <a
               className="btn btn--primary drawer-btn-wa"
-              href={waLink("Hola Óptica Loja, quiero agendar una cita.")}
+              href={waLink("Hola Óptica Loja, quiero agendar una consulta.")}
               target="_blank"
               rel="noopener noreferrer"
             >
-              📲 Agendar por WhatsApp
+              <span>Agendar por WhatsApp</span>
             </a>
-            <p className="drawer-left__info">
-              📍 Bernardo Valdivieso y 10 de Agosto, Loja<br/>
-              ⏰ Lun a Sáb: 08:30 - 19:00
-            </p>
           </div>
         </div>
       </aside>

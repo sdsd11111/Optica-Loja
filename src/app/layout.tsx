@@ -5,8 +5,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { CitaWidget } from "@/components/CitaWidget";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { GlobalImageLightbox } from "@/components/GlobalImageLightbox";
+import { LightboxProvider } from "@/components/LightboxModal";
 import { orgSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -35,9 +38,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   formatDetection: { telephone: true },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/optica-favicon-completo.ico", sizes: "any" },
+      { url: "/optica-favicon-completo.png", type: "image/png" },
+    ],
+    shortcut: "/optica-favicon-completo.ico",
+    apple: "/optica-favicon-completo.png",
   },
   openGraph: {
     title: "Óptica Loja | Lentes ZEISS · Examen Visual · Diagnóstico Oftalmológico en Loja",
@@ -48,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://optica-loja.vercel.app/optica-logo-1200x630.jpg",
+        url: "/optica-og-whatsapp-1200x630.jpg",
         width: 1200,
         height: 630,
         alt: "Óptica Loja - Lo mejor para tus ojos",
@@ -60,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Óptica Loja | Lentes ZEISS · Examen Visual · Diagnóstico Oftalmológico en Loja",
     description: "Centro óptico y oftalmológico en Loja, Ecuador. Examen visual completo, lentes alemanes ZEISS, terapia visual, diagnóstico oftalmológico y taller propio. ¡Lo mejor para tus ojos!",
-    images: ["https://optica-loja.vercel.app/optica-logo-1200x630.jpg"],
+    images: ["/optica-og-whatsapp-1200x630.jpg"],
   },
 };
 
@@ -74,14 +80,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-EC" className={`${geistSans.variable} ${inter.variable}`}>
       <body>
-        <a className="skip" href="#contenido">Saltar al contenido</a>
-        <Header />
-        <main id="contenido">{children}</main>
-        <Footer />
-        <WhatsAppFab />
-        <CitaWidget />
-        <JsonLd data={orgSchema()} />
-        <ScrollReveal />
+        <LightboxProvider>
+          <a className="skip" href="#contenido">Saltar al contenido</a>
+          <Header />
+          <main id="contenido">{children}</main>
+          <Footer />
+          <WhatsAppFab />
+          <CitaWidget />
+          <MobileActionBar />
+          <JsonLd data={orgSchema()} />
+          <ScrollReveal />
+          <GlobalImageLightbox />
+        </LightboxProvider>
       </body>
     </html>
   );
