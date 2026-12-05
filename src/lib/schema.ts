@@ -1,6 +1,5 @@
 import { site } from "./site";
 import type { Faq } from "@/content/services";
-import type { Post } from "@/content/posts";
 
 const DAY: Record<string, string> = {};
 
@@ -72,25 +71,11 @@ export function personSchema() {
     name: "Fernando Lomas",
     jobTitle: "Optometrista",
     description: "Optometrista en Loja, Máster en Ciencias de la Visión.",
-    url: `${site.url}/dr-fernando-lomas`,
+    url: `${site.url}/examen-visual-loja`,
     worksFor: { "@id": `${site.url}/#negocio` },
     knowsAbout: ["Optometría", "Terapia visual", "Lentes ZEISS", "Lentes de contacto"],
     sameAs: [site.social.instagram],
   };
 }
 
-export function articleSchema(post: Post) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.date,
-    inLanguage: "es-EC",
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-    author: { "@type": "Person", name: "Fernando Lomas", url: `${site.url}/dr-fernando-lomas` },
-    publisher: { "@id": `${site.url}/#negocio` },
-    image: `${site.url}/og.png`,
-  };
-}
+

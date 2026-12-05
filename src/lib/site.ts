@@ -5,7 +5,7 @@
 export const site = {
   name: "Óptica Loja",
   tagline: "¡Lo mejor para tus ojos!",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://optica-loja.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.opticalojaec.com").replace(/\/$/, ""),
 
   // Teléfonos oficiales de Óptica Loja
   phone: "072 586217",
@@ -68,6 +68,7 @@ export const navGroups = [
     items: [
       { href: "/centro-oftalmologico-loja", label: "Consulta & Atención Oftalmológica" },
       { href: "/diagnostico-oftalmologico-loja", label: "Diagnóstico Tecnológico (Pentacam, OCT)" },
+      { href: "/cirugia-ocular-loja", label: "Cirugía Ocular & Láser" },
     ],
   },
 ];
@@ -80,5 +81,4 @@ export const nav = [
   { href: "/lentes-zeiss-loja", label: "Lunas ZEISS" },
   { href: "/centro-oftalmologico-loja", label: "Consulta oftalmológica" },
   { href: "/diagnostico-oftalmologico-loja", label: "Diagnóstico tecnológico" },
-  { href: "/sobre-nosotros", label: "Sobre nosotros" },
 ];

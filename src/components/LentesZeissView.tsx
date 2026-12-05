@@ -287,7 +287,7 @@ export function LentesZeissView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Precisión Alemana ZEISS ─── */}
-      <section className="lz-hero" data-reveal="fade">
+      <section className="lz-hero hero-enter">
         <div className="wrap">
           <div className="lz-hero__grid">
             <div className="lz-hero__content">
@@ -307,18 +307,17 @@ export function LentesZeissView() {
               </p>
 
               <div className="lz-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary lz-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo cotizar mis Lunas ZEISS con mi receta visual.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Cotizar Lunas</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <a href="#tecnologias" className="btn btn--outline">
                   <span>Explorar Tecnologías ↓</span>

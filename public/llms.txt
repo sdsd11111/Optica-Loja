@@ -1,0 +1,34 @@
+# Óptica Loja
+
+> ¡Lo mejor para tus ojos! Centro optométrico y oftalmológico en Loja, Ecuador.
+
+- Sitio web: https://www.opticalojaec.com
+- Dirección: Calle 10 de Agosto, entre Olmedo y Juan José Peña, Loja, Ecuador
+- Teléfono: 072 586217
+- WhatsApp: +593 98 457 0666
+
+## Páginas principales
+
+- [Inicio](https://www.opticalojaec.com/)
+- [Sobre nosotros](https://www.opticalojaec.com/sobre-nosotros)
+- [Blog](https://www.opticalojaec.com/blog)
+
+## Servicios
+
+- [Examen visual en Loja](https://www.opticalojaec.com/examen-visual-loja)
+- [Lentes ZEISS en Loja](https://www.opticalojaec.com/lentes-zeiss-loja)
+- [Lentes de contacto en Loja](https://www.opticalojaec.com/lentes-de-contacto-loja)
+- [Terapia visual y estrabismo en Loja](https://www.opticalojaec.com/terapia-visual-estrabismo-loja)
+- [Baja visión en Loja](https://www.opticalojaec.com/baja-vision-loja)
+- [Diagnóstico oftalmológico en Loja](https://www.opticalojaec.com/diagnostico-oftalmologico-loja)
+- [Centro oftalmológico en Loja](https://www.opticalojaec.com/centro-oftalmologico-loja)
+- [Cirugía ocular en Loja](https://www.opticalojaec.com/cirugia-ocular-loja)
+- [Laboratorio óptico en Loja](https://www.opticalojaec.com/laboratorio-optico-loja)
+- [Urgencias oculares en Loja](https://www.opticalojaec.com/urgencias-oculares-loja)
+- [Productos ópticos en Loja](https://www.opticalojaec.com/productos-opticos-loja)
+- [Opt. Fernando Lomas](https://www.opticalojaec.com/dr-fernando-lomas)
+
+## Sitemap y rastreo
+
+- Sitemap: https://www.opticalojaec.com/sitemap.xml
+- Robots: https://www.opticalojaec.com/robots.txt

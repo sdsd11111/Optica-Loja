@@ -32,7 +32,9 @@ export default function Home() {
       <HeroSlider />
 
       {/* ── 1.1 TU CITA EN UN MINUTO (Conversión directa inspirada en Optimas) ── */}
-      <CitaRapidaSection />
+      <div data-reveal="up">
+        <CitaRapidaSection />
+      </div>
 
       {/* ── 1.2 NUESTRO EQUIPO MÉDICO & OPTOMÉTRICO (Especialistas de Referencia) ── */}
       <EquipoHomeSection />

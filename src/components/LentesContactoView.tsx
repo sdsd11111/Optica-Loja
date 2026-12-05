@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -111,7 +112,7 @@ export function LentesContactoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Libertad Visual & Adaptación Corneal ─── */}
-      <section className="lc-hero" data-reveal="fade">
+      <section className="lc-hero hero-enter">
         <div className="wrap">
           <div className="lc-hero__grid">
             <div className="lc-hero__content">
@@ -131,23 +132,23 @@ export function LentesContactoView() {
               </p>
 
               <div className="lc-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary lc-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo agendar una Prueba de Adaptación de Lentes de Contacto en la Matriz 10 de Agosto.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Cita</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <a href="#catalogo" className="btn btn--outline">
                   <span>Ver Catálogo ↓</span>
                 </a>
               </div>
+              <HeroSchedulePill />
             </div>
 
             <div className="lc-hero__media">

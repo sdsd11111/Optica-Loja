@@ -31,7 +31,7 @@ export const SERVICE_CATALOG = [
     emoji: "🧠",
   },
   {
-    href: "/laboratorio-optico-loja",
+    href: "/lentes-zeiss-loja",
     badge: "TALLER & MONTAJE",
     title: "Lentes y laboratorio óptico",
     desc: "Biselado computarizado, calibración de monturas, lunas ZEISS y prótesis oculares.",
@@ -49,7 +49,7 @@ export const SERVICE_CATALOG = [
     emoji: "💧",
   },
   {
-    href: "/productos-opticos-loja",
+    href: "/#catalogo",
     badge: "CATÁLOGO & ACCESORIOS",
     title: "Productos y armazones ópticos",
     desc: "Armazones de tendencia, gafas de sol UV400, soluciones de limpieza y accesorios.",

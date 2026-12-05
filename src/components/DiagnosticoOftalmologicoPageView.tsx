@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -42,7 +43,7 @@ const EQUIPOS: EquipoDiagnostico[] = [
     duracion: "5 a 8 minutos",
     requiereDilatacion: "No requiere gotas para dilatar",
     entrega: "Informe digital e impreso en 24h",
-    especialista: "Dr. Fernando Lomas (Optometría & Diagnóstico Corneal)",
+    especialista: "Opt. Fernando Lomas (Optometría & Diagnóstico Corneal)",
     waMensaje: "Hola Óptica Loja, deseo agendar un estudio con Pentacam HR (tomografía corneal)."
   },
   {
@@ -290,7 +291,7 @@ export function DiagnosticoOftalmologicoPageView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: TECNOLOGÍA CLÍNICA DE TERCER NIVEL ─── */}
-      <section className="diag-hero" data-reveal="fade">
+      <section className="diag-hero hero-enter">
         <div className="wrap">
           <div className="diag-hero__grid">
             <div className="diag-hero__content">
@@ -310,23 +311,23 @@ export function DiagnosticoOftalmologicoPageView() {
               </p>
 
               <div className="diag-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary diag-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo información y agendar un estudio diagnóstico (Pentacam / OCT / Campimetría).")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Estudio</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <a href="#showroom" className="btn btn--outline">
                   <span>Ver Equipos ↓</span>
                 </a>
               </div>
+              <HeroSchedulePill />
 
               <div className="diag-hero__specs-strip">
                 <div className="diag-spec-item">

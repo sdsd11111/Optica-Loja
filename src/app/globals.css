@@ -354,7 +354,7 @@ p { margin: 0 0 1em; }
     opacity: 0.12;
   }
   .hero-lens-bg--sharp {
-    opacity: 0.22;
+    opacity: 0.36;
   }
   .hero-lens-ring {
     opacity: 0.35;  /* El anillo del lente: muy sutil pero visible como elemento de marca */
@@ -1936,7 +1936,7 @@ p { margin: 0 0 1em; }
 .fab:hover { transform: scale(1.07); color: #fff; }
 /* Footer Arquitectura 3 Columnas: Izquierda (Info/Nav/Redes) - Centro (Logo Gran Impacto) - Derecha (Tabs Sucursales & Croquis) */
 .ftr {
-  background: linear-gradient(180deg, #323235 0%, #1e1e20 100%);
+  background: linear-gradient(180deg, #27a9e1 0%, #1b8ec2 100%);
   color: #e2e8f0;
   padding: 3.2rem 0 1.5rem;
   border-top: 2px solid #27a9e1;
@@ -3734,31 +3734,298 @@ p { margin: 0 0 1em; }
    porque si está en html rompe el IntersectionObserver en móvil.
    ============================================================ */
 [data-reveal] {
+  --reveal-x: 0px;
+  --reveal-y: 46px;
+  --reveal-scale: 0.985;
   opacity: 0;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
   will-change: transform, opacity;
   transition:
-    opacity 0.75s cubic-bezier(0.25, 1, 0.5, 1),
-    transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Escritorio: movimientos más dramáticos */
-[data-reveal="left"]  { transform: translateX(-70px); }
-[data-reveal="right"] { transform: translateX(70px); }
-[data-reveal="up"]    { transform: translateY(50px); }
-[data-reveal="zoom"]  { transform: scale(0.93); }
-[data-reveal="fade"]  { transform: none; }
+/* Escritorio: movimientos elegantes y controlados */
+[data-reveal="left"]  { --reveal-x: -56px; --reveal-y: 0px; --reveal-scale: 1; }
+[data-reveal="right"] { --reveal-x: 56px;  --reveal-y: 0px; --reveal-scale: 1; }
+[data-reveal="up"]    { --reveal-x: 0px;   --reveal-y: 46px; --reveal-scale: 0.985; }
+[data-reveal="zoom"]  { --reveal-x: 0px;   --reveal-y: 0px; --reveal-scale: 0.94; }
+[data-reveal="fade"]  { --reveal-x: 0px;   --reveal-y: 0px; --reveal-scale: 1; }
 
 /* Móvil: movimientos mínimos para evitar overflow horizontal */
 @media (max-width: 768px) {
-  [data-reveal="left"]  { transform: translateX(-20px); }
-  [data-reveal="right"] { transform: translateX(20px); }
-  [data-reveal="up"]    { transform: translateY(24px); }
-  [data-reveal="zoom"]  { transform: scale(0.97); }
+  [data-reveal]         { --reveal-y: 30px; --reveal-scale: 0.99; }
+  [data-reveal="left"]  { --reveal-x: -24px; --reveal-y: 0px; --reveal-scale: 1; }
+  [data-reveal="right"] { --reveal-x: 24px;  --reveal-y: 0px; --reveal-scale: 1; }
+  [data-reveal="zoom"]  { --reveal-scale: 0.96; }
 }
 
 [data-revealed="true"] {
-  opacity: 1 !important;
-  transform: none !important;
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ── Entrada inicial (primer paint) ─────────────────────────────────────────
+   Se aplica desde el script de arranque de layout.tsx. Usa una animación CSS
+   en lugar de transition para que el efecto SÍ se vea aunque la hidratación
+   de React llegue tarde (primera visita / caché fría).
+   ─────────────────────────────────────────────────────────────────────────── */
+@keyframes revealBootUp {
+  from { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealBootLeft {
+  from { opacity: 0; transform: translate3d(-56px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealBootRight {
+  from { opacity: 0; transform: translate3d(56px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealBootZoom {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealBootFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* Versión suave para "reducir movimiento": fade con un leve desplazamiento */
+@keyframes revealBootSoft {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+[data-reveal-boot="up"]    { animation: revealBootUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-reveal-boot="left"]  { animation: revealBootLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-reveal-boot="right"] { animation: revealBootRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-reveal-boot="zoom"]  { animation: revealBootZoom 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-reveal-boot="fade"]  { animation: revealBootFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+[data-reveal-boot="stagger"] > * {
+  animation: revealBootUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-reveal-boot="stagger"] > *:nth-child(1) { animation-delay: 0ms; }
+[data-reveal-boot="stagger"] > *:nth-child(2) { animation-delay: 90ms; }
+[data-reveal-boot="stagger"] > *:nth-child(3) { animation-delay: 180ms; }
+[data-reveal-boot="stagger"] > *:nth-child(4) { animation-delay: 270ms; }
+[data-reveal-boot="stagger"] > *:nth-child(5) { animation-delay: 360ms; }
+[data-reveal-boot="stagger"] > *:nth-child(6) { animation-delay: 450ms; }
+
+/* Cascada automática para grillas / listas */
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.99);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal-stagger][data-revealed="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(1) { transition-delay: 0ms; }
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(2) { transition-delay: 90ms; }
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(3) { transition-delay: 180ms; }
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(4) { transition-delay: 270ms; }
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(5) { transition-delay: 360ms; }
+[data-reveal-stagger][data-revealed="true"] > *:nth-child(6) { transition-delay: 450ms; }
+
+/* Entrada CSS del Hero: sube, enfoca desde un leve blur y escala.
+   Es lo suficientemente notoria para sentirse premium, pero sin ser molesta. */
+@keyframes heroEnterUp {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 28px, 0) scale(0.99);
+    filter: blur(6px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+/* Fallback con "reducir movimiento": fade + mini desplazamiento, sin blur ni zoom */
+@keyframes heroEnterSoft {
+  from { opacity: 0.4; transform: translate3d(0, 16px, 0) scale(0.992); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-enter {
+  animation: heroEnterUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Pausada hasta que layout.tsx activa las animaciones. El !important es
+     clave con "reducir movimiento": la regla global de 0.01ms la terminaba
+     antes de que se viera. */
+  animation-play-state: paused !important;
+  will-change: transform, opacity, filter;
+}
+html.animations-ready .hero-enter { animation-play-state: running !important; }
+.hero-enter-d1 { animation-delay: 80ms; }
+.hero-enter-d2 { animation-delay: 160ms; }
+.hero-enter-d3 { animation-delay: 240ms; }
+.hero-enter-d4 { animation-delay: 320ms; }
+
+@media (max-width: 768px) {
+  .hero-enter { animation-duration: 0.7s; }
+  .hero-enter-d1 { animation-delay: 60ms; }
+  .hero-enter-d2 { animation-delay: 120ms; }
+  .hero-enter-d3 { animation-delay: 180ms; }
+  .hero-enter-d4 { animation-delay: 240ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: heroEnterSoft 0.75s ease both !important;
+    animation-play-state: paused !important;
+  }
+  html.animations-ready .hero-enter {
+    animation-play-state: running !important;
+    /* Specificity beats the global reduced-motion 0.01ms override */
+    animation-duration: 0.75s !important;
+  }
+  .hero-enter-d1 { animation-delay: 60ms !important; }
+  .hero-enter-d2 { animation-delay: 120ms !important; }
+  .hero-enter-d3 { animation-delay: 180ms !important; }
+  .hero-enter-d4 { animation-delay: 240ms !important; }
+  [data-reveal-boot],
+  [data-reveal-boot] > * {
+    animation: revealBootSoft 0.8s ease both !important;
+  }
+  [data-reveal-boot="stagger"] > *:nth-child(2) { animation-delay: 80ms !important; }
+  [data-reveal-boot="stagger"] > *:nth-child(3) { animation-delay: 160ms !important; }
+  [data-reveal-boot="stagger"] > *:nth-child(4) { animation-delay: 240ms !important; }
+  [data-reveal-boot="stagger"] > *:nth-child(5) { animation-delay: 320ms !important; }
+  [data-reveal-boot="stagger"] > *:nth-child(6) { animation-delay: 400ms !important; }
+  /* Aun con movimiento reducido, que el fade se note: 18px y 0.8s */
+  [data-reveal] {
+    transform: translate3d(0, 18px, 0) !important;
+    transition: opacity 0.8s ease, transform 0.8s ease !important;
+  }
+  [data-revealed="true"] { transform: none !important; }
+  [data-reveal-stagger] > * {
+    transform: translate3d(0, 12px, 0) !important;
+    transition: opacity 0.75s ease, transform 0.75s ease !important;
+  }
+  [data-reveal-stagger][data-revealed="true"] > * { transform: none !important; }
+}
+
+/* Móvil: el hero entra como bloque desde el costado, más natural que el fade
+   parcial y sin el hueco de esperar animaciones por elemento. */
+@media (max-width: 768px) {
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hs-split__main .hs-split__content {
+    animation: mobileHeroContentIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-duration: 0.9s !important;
+  }
+  .hs-split__main .hs-split__bg-wrap {
+    animation: mobileHeroImageIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-duration: 1s !important;
+  }
+}
+@keyframes mobileHeroContentIn {
+  /* Sin fade: el bloque siempre es legible, solo entra desde el costado */
+  from { transform: translate3d(-34px, 0, 0); }
+  to   { transform: none; }
+}
+@keyframes mobileHeroImageIn {
+  from { opacity: 0.85; transform: translate3d(18px, 0, 0) scale(1.01); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Héroes de las páginas secundarias: el contenido entra desde el costado */
+@media (max-width: 768px) {
+  section.hero-enter > .wrap {
+    animation: mobileHeroSectionIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-duration: 0.9s !important;
+  }
+  /* Páginas de servicio con hero tipo Home (imagen + tarjeta de título) */
+  section.hs.service-hero-hs {
+    animation: serviceHeroImageIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-duration: 0.9s !important;
+  }
+  .has-strip-container.service-strip-container > .wrap {
+    animation: mobileHeroSectionIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-duration: 0.9s !important;
+  }
+}
+@keyframes mobileHeroSectionIn {
+  from { opacity: 1; transform: translate3d(-30px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes serviceHeroImageIn {
+  from { opacity: 0.75; transform: scale(1.025); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* En móvil, la tarjeta flotante del hero deja de superponerse a la foto:
+   pasa a mostrarse debajo de la imagen, dentro del mismo marco. */
+@media (max-width: 900px) {
+  /* Reserva una franja inferior en los heroes secundarios para que las
+     3 flechas queden debajo de las tarjetas de confianza, sin pisarlas. */
+  section.hero-enter {
+    padding-bottom: 5.5rem !important;
+  }
+  [class$="__card-image"] {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  [class$="__card-image"] > [class$="__img"] {
+    height: auto !important;
+    border-radius: 1.5rem;
+    box-shadow: 0 18px 40px -16px rgba(11, 31, 58, 0.28);
+  }
+  [class$="__floating-card"] {
+    position: static !important;
+    margin-top: 1rem;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+}
+
+/* Móvil: las secciones, cards y listas también entran desde el costado */
+@media (max-width: 768px) {
+  [data-reveal]:not([data-reveal-boot]) {
+    transform: translate3d(-30px, 0, 0) !important;
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  [data-reveal="right"]:not([data-reveal-boot]) {
+    transform: translate3d(30px, 0, 0) !important;
+  }
+  [data-reveal="zoom"]:not([data-reveal-boot]) {
+    transform: scale(0.96) !important;
+  }
+  [data-reveal="fade"]:not([data-reveal-boot]) {
+    transform: translate3d(-22px, 0, 0) !important;
+  }
+  [data-revealed="true"]:not([data-reveal-boot]) {
+    transform: none !important;
+  }
+  [data-reveal-stagger]:not([data-reveal-boot]) > * {
+    transform: translate3d(-24px, 0, 0) !important;
+    transition:
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  [data-reveal-stagger][data-revealed="true"] > * {
+    transform: none !important;
+  }
 }
 
 /* ============================================================
@@ -4389,16 +4656,16 @@ p { margin: 0 0 1em; }
 @media (max-width: 768px) {
   /* Widget lateral compacto en la parte inferior IZQUIERDA en celular: JUSTO ENCIMA DE LA BARRA DE ABAJO */
   .cita-floating-card {
-    top: auto;
-    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-    left: 0.85rem;
-    right: auto;
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: -2px;
     z-index: 105;
-    transform: scale(0.85);
+    transform: translateY(-50%) translateX(120%);
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
-    border-radius: 1rem;
+    border-radius: 1rem 0 0 1rem;
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     padding: 0.55rem 0.7rem;
     gap: 0.5rem;
@@ -4408,12 +4675,12 @@ p { margin: 0 0 1em; }
   }
 
   .cita-floating-card--visible {
-    transform: scale(1);
+    transform: translateY(-50%) translateX(0);
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
     display: flex !important;
-    animation: attentionBounceLeft 4s ease-in-out infinite;
+    animation: attentionBounce 4s ease-in-out infinite;
     animation-delay: 0.8s;
   }
 
@@ -4463,15 +4730,15 @@ p { margin: 0 0 1em; }
   }
 
   .cita-floating-card__close {
-    width: 18px;
-    height: 18px;
-    top: -6px;
-    left: -6px;
+    width: 28px;
+    height: 28px;
+    top: -10px;
+    left: -10px;
   }
 
   .cita-floating-card__close svg {
-    width: 11px;
-    height: 11px;
+    width: 15px;
+    height: 15px;
   }
 
   .cita-modal-dialog {
@@ -10928,7 +11195,7 @@ p { margin: 0 0 1em; }
 .ev-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. Hero Dedicado Imponente al 70% del Viewport (Moderno y Tecnológico) */
@@ -11851,7 +12118,7 @@ p { margin: 0 0 1em; }
 .co-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. Hero Quirúrgico al 70vh */
@@ -12512,7 +12779,7 @@ p { margin: 0 0 1em; }
 .tv-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Hero Terapia Visual al 70vh */
@@ -13038,7 +13305,7 @@ p { margin: 0 0 1em; }
 .lc-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. Hero Lentes de Contacto al 70vh */
@@ -13557,7 +13824,7 @@ p { margin: 0 0 1em; }
 .lz-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. Hero Lunas ZEISS al 70vh */
@@ -14782,7 +15049,7 @@ p { margin: 0 0 1em; }
 .bv-page {
   background: var(--color-bg, #ffffff);
   color: var(--ink, #0f172a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. Hero Baja Visión al 70vh */
@@ -14856,10 +15123,21 @@ p { margin: 0 0 1em; }
 
 .bv-hero__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-wrap: nowrap;
+  gap: 0.7rem;
   align-items: center;
   margin-bottom: 2.25rem;
+}
+.bv-hero__actions .btn {
+  font-size: 0.9rem;
+  padding: 0.8rem 1.1rem;
+  white-space: nowrap;
+}
+
+/* En pantallas angostas sí permitimos que bajen para no desbordar */
+@media (max-width: 1080px) {
+  .bv-hero__actions { flex-wrap: wrap; }
+  .bv-hero__actions .btn { white-space: normal; }
 }
 
 .bv-hero__btn {
@@ -15701,7 +15979,7 @@ p { margin: 0 0 1em; }
 .diag-page {
   background-color: #f8fafc;
   color: var(--ink, #0b1f3a);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* 1. HERO AL 70% DEL VIEWPORT */
@@ -15779,16 +16057,25 @@ p { margin: 0 0 1em; }
 }
 
 .diag-hero__actions .btn--primary {
-  background: #0284c7;
+  background: linear-gradient(180deg, #38bdf8 0%, #27a9e1 100%);
   color: #ffffff;
-  border: none;
+  border: 1px solid #1b8ec0;
   font-weight: 700;
-  padding: 0.85rem 1.75rem;
-  border-radius: 9999px;
+  font-size: 1rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 0.85rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 24px rgba(39, 169, 225, 0.3);
 }
 
 .diag-hero__actions .btn--primary:hover {
-  background: #0369a1;
+  background: linear-gradient(180deg, #27a9e1 0%, #1b8ec0 100%);
+  border-color: #1b8ec0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 28px rgba(39, 169, 225, 0.38);
+  transform: translateY(-1px);
 }
 
 .diag-hero__actions .btn--outline {
@@ -18693,6 +18980,23 @@ p { margin: 0 0 1em; }
   background: #0369a1;
   border-color: #0369a1;
 }
+
+/* Cirugía Ocular: mismo azul institucional que el botón "Cotizar Lunas" */
+.co-page .bv-hero__btn {
+  background: linear-gradient(180deg, #38bdf8 0%, #27a9e1 100%);
+  border-color: #1b8ec0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 24px rgba(39, 169, 225, 0.3);
+}
+.co-page .bv-hero__btn:hover {
+  background: linear-gradient(180deg, #27a9e1 0%, #1b8ec0 100%);
+  border-color: #1b8ec0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 28px rgba(39, 169, 225, 0.38);
+  transform: translateY(-1px);
+}
 .bv-tab-chip--active {
   background: #0284c7 !important;
   border-color: #0284c7 !important;
@@ -20359,7 +20663,7 @@ p { margin: 0 0 1em; }
   line-height: 1.2;
 }
 
-/* Mapa pr�ximamente */
+/* Mapa pr�ximamente */
 .cita-map-soon {
   display: flex;
   flex-direction: column;
@@ -20383,4 +20687,934 @@ p { margin: 0 0 1em; }
   .cita-tabs-bar { gap: 0.25rem; }
   .cita-tab-btn { min-width: 72px; padding: 0.4rem 0.5rem 0.55rem; }
   .cita-tab-label { font-size: 0.72rem; }
+}
+
+
+/* Footer corporativo limpio (#27a9e1 -> #1678a8) con contraste WCAG */
+.ftr { background: linear-gradient(180deg, #1b8ec2 0%, #0e638e 100%) !important; color: #ffffff !important; }
+.ftr__col-title, .ftr__social-title, .ftr__tag, .ftr__copy, .ftr__credit { color: #ffffff !important; }
+.ftr__col-title { opacity: 0.92; letter-spacing: 0.08em; }
+.ftr__locales-list a { background: rgba(255, 255, 255, 0.12) !important; border: 1px solid rgba(255, 255, 255, 0.24) !important; color: #ffffff !important; }
+.ftr__locales-list a:hover { background: rgba(255, 255, 255, 0.2) !important; }
+.ftr__locales-list a * { color: #ffffff !important; }
+
+.ftr__bottom, .ftr__bottom p, .ftr__bottom span, .ftr__bottom a { color: #ffffff !important; opacity: 1 !important; }
+
+.ftr__bottom, .ftr__bottom *, .ftr__hours *, .ftr__col-hours * { color: #ffffff !important; }
+
+.ftr__legal, .ftr__credits, .ftr__credits *, .ftr__author-link, .ftr__hours-card, .ftr__hours-card * { color: #ffffff !important; }
+
+@media (max-width: 640px) {
+  .cr-modal-backdrop { padding: 0.5rem; align-items: flex-end; }
+  .cr-modal-dialog { width: 100%; max-width: 100%; max-height: 92dvh; padding: 1.1rem 0.9rem; border-radius: 18px 18px 12px 12px; overflow-x: hidden; }
+  .cr-modal-dialog .cr-inline-local-row { flex-wrap: wrap; gap: 0.65rem; padding: 0.75rem; }
+  .cr-modal-dialog .cr-inline-map-link { width: 100%; text-align: center; }
+}
+
+/* Stepper horizontal de 5 pasos en tarjeta CitaRapida */
+.cr-inline-stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; list-style: none; padding: 0 0 1rem; margin: 0 0 1rem; border-bottom: 1px solid #e2e8f0; position: relative; }
+.cr-inline-stepper__item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; text-align: center; }
+.cr-inline-stepper__num { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+.cr-inline-stepper__item.is-active .cr-inline-stepper__num { background: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28); }
+.cr-inline-stepper__label { font-size: 0.72rem; font-weight: 600; color: #64748b; }
+.cr-inline-stepper__item.is-active .cr-inline-stepper__label { color: #0284c7; font-weight: 700; }
+@media (max-width: 480px) { .cr-inline-stepper__label { font-size: 0.64rem; } .cr-inline-stepper__num { width: 24px; height: 24px; font-size: 0.74rem; } }
+
+/* Fondo visual integrado en sección CitaRapida (inferior izquierda como referencia) */
+.cr-section { position: relative; overflow: hidden; background: linear-gradient(135deg, #f8fbff 0%, #eaf4ff 100%); }
+
+.cr-section > .wrap { position: relative; z-index: 1; }
+@media (max-width: 768px) {  }
+
+@media (min-width: 960px) { .cr-grid { align-items: center !important; } }
+
+.cr-guarantee-card, .cr-tracking-btn { background: #ffffff !important; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important; }
+
+.cr-col-info-visual { margin-top: 1rem; border-radius: 16px; overflow: hidden; height: 170px; position: relative; }
+.cr-col-info-visual__img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); }
+@media (max-width: 768px) { .cr-col-info-visual { display: none; } }
+
+@media (max-width: 640px) {
+  .cr-modal-backdrop { padding: 0.5rem 0.5rem 74px !important; align-items: flex-end !important; }
+  .cr-modal-dialog { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; max-height: calc(100dvh - 86px) !important; padding: 1rem 0.85rem !important; overflow-x: hidden !important; }
+  .cr-modal-dialog .cr-wizard-header-top { padding-right: 2.5rem !important; }
+  .cr-modal-dialog .cr-wizard-header-title { font-size: 1.05rem !important; }
+  .cr-modal-dialog .cr-booking-card__title { font-size: 1rem !important; line-height: 1.25 !important; }
+  .cr-modal-dialog .cr-inline-local-row { display: grid !important; grid-template-columns: auto 48px 1fr !important; align-items: center !important; gap: 0.55rem !important; padding: 0.6rem !important; }
+  .cr-modal-dialog .cr-inline-thumb { width: 48px !important; height: 40px !important; }
+  .cr-modal-dialog .cr-inline-local-ref { font-size: 0.74rem !important; line-height: 1.25 !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+  .cr-modal-dialog .cr-inline-local-hours, .cr-modal-dialog .cr-inline-map-link { display: none !important; }
+}
+
+@media (max-width: 640px) {
+  .eqm-backdrop { padding: 0.5rem 0.5rem 74px !important; align-items: center !important; }
+  .eqm-panel { width: calc(100vw - 1rem) !important; max-width: 100% !important; max-height: calc(100dvh - 88px) !important; border-radius: 18px !important; }
+  .eqm-header { padding: 0.85rem 2.8rem 0.85rem 0.9rem !important; gap: 0.65rem !important; }
+  .eqm-header-photo { width: 56px !important; height: 56px !important; flex-shrink: 0 !important; }
+  .eqm-title { font-size: 1.1rem !important; line-height: 1.2 !important; }
+  .eqm-body { padding: 0.9rem !important; }
+  .eqm-areas-grid { grid-template-columns: 1fr !important; }
+  .eqm-footer { display: grid !important; grid-template-columns: 1fr auto !important; gap: 0.5rem !important; padding: 0.75rem 0.9rem !important; align-items: center !important; }
+  .eqm-cta-btn { font-size: 0.82rem !important; padding: 0.65rem 0.75rem !important; justify-content: center !important; }
+  .eqm-close-btn { padding: 0.65rem 0.9rem !important; font-size: 0.85rem !important; }
+}
+
+@media (max-width: 640px) {
+  .eqm-backdrop, .cr-modal-backdrop { z-index: 9999 !important; padding: 0.75rem 0.5rem 84px !important; }
+  .eqm-panel, .cr-modal-dialog { max-height: calc(100dvh - 104px) !important; }
+}
+
+/* ============================================================
+   HEADER DESKTOP & DROPDOWNS (En globals.css para evitar FOUC)
+   ============================================================ */
+.hdr-desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .hdr-clean {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .hdr-clean__logo {
+    justify-self: start;
+  }
+  .hdr-desktop-nav {
+    display: flex;
+    justify-self: center;
+  }
+  .hdr-clean__actions {
+    justify-self: end;
+  }
+  .hdr-btn-menu {
+    display: none !important;
+  }
+}
+.hdr-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink, #0f172a);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.hdr-nav-link:hover,
+.hdr-nav-link.is-active {
+  color: var(--accent, #0284c7);
+}
+.hdr-dropdown {
+  position: relative;
+}
+.hdr-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 270px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.5rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 60;
+}
+.hdr-dropdown.is-open .hdr-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.hdr-dropdown__item {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink, #0f172a);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.hdr-dropdown__item:hover {
+  background: rgba(2, 132, 199, 0.08);
+  color: var(--accent, #0284c7);
+}
+
+/* ============================================================
+   HERO SLIDER SPLIT & TRUST BAR (En globals.css para cero FOUC)
+   ============================================================ */
+
+.hs-split {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 52%, #bae6fd 100%);
+  overflow: hidden;
+  padding-top: 0;
+}
+@media (min-width: 1024px) {
+  .hs-split {
+    min-height: 88dvh;
+    padding-top: 0;
+  }
+}
+.hs-split__main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+@media (min-width: 1024px) {
+  .hs-split__main {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+.hs-split__container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 0.9rem 1.2rem;
+  z-index: 2;
+}
+@media (min-width: 1024px) {
+  .hs-split__container {
+    position: relative;
+    z-index: 5;
+    width: 48%;
+    max-width: none;
+    margin-inline: 0;
+    /* Deja respirar el logo ZEISS debajo del header fijo */
+    padding-top: 4rem;
+    padding-left: max(2rem, 4vw);
+    padding-right: 2rem;
+  }
+}
+.hs-split__content {
+  max-width: 540px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Onda corporativa de fondo en la columna izquierda del hero */
+.hs-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(150px, 22vh, 210px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  overflow: hidden;
+  line-height: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+}
+.hs-hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .hs-hero-wave { display: none; }
+}
+@media (min-width: 1024px) {
+  .hs-split__content {
+    gap: 1.05rem;
+  }
+}
+.hs-split__brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hs-split__zeiss-logo {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 12px rgba(0, 56, 147, 0.22));
+}
+@media (min-width: 1024px) {
+  .hs-split__zeiss-logo {
+    display: inline-flex;
+  }
+}
+.hs-split__zeiss-img {
+  height: 68px;
+  width: auto;
+  display: block;
+  border-radius: 8px;
+}
+.hs-split__badge {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.24);
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .hs-split__badge {
+    display: inline-flex;
+  }
+}
+.hs-split__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--ink, #0f172a);
+  margin: 0;
+}
+.hs-split__title-brand {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hs-split__title-main {
+  font-size: clamp(1.85rem, 6.8vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.hs-split__title-accent {
+  color: var(--accent, #0284c7);
+}
+.hs-split__lead {
+  display: none;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  color: var(--muted, #475569);
+  margin: 0;
+  line-height: 1.6;
+}
+@media (min-width: 1024px) {
+  .hs-split__lead {
+    display: block;
+  }
+}
+.hs-split__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.38rem;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .hs-split__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    width: auto;
+  }
+}
+.hs-split__chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  padding: 0.42rem 0.35rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+  border: 1.5px solid #0284c7;
+  color: #0c4a6e;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
+}
+@media (min-width: 1024px) {
+  .hs-split__chip {
+    flex-direction: row;
+    text-align: left;
+    border-radius: 999px;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.16);
+  }
+}
+.hs-split__chip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.hs-split__schedule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+  animation: hs-schedule-pulse 2s ease-in-out infinite;
+}
+.hs-split__schedule.is-open {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #065f46;
+}
+.hs-split__schedule.is-closed {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #991b1b;
+}
+.hs-split__schedule-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  animation: hs-dot-blink 1.2s ease-in-out infinite;
+}
+.hs-split__schedule.is-open .hs-split__schedule-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+}
+.hs-split__schedule.is-closed .hs-split__schedule-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
+}
+.hs-split__schedule-status {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.hs-split__schedule-hours {
+  font-weight: 600;
+}
+@keyframes hs-dot-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+@keyframes hs-schedule-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4);
+  }
+}
+.hs-split__bg-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .hs-split__bg-wrap {
+    width: 52%;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 480px;
+  }
+}
+.hs-split__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.9s ease,
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+  overflow: hidden;
+}
+.hs-split__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  animation: hsSlideIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-play-state: paused !important;
+}
+html.animations-ready .hs-split__slide.is-active { animation-play-state: running !important; }
+
+@keyframes hsSlideIn {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+.hs-split__slide.is-active .hs-split__img {
+  transform-origin: center center;
+  animation: hsKenBurns 16s ease-in-out 1.2s infinite alternate;
+  will-change: transform;
+}
+@keyframes hsKenBurns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.06) translate3d(-1%, -0.6%, 0); }
+}
+
+.hs-split__picture,
+.hs-split__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes hsSlideSoft {
+  from { opacity: 0.3; transform: scale(1.05); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-split__slide {
+    transform: none !important;
+    transition: opacity 0.8s ease !important;
+  }
+  .hs-split__slide.is-active {
+    animation: hsSlideSoft 0.9s ease both !important;
+    animation-play-state: paused !important;
+  }
+  html.animations-ready .hs-split__slide.is-active {
+    animation-play-state: running !important;
+    animation-duration: 0.9s !important;
+  }
+  .hs-split__slide.is-active .hs-split__img { animation: none !important; }
+}
+.hs-split__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(15, 23, 42, 0.25);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0.35;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.hs-split__bg-wrap:hover .hs-split__arrow,
+.hs-split__arrow:hover {
+  opacity: 0.9;
+  background: rgba(15, 23, 42, 0.55);
+}
+.hs-split__arrow--prev { left: 16px; }
+.hs-split__arrow--next { right: 16px; }
+.hs-split__dots {
+  position: absolute;
+  bottom: 14px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+.hs-split__bg-wrap:hover .hs-split__dots {
+  opacity: 0.95;
+}
+.hs-split__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.hs-split__dot.is-active {
+  width: 18px;
+  background: #ffffff;
+}
+.hs-trust-bar {
+  position: relative;
+  z-index: 4;
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.04);
+  padding: 0.85rem 0;
+}
+.hs-trust-bar__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+.hs-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+.hs-trust-item:not(:last-child) {
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
+  padding-right: 0.4rem;
+}
+@media (min-width: 768px) {
+  .hs-trust-bar {
+    padding: 1.05rem 0;
+  }
+  .hs-trust-bar__grid {
+    gap: 0;
+  }
+  .hs-trust-item {
+    flex-direction: row;
+    text-align: left;
+    gap: 0.9rem;
+  }
+  .hs-trust-item:not(:last-child) {
+    padding-right: 1.5rem;
+  }
+  .hs-trust-item:not(:first-child) {
+    padding-left: 1.5rem;
+  }
+}
+.hs-trust-zeiss-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.hs-trust-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.hs-trust-icon--pin {
+  color: #1d4ed8;
+}
+.hs-trust-title {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink, #0f172a);
+  line-height: 1.2;
+}
+.hs-trust-sub {
+  display: none;
+  font-size: 0.84rem;
+  color: var(--muted, #475569);
+  margin-top: 0.15rem;
+}
+@media (min-width: 768px) {
+  .hs-trust-zeiss-img {
+    width: 42px;
+    height: 42px;
+  }
+  .hs-trust-title {
+    font-size: 0.98rem;
+  }
+  .hs-trust-sub {
+    display: block;
+  }
+}
+
+/* ============================================================
+   HERO SCROLL CUE — flecha para pasar a la siguiente sección
+   Se ancla al borde inferior del primer hero de cada página.
+   ============================================================ */
+.hero-scroll-cue {
+  position: absolute;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #0284c7;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -100%) translateY(14px);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform, opacity;
+}
+.hero-scroll-cue.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+  animation: heroCueIn 0.7s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes heroCueIn {
+  from { opacity: 0; transform: translate(-50%, -100%) translateY(14px); }
+  to   { opacity: 1; transform: translate(-50%, -100%); }
+}
+
+.hero-scroll-cue__label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0f3447;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 52, 71, 0.08);
+  border-radius: 999px;
+  padding: 0.38rem 0.68rem;
+  box-shadow: 0 8px 24px rgba(15, 52, 71, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero-scroll-cue__circle {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #0284c7;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(2, 132, 199, 0.20);
+  box-shadow: 0 12px 30px rgba(15, 52, 71, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.hero-scroll-cue:hover .hero-scroll-cue__circle {
+  transform: translateY(2px);
+  background: #ffffff;
+  box-shadow: 0 16px 34px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.hero-scroll-cue:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.45);
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+.hero-scroll-cue__circle::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(2, 132, 199, 0.30);
+  animation: heroCuePulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+.hero-scroll-cue__circle svg {
+  width: 20px;
+  height: 20px;
+  animation: heroCueBounce 1.9s ease-in-out infinite;
+}
+@keyframes heroCueBounce {
+  0%, 100% { transform: translateY(-2px); }
+  50%      { transform: translateY(3px); }
+}
+@keyframes heroCuePulse {
+  0%        { transform: scale(0.82); opacity: 0.85; }
+  70%, 100% { transform: scale(1.28); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-cue { gap: 0.35rem; }
+  .hero-scroll-cue__label {
+    font-size: 0.58rem;
+    padding: 0.32rem 0.6rem;
+  }
+  .hero-scroll-cue__circle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue.is-visible { animation: heroCueFade 0.5s ease both; }
+  .hero-scroll-cue__circle svg,
+  .hero-scroll-cue__circle::after { animation: none; }
+  .hero-scroll-cue__circle::after { display: none; }
+  .hero-scroll-cue:hover .hero-scroll-cue__circle { transform: none; }
+}
+@keyframes heroCueFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================================
+   HOME — 3 flechas hacia la siguiente sección
+   Desktop: centradas, justo encima de la barra de confianza.
+   Móvil: repartidas en 3 columnas debajo de la barra de confianza.
+   ============================================================ */
+.hs-split__bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: nowrap;
+}
+
+.hs-scroll-arrows-row {
+  position: absolute;
+  left: 50%;
+  bottom: 0.65rem;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  pointer-events: none;
+}
+.hs-scroll-arrows-row .hs-scroll-arrows-btn { pointer-events: auto; }
+
+.hs-scroll-arrows-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.1rem 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #63d9ff;
+  cursor: pointer;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+  flex: 0 0 auto;
+}
+
+/* Flechas grandes del escritorio, sin pastilla ni contorno */
+.hs-scroll-arrows-btn--desktop {
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.hs-scroll-arrows-btn--desktop:hover { color: #0090ff; background: transparent; }
+.hs-scroll-arrows-btn:focus-visible {
+  outline: 3px solid rgba(0, 180, 255, 0.45);
+  outline-offset: 4px;
+}
+.hs-scroll-arrows-btn--desktop .scroll-arrows { gap: 0.6rem; }
+.hs-scroll-arrows-btn--desktop .scroll-arrows__item {
+  width: 22px;
+  height: 38px;
+  filter:
+    drop-shadow(0 0 8px rgba(99, 217, 255, 0.7))
+    drop-shadow(0 2px 3px rgba(3, 42, 67, 0.4));
+}
+
+.scroll-arrows {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+.scroll-arrows__item {
+  width: 13px;
+  height: 24px;
+  opacity: 0.75;
+  animation: scrollArrowWave 1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.scroll-arrows__item:nth-child(2) { animation-delay: 0.18s; }
+.scroll-arrows__item:nth-child(3) { animation-delay: 0.36s; }
+@keyframes scrollArrowWave {
+  0%, 100% { opacity: 0.7;  transform: translateY(-9px); }
+  35%      { opacity: 1;    transform: translateY(7px); }
+  70%      { opacity: 0.95; transform: translateY(11px); }
+}
+
+/* La franja con las 3 flechas existe solo en móvil */
+.hs-scroll-cue-band { display: none; }
+.hs-scroll-arrows-btn--band { display: none; }
+
+@media (max-width: 768px) {
+  .hs-scroll-arrows-row { display: none; }
+
+  .hs-scroll-cue-band {
+    position: relative;
+    z-index: 4;
+    display: block;
+    padding: 0.25rem 1rem 0.3rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+    border-bottom: 1px solid rgba(15, 52, 71, 0.06);
+  }
+  .hs-scroll-arrows-btn--band {
+    display: flex;
+    width: 100%;
+    color: #63d9ff;
+  }
+  .hs-scroll-arrows-btn--band .scroll-arrows {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .hs-scroll-arrows-btn--band .scroll-arrows__item {
+    justify-self: center;
+    width: 15px;
+    height: 26px;
+    filter:
+      drop-shadow(0 0 6px rgba(99, 217, 255, 0.6))
+      drop-shadow(0 2px 2px rgba(3, 42, 67, 0.35));
+  }
+}
+
+/* Las flechas fijas de las páginas internas: mismo tamaño y brillo que el Home */
+.hero-scroll-cue { color: #63d9ff; }
+.hero-scroll-cue .scroll-arrows { gap: 0.6rem; }
+.hero-scroll-cue .scroll-arrows__item {
+  width: 22px;
+  height: 38px;
+  filter:
+    drop-shadow(0 0 8px rgba(99, 217, 255, 0.7))
+    drop-shadow(0 2px 3px rgba(3, 42, 67, 0.4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrows__item {
+    /* El usuario pidió movimiento visible: mantenemos un vaivén claro */
+    animation: scrollArrowSoftWave 1.25s ease-in-out infinite;
+  }
+  .scroll-arrows__item:nth-child(2) { animation-delay: 0.16s; }
+  .scroll-arrows__item:nth-child(3) { animation-delay: 0.32s; }
+}
+@keyframes scrollArrowSoftWave {
+  0%, 100% { opacity: 0.8; transform: translateY(-6px); }
+  50%      { opacity: 1;   transform: translateY(8px); }
 }

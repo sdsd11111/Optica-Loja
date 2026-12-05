@@ -76,7 +76,7 @@ export const posts: Post[] = [
     date: "2026-10-08",
     category: "Urgencias",
     minutes: 4,
-    service: { href: "/urgencias-oculares-loja", label: "Ver atención de urgencias" },
+    service: { href: "/centro-oftalmologico-loja", label: "Ver atención de urgencias" },
     body: [
       { t: "p", v: "El ojo rojo es una de las consultas más frecuentes. Muchas veces es algo leve, pero en otras ocasiones señala un problema que necesita tratamiento pronto." },
       { t: "h2", v: "Causas frecuentes" },

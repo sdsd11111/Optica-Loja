@@ -171,12 +171,12 @@ export function Footer() {
           <div className="ftr__horarios-card">
             <div className="ftr__horario-row ftr__horario-row--active">
               <span className="ftr__horario-dias">Lun a Vie</span>
-              <strong className="ftr__horario-horas">08:30 – 19:00</strong>
+              <strong className="ftr__horario-horas">09:00 – 19:00</strong>
             </div>
 
             <div className="ftr__horario-row">
               <span className="ftr__horario-dias">Sábados</span>
-              <strong className="ftr__horario-horas">08:30 – 19:00</strong>
+              <strong className="ftr__horario-horas">09:00 – 14:00</strong>
             </div>
 
             <div className="ftr__horario-row">

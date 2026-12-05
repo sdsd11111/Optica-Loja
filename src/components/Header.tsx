@@ -9,8 +9,12 @@ import { navGroups, waLink } from "@/lib/site";
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<"optometria" | "oftalmologia" | null>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setActiveDropdown(null);
+  }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -44,6 +48,57 @@ export function Header() {
           <Link href="/" className="hdr-clean__logo" aria-label="Óptica Loja, ir al inicio">
             <Logo height={56} />
           </Link>
+
+          {/* Navegación Desktop (con dropdowns) */}
+          <nav className="hdr-desktop-nav" aria-label="Navegación principal">
+            {pathname !== "/" && (
+              <Link href="/" className="hdr-nav-link">
+                Inicio
+              </Link>
+            )}
+
+            <div
+              className={`hdr-dropdown ${activeDropdown === "optometria" ? "is-open" : ""}`}
+              onMouseEnter={() => setActiveDropdown("optometria")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button type="button" className="hdr-nav-link hdr-dropdown__trigger">
+                <span>Optometría</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div className="hdr-dropdown__menu">
+                <Link href="/examen-visual-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Examen Visual Computarizado</Link>
+                <Link href="/terapia-visual-estrabismo-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Terapia Visual (Estrabismo y Ambliopía)</Link>
+                <Link href="/lentes-de-contacto-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Adaptación de Lentes de Contacto</Link>
+                <Link href="/baja-vision-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Baja Visión & Ayudas Ópticas</Link>
+              </div>
+            </div>
+
+            <Link href="/lentes-zeiss-loja" className={`hdr-nav-link ${isActive("/lentes-zeiss-loja") ? "is-active" : ""}`}>
+              Lentes ZEISS
+            </Link>
+
+            <div
+              className={`hdr-dropdown ${activeDropdown === "oftalmologia" ? "is-open" : ""}`}
+              onMouseEnter={() => setActiveDropdown("oftalmologia")}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button type="button" className="hdr-nav-link hdr-dropdown__trigger">
+                <span>Oftalmología</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div className="hdr-dropdown__menu">
+                <Link href="/centro-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Consulta & Atención Oftalmológica</Link>
+                <Link href="/diagnostico-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Diagnóstico Tecnológico (Pentacam, OCT)</Link>
+                <Link href="/cirugia-ocular-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Cirugía Ocular & Láser</Link>
+              </div>
+            </div>
+
+          </nav>
 
           {/* Acceso rápido a WhatsApp / Cita */}
           <div className="hdr-clean__actions">
@@ -87,25 +142,59 @@ export function Header() {
         </div>
 
         <div className="drawer-left__body">
-          {navGroups.map((group, idx) => (
-            <div key={idx} className="drawer-left__group">
-              <span className="drawer-left__title">{group.title}</span>
-              <nav className="drawer-left__nav">
-                {group.items.map((n) => (
-                  <Link
-                    key={n.href}
-                    href={n.href}
-                    className={`drawer-link-item ${isActive(n.href) ? "is-active" : ""}`}
-                    aria-current={isActive(n.href) ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                  >
-                    <span className="drawer-link-item__label">{n.label}</span>
-                    <span className="drawer-arrow">→</span>
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          ))}
+          {(() => {
+            let remaining = 8;
+            const showHome = pathname !== "/";
+            if (showHome) remaining -= 1;
+
+            return (
+              <>
+                {showHome && (
+                  <div className="drawer-left__group">
+                    <nav className="drawer-left__nav">
+                      <Link
+                        href="/"
+                        className="drawer-link-item"
+                        onClick={() => setOpen(false)}
+                      >
+                        <span className="drawer-link-item__label">Inicio</span>
+                        <span className="drawer-arrow">→</span>
+                      </Link>
+                    </nav>
+                  </div>
+                )}
+
+                {navGroups.map((group, idx) => {
+                  if (remaining <= 0) return null;
+                  const filtered = group.items
+                    .filter((n) => n.href !== pathname)
+                    .slice(0, remaining);
+                  if (filtered.length === 0) return null;
+                  remaining -= filtered.length;
+
+                  return (
+                    <div key={idx} className="drawer-left__group">
+                      <span className="drawer-left__title">{group.title}</span>
+                      <nav className="drawer-left__nav">
+                        {filtered.map((n) => (
+                          <Link
+                            key={n.href}
+                            href={n.href}
+                            className={`drawer-link-item ${isActive(n.href) ? "is-active" : ""}`}
+                            aria-current={isActive(n.href) ? "page" : undefined}
+                            onClick={() => setOpen(false)}
+                          >
+                            <span className="drawer-link-item__label">{n.label}</span>
+                            <span className="drawer-arrow">→</span>
+                          </Link>
+                        ))}
+                      </nav>
+                    </div>
+                  );
+                })}
+              </>
+            );
+          })()}
 
           <div className="drawer-left__footer">
             <a

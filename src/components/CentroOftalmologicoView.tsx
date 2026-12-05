@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -36,7 +37,7 @@ export function CentroOftalmologicoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médico-Quirúrgica de Vanguardia ─── */}
-      <section className="co-hero" data-reveal="fade">
+      <section className="co-hero hero-enter">
         <div className="wrap">
           <div className="co-hero__grid">
             <div className="co-hero__content">
@@ -56,23 +57,23 @@ export function CentroOftalmologicoView() {
               </p>
 
               <div className="co-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary co-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo agendar una Consulta con el Especialista Oftalmólogo.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Consulta</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <Link href="/diagnostico-oftalmologico-loja" className="btn btn--outline">
                   <span>Ver Diagnóstico →</span>
                 </Link>
               </div>
+              <HeroSchedulePill />
 
               <div className="co-hero__trust">
                 <div className="co-trust-item">

@@ -282,7 +282,7 @@ export function CitaWidget() {
                 <p className="cita-form-hint">
                   {sucursalActiva.proximamente
                     ? "Esta sede abre próximamente. Te informamos cuando esté lista."
-                    : "Atención directa con el Dr. Fernando Lomas o su equipo."}
+                    : "Atención directa con el Opt. Fernando Lomas o su equipo."}
                 </p>
               </form>
 

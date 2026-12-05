@@ -34,7 +34,7 @@ const options = [
   },
   {
     label: "Tengo el ojo rojo, con dolor o secreción",
-    to: "/urgencias-oculares-loja",
+    to: "/centro-oftalmologico-loja",
     title: "Esto conviene verlo pronto",
     text: "Dolor, secreción o un golpe necesitan evaluación. Llámanos o escríbenos y te indicamos cómo atenderte.",
     cta: "Ver urgencias oculares",

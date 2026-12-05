@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -100,7 +101,7 @@ export function BajaVisionView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Esperanza Visual & Autonomía ─── */}
-      <section className="bv-hero" data-reveal="fade">
+      <section className="bv-hero hero-enter">
         <div className="wrap">
           <div className="bv-hero__grid">
             <div className="bv-hero__content">
@@ -120,23 +121,23 @@ export function BajaVisionView() {
               </p>
 
               <div className="bv-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary bv-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo agendar una Consulta de Baja Visión y Ayudas Ópticas.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Consulta de Baja Visión</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <a href="#catalogo-ayudas" className="btn btn--outline">
                   Ver dispositivos de ayuda óptica ↓
                 </a>
               </div>
+              <HeroSchedulePill />
 
               <div className="bv-hero__trust">
                 <div className="bv-trust-item">

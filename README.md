@@ -16,17 +16,16 @@ Requiere Node 20 o superior. Publícalo en Vercel o en cualquier hosting con Nod
 | Qué | Archivo |
 |---|---|
 | Teléfonos, dirección, horarios, precios, promoción, reseñas | `src/lib/site.ts` |
-| Textos, H1, preguntas frecuentes de las 5 páginas de servicio | `src/content/services.ts` |
-| Artículos del blog | `src/content/posts.ts` |
-| Portada y página del Opt. Lomas | `src/app/page.tsx`, `src/app/dr-fernando-lomas/page.tsx` |
+| Textos, H1, preguntas frecuentes de las páginas de servicio | `src/content/services.ts` |
+| Portada | `src/app/page.tsx` |
 | Colores y estilos | `src/app/globals.css` (variables al inicio) |
 
 ## Páginas
-`/`, `/examen-visual-loja`, `/centro-oftalmologico-loja`, `/lentes-zeiss-loja`, `/terapia-visual-estrabismo-loja`, `/urgencias-oculares-loja`, `/dr-fernando-lomas`, `/blog` (los artículos viven en `/blog/[slug]`).
+`/`, `/examen-visual-loja`, `/centro-oftalmologico-loja`, `/lentes-zeiss-loja`, `/terapia-visual-estrabismo-loja`, `/diagnostico-oftalmologico-loja`, `/cirugia-ocular-loja`, `/lentes-de-contacto-loja` y `/baja-vision-loja`.
 
 ## Qué incluye
 - Metadatos, canonical, Open Graph, `sitemap.xml`, `robots.txt` y manifest.
-- Datos estructurados: Optician (negocio), FAQPage, BreadcrumbList, Person y Article. No se envían las reseñas como datos estructurados, porque Google no premia las reseñas propias del negocio.
+- Datos estructurados: Optician (negocio), FAQPage y BreadcrumbList. No se envían las reseñas como datos estructurados, porque Google no premia las reseñas propias del negocio.
 - Formulario de cita que abre WhatsApp con el mensaje listo.
 - Filtro de reseñas: 5 estrellas va a Google; 4 o menos va al WhatsApp del dueño.
 - Selector "¿Qué te pasa?" en la portada y tabla de optotipos interactiva.

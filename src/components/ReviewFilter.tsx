@@ -208,13 +208,123 @@ function InfiniteSlider() {
     };
   }, []);
 
+  const dragStartXRef = useRef<number | null>(null);
+  const dragStartPosRef = useRef(0);
+
+  const shiftBy = (delta: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const halfWidth = track.scrollWidth / 3 || 1;
+    let next = (positionRef.current + delta) % halfWidth;
+    if (next < 0) next += halfWidth;
+    positionRef.current = next;
+    track.style.transform = `translateX(-${next}px)`;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    pausedRef.current = true;
+    dragStartXRef.current = e.clientX;
+    dragStartPosRef.current = positionRef.current;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const dx = dragStartXRef.current - e.clientX;
+    const halfWidth = track.scrollWidth / 3 || 1;
+    let next = (dragStartPosRef.current + dx) % halfWidth;
+    if (next < 0) next += halfWidth;
+    positionRef.current = next;
+    track.style.transform = `translateX(-${next}px)`;
+  };
+
+  const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handlePointerEnd = () => {
+    if (dragStartXRef.current === null) return;
+    const track = trackRef.current;
+    dragStartXRef.current = null;
+    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    resumeTimeoutRef.current = setTimeout(() => {
+      if (track) track.style.transition = "";
+      pausedRef.current = false;
+    }, 1200);
+  };
+
   return (
     <div
       className="infinite-slider-viewport"
       aria-label="Reseñas reales de clientes"
-      onMouseEnter={() => { pausedRef.current = true; }}
-      onMouseLeave={() => { pausedRef.current = false; }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") pausedRef.current = true;
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") {
+          dragStartXRef.current = null;
+          pausedRef.current = false;
+        }
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={(e) => {
+        if (dragStartXRef.current === null) return;
+        const dx = dragStartXRef.current - e.clientX;
+        dragStartXRef.current = null;
+        const track = trackRef.current;
+        if (track) {
+          const card = track.querySelector(".google-review-card") as HTMLElement | null;
+          const gap = parseFloat(getComputedStyle(track).gap || "20") || 20;
+          const step = (card ? card.offsetWidth : 320) + gap;
+          const halfWidth = track.scrollWidth / 3 || 1;
+          let targetIndex = Math.round(dragStartPosRef.current / step);
+          if (dx > 35) targetIndex += 1;
+          else if (dx < -35) targetIndex -= 1;
+          let snapped = (targetIndex * step) % halfWidth;
+          if (snapped < 0) snapped += halfWidth;
+          positionRef.current = snapped;
+          track.style.transition = "transform 0.3s ease-out";
+          track.style.transform = `translateX(-${snapped}px)`;
+        }
+        if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+        resumeTimeoutRef.current = setTimeout(() => {
+          if (track) track.style.transition = "";
+          pausedRef.current = false;
+        }, 1200);
+      }}
+      onPointerCancel={handlePointerEnd}
+      style={{ position: "relative", touchAction: "pan-y", cursor: "grab", userSelect: "none" }}
     >
+      <style jsx global>{`
+        @media (max-width: 767px) {
+          .infinite-slider-arrow {
+            display: none !important;
+          }
+          .infinite-slider-viewport .google-review-card {
+            min-width: calc(100vw - 2.5rem) !important;
+            max-width: calc(100vw - 2.5rem) !important;
+            box-sizing: border-box !important;
+          }
+        }
+      `}</style>
+      <button
+        type="button"
+        className="infinite-slider-arrow infinite-slider-arrow--prev"
+        onClick={() => shiftBy(-340)}
+        aria-label="Reseña anterior"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        className="infinite-slider-arrow infinite-slider-arrow--next"
+        onClick={() => shiftBy(340)}
+        aria-label="Siguiente reseña"
+      >
+        ›
+      </button>
       <div ref={trackRef} className="infinite-slider-track">
         {TRACK_REVIEWS.map((r, i) => (
           <div key={i} className="google-review-card">

@@ -39,7 +39,7 @@ const serviceItems: ServiceCardData[] = [
     btnText: "Terapia visual →",
   },
   {
-    href: "/laboratorio-optico-loja",
+    href: "/lentes-zeiss-loja",
     badge: "TALLER & MONTAJE",
     title: "Lentes y laboratorio óptico",
     desc: "Biselado digital de alta precisión, montaje de lunas monofocales y progresivas, y calibración de armazones.",
@@ -55,7 +55,7 @@ const serviceItems: ServiceCardData[] = [
     btnText: "Lentes de contacto →",
   },
   {
-    href: "/productos-opticos-loja",
+    href: "/#catalogo",
     badge: "CATÁLOGO & ACCESORIOS",
     title: "Productos y armazones ópticos",
     desc: "Variedad de armazones oftálmicos, gafas de sol con protección UV400, soluciones de limpieza y accesorios.",

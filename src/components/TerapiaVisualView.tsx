@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { AccordionStepsShowcase } from "./AccordionStepsShowcase";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -97,7 +98,7 @@ export function TerapiaVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO PEDIÁTRICO AL 70% DEL VIEWPORT ─── */}
-      <section className="tv-hero" data-reveal="fade">
+      <section className="tv-hero hero-enter">
         <div className="wrap">
           <div className="tv-hero__grid">
             <div className="tv-hero__content">
@@ -117,23 +118,23 @@ export function TerapiaVisualView() {
               </p>
 
               <div className="tv-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary tv-hero__btn"
-                  href={waLink("Hola Óptica Loja, deseo agendar una Evaluación de Terapia Visual para estrabismo/ojo vago.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Cita</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
 
                 <a href="#proceso" className="btn btn--outline">
                   <span>Ver Proceso ↓</span>
                 </a>
               </div>
+              <HeroSchedulePill />
             </div>
 
             <div className="tv-hero__media">

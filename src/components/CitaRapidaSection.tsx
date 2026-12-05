@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { site, waLink } from "@/lib/site";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -23,7 +25,7 @@ export const LOCALES: LocalOption[] = [
     id: "matriz",
     nombre: "10 de Agosto (Matriz)",
     referencia: "Calle 10 de Agosto, entre Olmedo y Juan José Peña (frente a Farmacias Económicas)",
-    horario: "Lun a Sáb 08:30–19:00 · Dom Cerrado",
+    horario: "Lun a Vie 09:00–19:00 · Sáb 09:00–14:00 · Dom Cerrado",
     gmapsUrl: "https://maps.app.goo.gl/auvJga39Z6uuZjGU7",
     foto: "/home/local-matriz-10-agosto.webp",
   },
@@ -31,7 +33,7 @@ export const LOCALES: LocalOption[] = [
     id: "24demayo",
     nombre: "24 de Mayo (Sucursal)",
     referencia: "José Antonio Eguiguren y 24 de Mayo (Esq., a pasos del parque San Sebastián)",
-    horario: "Lun a Sáb 08:30–19:00 · Dom Cerrado",
+    horario: "Lun a Vie 09:00–19:00 · Sáb 09:00–14:00 · Dom Cerrado",
     gmapsUrl: "https://maps.app.goo.gl/13qziwxprYgy7VVr5",
     foto: "/home/local-24-mayo.webp",
   },
@@ -186,7 +188,8 @@ function getHorariosParaDia(isoDia: string, diasList: ReturnType<typeof getDiasD
 /* ═══════════════════════════════════════════════════════════════════════════
    COMPONENTE PRINCIPAL: CitaRapidaSection
    ═══════════════════════════════════════════════════════════════════════════ */
-export function CitaRapidaSection() {
+export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }) {
+  const pathname = usePathname();
   const [modalOpen, setModalOpen] = useState(false);
   const [pasoActual, setPasoActual] = useState<1 | 2 | 3 | 4 | 5>(1);
   const wizardBodyRef = useRef<HTMLDivElement>(null);
@@ -254,6 +257,18 @@ export function CitaRapidaSection() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [modalOpen]);
+
+  // Abrir wizard desde el Hero ("Agenda aquí") en Paso 1
+  useEffect(() => {
+    const onOpenWizard = () => {
+      if (modalOnly && pathname === "/") return;
+      setPasoActual(1);
+      setErrorPaso("");
+      setModalOpen(true);
+    };
+    window.addEventListener("optica:open-cita-wizard", onOpenWizard);
+    return () => window.removeEventListener("optica:open-cita-wizard", onOpenWizard);
+  }, [modalOnly, pathname]);
 
   // Toggle de síntomas y preferencias
   const toggleSintoma = (item: string) => {
@@ -436,19 +451,19 @@ export function CitaRapidaSection() {
   };
 
   return (
-    <section className="cr-section" id="citas" aria-labelledby="cr-title-main">
-      <div className="cr-wrap">
-        {/* ══════════════ LAYOUT 2 COLUMNAS EN ORDENADOR ══════════════ */}
+    <section className="cr-section" id={modalOnly ? undefined : "citas"} aria-labelledby={modalOnly ? undefined : "cr-title-main"} style={modalOnly ? { padding: 0, margin: 0, background: "transparent", border: "none", minHeight: 0 } : undefined}>
+      <div className={modalOnly ? "" : "cr-wrap"}>
+        {!modalOnly && (
         <div className="cr-desktop-grid">
           {/* ──── COLUMNA 1 (IZQUIERDA): Información, 3 Tarjetas y Banner ──── */}
           <div className="cr-col-info">
             <div className="cr-header">
               <span className="badge badge--soft">Agenda tu cita</span>
               <h2 id="cr-title-main" className="cr-title">
-                Tu cita, <span className="cr-highlight">en un minuto</span>
+                Elige tu <span className="cr-highlight">sede</span>
               </h2>
               <p className="cr-lead">
-                Elige el local, el servicio y la hora. Te confirmamos inmediatamente por WhatsApp.
+                Estamos cerca de ti para brindarte una atención visual profesional y personalizada.
               </p>
             </div>
 
@@ -468,7 +483,7 @@ export function CitaRapidaSection() {
                 <span className="cr-guarantee-icon" aria-hidden="true">👁️</span>
                 <div className="cr-guarantee-text">
                   <span className="cr-guarantee-label">Te atiende</span>
-                  <strong>Optometrista</strong>
+                  <strong>Optometrista y Oftalmólogo</strong>
                 </div>
               </div>
 
@@ -482,38 +497,54 @@ export function CitaRapidaSection() {
               </div>
             </div>
 
-            {/* Banner de Tranquilidad "Sin Compromiso" y Rastreo de Lentes */}
-            <div className="cr-trust-card">
-              <div className="cr-trust-content">
-                <div className="cr-trust-badge">
-                  <span className="cr-trust-badge-icon" aria-hidden="true">✓</span>
-                  <span className="cr-trust-badge-title">Evaluación visual garantizada</span>
-                </div>
-                <p className="cr-trust-desc">
-                  <strong>Sin compromiso:</strong> hazte el examen visual computarizado y decide con total calma la adquisición de tus lunas o armazón.
-                </p>
-              </div>
+            {/* Botón de rastreo de lentes */}
+            <div className="cr-trust-action" style={{ marginTop: "0.75rem" }}>
+              <a
+                href={waLink("Hola Óptica Loja 👓, quisiera consultar si mis lentes ya están listos. Están a nombre de: ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cr-tracking-btn"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span>¿Ya encargaste tus lentes? Pregunta si están listos</span>
+              </a>
+            </div>
 
-              <div className="cr-trust-action">
-                <a
-                  href={waLink("Hola Óptica Loja 👓, quisiera consultar si mis lentes ya están listos. Están a nombre de: ")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cr-tracking-btn"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                  <span>¿Ya encargaste tus lentes? Pregunta si están listos</span>
-                </a>
-              </div>
+            {/* Imagen integrada solo en la columna izquierda */}
+            <div className="cr-col-info-visual" aria-hidden="true">
+              <img
+                src="/home/local-matriz-10-agosto.webp"
+                alt=""
+                className="cr-col-info-visual__img"
+              />
             </div>
           </div>
 
           {/* ──── COLUMNA 2 (DERECHA): Selector Directo del Paso 1 (3 Sedes con Foto) ──── */}
           <div className="cr-col-booking">
             <div className="cr-booking-card">
+              {/* Stepper visual de 5 pasos */}
+              <ol className="cr-inline-stepper" aria-label="Progreso de agendamiento">
+                {[
+                  { n: 1, label: "Sede" },
+                  { n: 2, label: "Servicio" },
+                  { n: 3, label: "Fecha" },
+                  { n: 4, label: "Hora" },
+                  { n: 5, label: "Confirmación" },
+                ].map((step) => (
+                  <li
+                    key={step.n}
+                    className={`cr-inline-stepper__item ${step.n === 1 ? "is-active" : ""}`}
+                  >
+                    <span className="cr-inline-stepper__num">{step.n}</span>
+                    <span className="cr-inline-stepper__label">{step.label}</span>
+                  </li>
+                ))}
+              </ol>
+
               <div className="cr-booking-card__header">
                 <div className="cr-booking-card__badge-row">
                   <span className="cr-booking-card__tag">Paso 1 de 5</span>
@@ -632,12 +663,15 @@ export function CitaRapidaSection() {
             </div>
           </div>
         </div>
+        )}
 
         {/* ═══════════════════════════════════════════════════════════════════════
             POPUP MODAL WIZARD: 5 PASOS BLINDADOS
             Local (con fotos de cada sede) → Servicio → Tus datos → Fecha → Confirmar
             ═══════════════════════════════════════════════════════════════════════ */}
-        {modalOpen && (
+        {modalOpen &&
+          typeof document !== "undefined" &&
+          createPortal(
           <div className="cr-modal-backdrop" onClick={() => setModalOpen(false)}>
             <div
               className="cr-modal-dialog"
@@ -1333,9 +1367,93 @@ export function CitaRapidaSection() {
                 )}
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </div>
+
+      <style jsx global>{`
+        /* Selección mucho más visible en todos los pasos */
+        .cr-inline-local-row.is-selected,
+        .cr-opcion-local-card--active,
+        .cr-opcion-servicio-card--active,
+        .cr-chip-btn.is-selected,
+        .cr-hora-btn--active {
+          background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
+          border: 2px solid #0284c7 !important;
+          box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22) !important;
+          color: #0c4a6e !important;
+        }
+        .cr-hora-btn--active {
+          background: #0284c7 !important;
+          color: #ffffff !important;
+        }
+        @media (max-width: 640px) {
+          .cr-modal-backdrop {
+            padding: 0.5rem 0.5rem 74px !important;
+            align-items: center !important;
+          }
+          .cr-modal-dialog {
+            box-sizing: border-box !important;
+            width: calc(100vw - 1rem) !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 88px) !important;
+            padding: 0.9rem !important;
+            overflow-x: hidden !important;
+          }
+          .cr-modal-dialog .cr-wizard-footer--between {
+            display: grid !important;
+            grid-template-columns: auto 1fr !important;
+            flex-direction: row !important;
+            gap: 0.55rem !important;
+            align-items: stretch !important;
+          }
+          .cr-modal-dialog .cr-wizard-btn-back {
+            width: auto !important;
+            padding-inline: 0.9rem !important;
+          }
+          .cr-modal-dialog .cr-wizard-btn-next,
+          .cr-modal-dialog .cr-submit-btn {
+            width: 100% !important;
+          }
+          .cr-modal-dialog .cr-wizard-header-top {
+            padding-right: 2.5rem !important;
+          }
+          .cr-modal-dialog .cr-paso-legend,
+          .cr-modal-dialog .cr-wizard-step-title,
+          .cr-modal-dialog .cr-booking-card__title {
+            font-size: 0.98rem !important;
+            line-height: 1.25 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            max-width: 100% !important;
+          }
+          .cr-modal-dialog .cr-opcion-local-card {
+            display: grid !important;
+            grid-template-columns: 52px 1fr !important;
+            align-items: center !important;
+            gap: 0.55rem !important;
+            padding: 0.55rem !important;
+          }
+          .cr-modal-dialog .cr-local-thumb-wrap {
+            width: 52px !important;
+            height: 42px !important;
+          }
+          .cr-modal-dialog .cr-local-card-desc {
+            font-size: 0.74rem !important;
+            line-height: 1.25 !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+          }
+          .cr-modal-dialog .cr-local-card-hours,
+          .cr-modal-dialog .cr-local-map-link,
+          .cr-modal-dialog .cr-local-soon-tag {
+            display: none !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

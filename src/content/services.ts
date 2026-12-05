@@ -118,7 +118,7 @@ export const services: Record<string, ServicePage> = {
     ],
     cta: {
       title: "¿Deseas agendar tu examen visual computarizado?",
-      text: "Reserva tu consulta con nuestros especialistas en Óptica Loja (Calle 10 de Agosto). Te atendemos de Lunes a Sábado de 08:30 a 19:00.",
+      text: "Reserva tu consulta con nuestros especialistas en Óptica Loja (Calle 10 de Agosto). Te atendemos de Lunes a Viernes de 09:00 a 19:00 y Sábados de 09:00 a 14:00.",
       service: "Examen Visual Computarizado",
     },
   },
@@ -201,7 +201,7 @@ export const services: Record<string, ServicePage> = {
     related: [
       { href: "/examen-visual-loja", label: "Examen visual computarizado" },
       { href: "/terapia-visual-estrabismo-loja", label: "Terapia visual y estrabismo" },
-      { href: "/laboratorio-optico-loja", label: "Lentes y laboratorio óptico" },
+      { href: "/lentes-zeiss-loja", label: "Lunas ZEISS y laboratorio" },
     ],
     cta: {
       title: "¿Necesitas una consulta o examen oftalmológico?",
@@ -279,8 +279,7 @@ export const services: Record<string, ServicePage> = {
     ],
     related: [
       { href: "/examen-visual-loja", label: "Examen visual" },
-      { href: "/blog/fatiga-visual-pantallas-habitos", label: "Fatiga visual por pantallas: hábitos que ayudan" },
-      { href: "/dr-fernando-lomas", label: "Opt. Fernando Lomas" },
+      { href: "/centro-oftalmologico-loja", label: "Consulta oftalmológica" },
     ],
     cta: {
       title: "Cotiza tus lentes",
@@ -364,7 +363,7 @@ export const services: Record<string, ServicePage> = {
     related: [
       { href: "/examen-visual-loja", label: "Examen visual computarizado" },
       { href: "/centro-oftalmologico-loja", label: "Diagnóstico oftalmológico" },
-      { href: "/laboratorio-optico-loja", label: "Lentes y laboratorio óptico" },
+      { href: "/lentes-zeiss-loja", label: "Lunas ZEISS y laboratorio" },
     ],
     cta: {
       title: "¿Sospechas de estrabismo u ojo vago?",
@@ -373,77 +372,6 @@ export const services: Record<string, ServicePage> = {
     },
   },
 
-  urgencias: {
-    path: "/urgencias-oculares-loja",
-    name: "Urgencias oculares",
-    metaTitle: "Urgencias oculares en Loja: ojo rojo",
-    metaDescription:
-      "Atención de urgencias oculares en Loja: ojo rojo, conjuntivitis, herpes ocular y traumatismos. Evaluación por oftalmólogos del equipo de Óptica Loja.",
-    h1: "Urgencias oculares en Loja: ojos rojos, infecciones y traumatismos",
-    lead: "Un ojo rojo puede ser algo leve o algo que necesita atención el mismo día. Aquí aprendes a distinguir las señales y, si dudas, nos escribes o nos llamas.",
-    visual: "alert",
-    signalsTitle: "Consulta hoy si hay",
-    signals: [
-      "Dolor intenso en el ojo.",
-      "Pérdida o disminución repentina de la visión.",
-      "Un golpe, un corte o un cuerpo extraño en el ojo.",
-      "Secreción abundante o párpados pegados al despertar.",
-      "Sensibilidad intensa a la luz.",
-      "Ojo rojo y doloroso después de usar lentes de contacto: retíralos y consulta.",
-    ],
-    blocksTitle: "Qué atendemos",
-    blocks: [
-      {
-        title: "Conjuntivitis",
-        text: "Puede ser viral, bacteriana o alérgica, y cada tipo se trata distinto. Por eso no conviene automedicarse con gotas.",
-      },
-      {
-        title: "Herpes ocular",
-        text: "Es una infección que, si no se trata a tiempo, puede dejar secuelas en la córnea. Se diagnostica con revisión especializada.",
-      },
-      {
-        title: "Traumatismos y cuerpos extraños",
-        text: "Golpes, cortes, partículas o químicos. Mientras más pronto se evalúa, mejor es el pronóstico.",
-      },
-      {
-        title: "Cuando se necesita cirugía",
-        text: "El equipo de oftalmólogos cuenta con quirófano propio para resolver los casos que lo requieren.",
-      },
-    ],
-    stepsTitle: "Mientras llegas",
-    steps: [
-      { title: "Lávate las manos y no te frotes el ojo", text: "Frotar puede empeorar una lesión o contagiar la infección." },
-      { title: "Retira los lentes de contacto", text: "Y no los uses hasta que te revisen." },
-      { title: "No uses gotas sin indicación", text: "Algunas, como las que contienen corticoides, pueden empeorar ciertas infecciones." },
-      { title: "Protege el ojo sin presionarlo", text: "Si hay un golpe o un corte, cúbrelo sin apretar." },
-      { title: "Llámanos o escríbenos", text: "Te indicamos cómo atenderte lo antes posible." },
-    ],
-    note: "Si sufres un accidente grave o una salpicadura de químicos, lava el ojo con agua abundante y acude de inmediato a emergencias. En una emergencia, llama al 911.",
-    faqs: [
-      {
-        q: "¿La conjuntivitis se contagia?",
-        a: "Las de origen viral o bacteriano sí. Lávate las manos, no compartas toallas ni maquillaje y evita tocarte los ojos.",
-      },
-      {
-        q: "¿Puedo ir sin cita?",
-        a: "Para urgencias, llama o escribe por WhatsApp y te indicamos cómo atenderte lo antes posible.",
-      },
-      {
-        q: "¿Cuánto cuesta la consulta?",
-        a: `La consulta oftalmológica parte desde $${site.prices.ophthalmology}. Si necesitas estudios o tratamiento, te lo explicamos antes de continuar.`,
-      },
-    ],
-    related: [
-      { href: "/blog/ojos-rojos-causas-y-senales-de-alarma", label: "Ojos rojos: causas y señales de alarma" },
-      { href: "/centro-oftalmologico-loja", label: "Centro de diagnóstico" },
-      { href: "/examen-visual-loja", label: "Examen visual" },
-    ],
-    cta: {
-      title: "¿Tienes una molestia en el ojo?",
-      text: "Cuéntanos qué sientes y desde cuándo. Te respondemos por WhatsApp.",
-      service: "Urgencia ocular",
-    },
-  },
   lentes: {
     path: "/lentes-de-contacto-loja",
     name: "Lentes de contacto",
@@ -522,174 +450,13 @@ export const services: Record<string, ServicePage> = {
     ],
     related: [
       { href: "/examen-visual-loja", label: "Examen visual computarizado" },
-      { href: "/laboratorio-optico-loja", label: "Lentes y laboratorio óptico" },
-      { href: "/productos-opticos-loja", label: "Líquidos y accesorios ópticos" },
+      { href: "/lentes-zeiss-loja", label: "Lunas ZEISS y laboratorio" },
+      { href: "/#catalogo", label: "Catálogo de armazones y accesorios" },
     ],
     cta: {
       title: "¿Deseas probar lentes de contacto?",
       text: "Agenda tu cita de adaptación en Óptica Loja. Escríbenos por WhatsApp y te orientamos según tu caso.",
       service: "Lentes de contacto",
-    },
-  },
-  laboratorio: {
-    path: "/laboratorio-optico-loja",
-    name: "Lentes y Laboratorio Óptico",
-    metaTitle: "Lentes y Laboratorio Óptico en Loja | Lunas y Biselado",
-    metaDescription:
-      "Laboratorio óptico en Loja: calibración y corte computarizado de lunas, lentes ZEISS, lentes para control de miopía, adaptación de prótesis oculares y reparación.",
-    h1: "Lentes oftálmicos, lunas y laboratorio óptico en Loja",
-    lead: "Taller óptico propio con tecnología de biselado digital. Fabricamos, cortamos y adaptamos tus lunas con precisión milimétrica, trabajamos con marcas líderes como ZEISS y elaboramos soluciones especializadas como prótesis oculares y lentes para control de miopía.",
-    visual: "lens",
-    signalsTitle: "Servicios de nuestro laboratorio óptico si necesitas",
-    signals: [
-      "Cambiar o renovar las lunas en tu montura favorita sin necesidad de comprar un armazón nuevo.",
-      "Lentes con tecnología de precisión alemana ZEISS para máxima nitidez y confort.",
-      "Lentes especializados para el control y freno de la progresión de la miopía en niños y jóvenes.",
-      "Adaptación y elaboración profesional de prótesis oculares personalizadas.",
-      "Montaje computarizado de lunas monofocales, bifocales y progresivas digitales de alta gama.",
-      "Ajuste anatómico de armazones, cambio de plaquetas, tornillos y reparación en taller.",
-    ],
-    blocksTitle: "Qué realizamos en nuestro taller y laboratorio",
-    blocks: [
-      {
-        title: "Lunas oftálmicas y tecnología alemana ZEISS",
-        text: "Manejamos lunas de alta gama con tratamientos antirreflejo multicapa, filtros para luz azul de pantallas (BlueProtect) y lunas fotocromáticas que se adaptan a la luz solar.",
-      },
-      {
-        title: "Lentes para control de la miopía",
-        text: "Diseños ópticos avanzados con desenfoque periférico diseñados clínicamente para frenar el avance acelerado de la miopía en niños y adolescentes.",
-      },
-      {
-        title: "Adaptación de prótesis oculares",
-        text: "Servicio especializado y humano para la adaptación estética y anatómica de prótesis oculares a medida, devolviendo simetría y bienestar visual.",
-      },
-      {
-        title: "Biselado digital y calibración exacta",
-        text: "Corte y biselado computarizado que garantiza que los centros ópticos y alturas de montaje coincidan exactamente con la posición de tus pupilas.",
-      },
-      {
-        title: "Mantenimiento y calibración de monturas",
-        text: "Ajuste de varillas, nivelación anatómica, limpieza profunda por ultrasonido y reemplazo de repuestos para que tus anteojos calcen siempre a la perfección.",
-      },
-    ],
-    stepsTitle: "Proceso de elaboración de tus lentes",
-    steps: [
-      { title: "Verificación de receta", text: "Comprobamos tu graduación óptica o realizamos la medición si hace falta." },
-      { title: "Toma de medidas y alturas pupilares", text: "Medimos distancia nasopupilar y altura de montaje para asegurar una visión nítida y sin mareos." },
-      { title: "Selección de lunas y tratamientos", text: "Te asesoramos en el material ideal (policarbonato, resina de alto índice) y filtros específicos." },
-      { title: "Corte y biselado computarizado", text: "Nuestros equipos de laboratorio tallan la forma exacta de tu montura con tolerancia milimétrica." },
-      { title: "Control de calidad y ajuste final", text: "Verificamos graduación en lensómetro y ajustamos la montura cómodamente en tu rostro." },
-    ],
-    note: "Un mal centrado pupilar o un biselado forzado puede provocar fatiga visual y dolor de cabeza aun con la graduación correcta. En Óptica Loja garantizamos precisión técnica en cada luna.",
-    faqs: [
-      {
-        q: "¿Puedo ponerle lunas nuevas a mi propio armazón?",
-        a: "¡Sí, totalmente! Si tu armazón está en buen estado, tomamos las medidas de tus ojos y montamos las nuevas lunas en tu montura actual.",
-      },
-      {
-        q: "¿Trabajan con lunas alemanas ZEISS?",
-        a: "Sí, trabajamos directamente con tecnología ZEISS, ofreciendo lunas monofocales y progresivas con certificado de autenticidad y máxima claridad óptica.",
-      },
-      {
-        q: "¿Qué son los lentes para control de miopía?",
-        a: "Son lentes oftálmicos con tecnología óptica especial que corrigen la visión al mismo tiempo que reducen el estímulo de elongación del ojo en niños y jóvenes, ayudando a frenar el aumento continuo de dioptrías.",
-      },
-      {
-        q: "¿Realizan prótesis oculares?",
-        a: "Sí, contamos con servicio de adaptación y manejo de prótesis oculares con atención personalizada y materiales de grado médico.",
-      },
-      {
-        q: "¿Cuánto demora la elaboración de los lentes?",
-        a: "En lunas convencionales el montaje es muy ágil; en lunas de laboratorio especializadas o progresivas digitales personalizadas te informamos el tiempo exacto al momento de ordenar.",
-      },
-    ],
-    related: [
-      { href: "/examen-visual-loja", label: "Examen visual y graduación" },
-      { href: "/productos-opticos-loja", label: "Catálogo de armazones y accesorios" },
-      { href: "/lentes-de-contacto-loja", label: "Lentes de contacto y pupilentes" },
-    ],
-    cta: {
-      title: "¿Necesitas cotizar lunas o reparar tus lentes?",
-      text: "Envíanos tu receta o cuéntanos qué necesitas por WhatsApp. Te asesoramos de inmediato.",
-      service: "Lentes y laboratorio óptico",
-    },
-  },
-  productos: {
-    path: "/productos-opticos-loja",
-    name: "Productos Ópticos",
-    metaTitle: "Armazones, Gafas de Sol y Productos Ópticos en Loja | Óptica Loja",
-    metaDescription:
-      "Catálogo de armazones oftálmicos, gafas de sol con protección UV400, lunas ZEISS, líquidos para lentes de contacto y accesorios en Óptica Loja.",
-    h1: "Armazones, gafas de sol y catálogo óptico en Loja",
-    lead: "Encuentra la montura perfecta para tu estilo y graduación: armazones de tendencia, gafas de sol con filtro UV400 certificado, lentes para niños y todos los productos para el cuidado de tu visión.",
-    visual: "lens",
-    signalsTitle: "Líneas de productos disponibles en Óptica Loja",
-    signals: [
-      "Armazones oftálmicos modernos: acetato de alta densidad, metal fino, titanio liviano y TR90 flexible.",
-      "Gafas de sol para adultos y jóvenes con protección 100% contra rayos UVA y UVB (UV400 y polarizadas).",
-      "Monturas infantiles ergonómicas y ultra resistentes a caídas y juegos para niños en edad escolar.",
-      "Lunas especializadas para armazones: filtros de luz azul para pantallas (BlueBlock), antirreflejo y fotocromáticos.",
-      "Líquidos, soluciones multipropósito, soluciones salinas y lágrimas artificiales para lentes de contacto.",
-      "Accesorios esenciales: estuches rígidos, cordones de sujeción, gamuzas de microfibra y limpiadores antivaho.",
-    ],
-    blocksTitle: "Categorías de productos ópticos",
-    blocks: [
-      {
-        title: "Armazones oftálmicos para todo estilo de vida",
-        text: "Contamos con una amplia variedad de modelos clásicos, ejecutivos, minimalistas y vanguardistas. Asesoramos la elección según la morfología de tu rostro y tu fórmula oftálmica.",
-      },
-      {
-        title: "Gafas de sol con protección UV400 y graduables",
-        text: "Protege tu visión de la radiación solar en Loja. Disponibles en diseños de temporada y con la opción de colocarles tu propia prescripción visual con tintes solares y polarizados.",
-      },
-      {
-        title: "Línea óptica infantil y juvenil",
-        text: "Monturas flexibles sin partes metálicas punzantes, con bandas elásticas ajustables y materiales hipoalergénicos diseñados para resistir el ritmo activo de los niños.",
-      },
-      {
-        title: "Soluciones y cuidado de lentes de contacto",
-        text: "Líquidos de desinfección profunda y gotas lubricantes recomendadas por optometristas para garantizar la higiene corneal y evitar molestias o infecciones oculares.",
-      },
-      {
-        title: "Mantenimiento, limpieza y repuestos",
-        text: "Sprays antiempañamiento para anteojos, estuches de viaje de alta resistencia, plaquetas nasales anatómicas de silicona y microfibras de secado rápido.",
-      },
-    ],
-    stepsTitle: "Cómo elegir tu armazón y producto ideal",
-    steps: [
-      { title: "1. Asesoría de visagismo", text: "Te ayudamos a elegir la forma de montura (redonda, cuadrada, cat-eye, aviador) que mejor armoniza con las facciones de tu rostro." },
-      { title: "2. Verificación de compatibilidad con tu receta", text: "Corroboramos que el tamaño y profundidad del aro sean óptimos para el espesor de tus lunas graduadas." },
-      { title: "3. Calce y ajuste anatómico", text: "Verificamos que el puente apoye cómodamente sobre tu nariz y que las varillas no generen presión tras las orejas." },
-      { title: "4. Asesoría en accesorios y cuidado", text: "Te recomendamos los productos idóneos de limpieza para extender la durabilidad y nitidez de tus lentes." },
-    ],
-    note: "En nuestra sede central de la 10 de Agosto disponemos de probador físico con cientos de modelos. Próximamente podrás consultar y filtrar nuestro catálogo de productos en línea.",
-    faqs: [
-      {
-        q: "¿Tienen armazones resistentes para niños?",
-        a: "Sí, disponemos de líneas infantiles en silicona flexible y TR90 que no se deforman ni se quiebran con facilidad, ideales para la escuela y deportes.",
-      },
-      {
-        q: "¿Puedo ponerle mi aumento a unas gafas de sol?",
-        a: "¡Por supuesto! Graduamos tus gafas de sol con tu prescripción exacta, añadiendo filtro UV400 y tintes oscuros, espejados o polarizados.",
-      },
-      {
-        q: "¿Venden líquidos para lentes de contacto por separado?",
-        a: "Sí, contamos con soluciones multipropósito de marcas líderes para la limpieza diaria, desinfección y conservación de todo tipo de lentes de contacto.",
-      },
-      {
-        q: "¿Qué garantía tienen los armazones?",
-        a: "Todos nuestros armazones cuentan con garantía por defectos de fabricación y servicio de ajuste y calibración gratuito en nuestro laboratorio.",
-      },
-    ],
-    related: [
-      { href: "/laboratorio-optico-loja", label: "Lentes y laboratorio óptico" },
-      { href: "/examen-visual-loja", label: "Examen visual computarizado" },
-      { href: "/lentes-de-contacto-loja", label: "Lentes de contacto" },
-    ],
-    cta: {
-      title: "¿Buscas un armazón o producto específico?",
-      text: "Escríbenos por WhatsApp con el estilo que buscas o visítanos en nuestro local de la 10 de Agosto.",
-      service: "Productos ópticos",
     },
   },
 };

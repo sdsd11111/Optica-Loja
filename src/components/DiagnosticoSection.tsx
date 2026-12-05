@@ -50,7 +50,7 @@ const EQUIPOS: Equipo[] = [
     ],
     duracionCorta: "5 a 8 min · Sin dolor",
     especialista: {
-      nombre: "Dr. Fernando Lomas",
+      nombre: "Opt. Fernando Lomas",
       titulo: "Optometrista · Especialista en diagnóstico corneal y contactología",
       badge: "Diagnóstico corneal",
       avatar: "👨‍⚕️",

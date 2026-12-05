@@ -48,8 +48,8 @@ const LOCALES_LISTA: LocalInfo[] = [
     pinTop: "62%",
     rating: "4.9",
     reviewsCount: "230+",
-    horarioSemana: "08:30 – 19:00",
-    horarioSabado: "08:30 – 19:00",
+    horarioSemana: "09:00 – 19:00",
+    horarioSabado: "09:00 – 14:00",
     gmapsUrl:
       "https://maps.app.goo.gl/auvJga39Z6uuZjGU7",
     waMensaje:
@@ -63,15 +63,15 @@ const LOCALES_LISTA: LocalInfo[] = [
     nombre: "24 de Mayo y Eguiguren",
     tituloLista: "24 de Mayo (Lomas Visión)",
     direccion: "24 de Mayo 178/66 y José Antonio Eguiguren (Esquina)",
-    referencia: "Centro Oftalmológico Lomas Visión / Dr. Fernando Lomas",
+    referencia: "Centro Oftalmológico Lomas Visión / Opt. Fernando Lomas",
     imagen: "/home/local-24-mayo.webp",
     imagenAlt: "Sucursal Lomas Visión en 24 de Mayo y José Antonio Eguiguren",
     pinLeft: "80%",
     pinTop: "24%",
     rating: "4.9",
     reviewsCount: "50+",
-    horarioSemana: "08:30 – 19:00",
-    horarioSabado: "08:30 – 19:00",
+    horarioSemana: "09:00 – 19:00",
+    horarioSabado: "09:00 – 14:00",
     gmapsUrl:
       "https://maps.app.goo.gl/13qziwxprYgy7VVr5",
     waMensaje:
@@ -517,11 +517,11 @@ export function LocalesSection() {
               <div className="opti-horario-grid">
                 <div className="opti-horario-col is-hoy">
                   <span className="opti-horario-dias">Lun a Vie · Hoy</span>
-                  <strong className="opti-horario-horas">08:30 – 19:00</strong>
+                  <strong className="opti-horario-horas">09:00 – 19:00</strong>
                 </div>
                 <div className="opti-horario-col">
                   <span className="opti-horario-dias">Sábados</span>
-                  <strong className="opti-horario-horas">08:30 – 19:00</strong>
+                  <strong className="opti-horario-horas">09:00 – 14:00</strong>
                 </div>
                 <div className="opti-horario-col">
                   <span className="opti-horario-dias">Domingos</span>

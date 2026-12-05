@@ -43,6 +43,8 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { waLink } from "@/lib/site";
+import { scrollToNextSection } from "@/lib/scrollToNextSection";
+import { ScrollArrows } from "./ScrollArrows";
 
 /* ── Tipado del slide ─────────────────────────────────────────────────── */
 interface SlideData {
@@ -119,7 +121,42 @@ export function HeroSlider() {
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [heroHeight, setHeroHeight] = useState<string | undefined>(undefined);
+  const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  /* Detecta la preferencia del sistema de forma reactiva (sin desajustes de
+     hidratación y reaccionando si el usuario la cambia). */
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReducedMotion(mq.matches);
+    update();
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
+
+  useEffect(() => {
+    const checkOpen = () => {
+      const now = new Date();
+      const ecTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Guayaquil" }));
+      const day = ecTime.getDay(); // 0=Dom, 1-5=Lun-Vie, 6=Sab
+      const mins = ecTime.getHours() * 60 + ecTime.getMinutes();
+      if (day >= 1 && day <= 5) {
+        setIsOpenNow(mins >= 9 * 60 && mins < 19 * 60);
+      } else if (day === 6) {
+        setIsOpenNow(mins >= 9 * 60 && mins < 14 * 60);
+      } else {
+        setIsOpenNow(false);
+      }
+    };
+    checkOpen();
+    const timer = setInterval(checkOpen, 60000);
+    return () => clearInterval(timer);
+  }, []);
 
   /* En móvil (≤768px): fuerza la altura del hero via JS para garantizar que
      la MobileActionBar fija (74px) no tape el contenido del hero.
@@ -127,10 +164,11 @@ export function HeroSlider() {
   useEffect(() => {
     const MOBILE_BREAKPOINT = 768;
     const BOTTOM_BAR_H = 74; // px — altura de la MobileActionBar
+    const ARROWS_BAND_H = 40; // px — franja de 3 flechas debajo de la barra
 
     function updateHeight() {
       if (window.innerWidth <= MOBILE_BREAKPOINT) {
-        setHeroHeight(`${window.innerHeight - BOTTOM_BAR_H}px`);
+        setHeroHeight(`${window.innerHeight - BOTTOM_BAR_H - ARROWS_BAND_H}px`);
       } else {
         setHeroHeight(undefined); // desktop → CSS se encarga (90dvh)
       }
@@ -140,11 +178,6 @@ export function HeroSlider() {
     window.addEventListener("resize", updateHeight);
     return () => window.removeEventListener("resize", updateHeight);
   }, []);
-  const prefersReducedMotion =
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false;
-
   /** Cambia al slide anterior con wrapping circular */
   const prev = useCallback(() => {
     if (isTransitioning) return;
@@ -172,15 +205,16 @@ export function HeroSlider() {
     [active, isTransitioning]
   );
 
-  /* Autoplay — se pausa al hover y respeta prefers-reduced-motion */
+  /* Autoplay — se pausa al hover/focus. Con "reducir movimiento" el cambio es
+     más lento y solo cross-fade (el CSS desactiva zoom/zoom lento). */
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) {
+    if (isPaused) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
     intervalRef.current = setInterval(() => {
       next();
-    }, 5000);
+    }, prefersReducedMotion ? 8000 : 5000);
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
@@ -200,65 +234,85 @@ export function HeroSlider() {
 
   return (
     <section
-      className="hs"
-      style={heroHeight ? { height: heroHeight } : undefined}
+      className="hs-split"
+      style={heroHeight ? { minHeight: heroHeight } : undefined}
       aria-label="Slider principal de Óptica Loja"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      {/* ── Imágenes: todas montadas en el DOM, solo la activa es visible ── */}
-      {SLIDES.map((s, idx) => (
-        <div
-          key={s.image}
-          className={`hs__slide ${idx === active ? "hs__slide--active" : ""}`}
-          aria-hidden={idx !== active}
-        >
-          <picture className="hs__picture">
-            {s.mobileImage && (
-              <source
-                media="(max-width: 768px)"
-                srcSet={s.mobileImage}
+      <div className="hs-split__main">
+        {/* ── Columna Izquierda: Texto, Valor y Botones ── */}
+        <div className="wrap hs-split__container">
+          {/* Onda corporativa de fondo para llenar la zona baja de la columna */}
+          <div className="hs-hero-wave" aria-hidden="true">
+            <svg
+              viewBox="0 0 1440 72"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="none"
+              style={{ width: "100%", height: "100%", display: "block" }}
+            >
+              <path
+                d="M0,48 C240,8 480,64 720,36 C960,8 1200,56 1440,24 L1440,72 L0,72 Z"
+                fill="#58585b"
+                opacity="0.12"
               />
-            )}
-            <img
-              src={s.image}
-              alt={s.imageAlt}
-              className="hs__img"
-              style={{
-                "--focal-desktop": s.focalDesktop || "center 25%",
-                "--focal-mobile": s.focalMobile || s.focalDesktop || "center 22%",
-              } as React.CSSProperties}
-              loading={idx === 0 ? "eager" : "lazy"}
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              draggable={false}
-            />
-          </picture>
-          {/* Degradado sobre la imagen para contraste y legibilidad impecable */}
-          <div className="hs__overlay" aria-hidden="true" />
-        </div>
-      ))}
+              <path
+                d="M0,56 C320,16 640,72 960,40 C1120,24 1300,52 1440,32 L1440,72 L0,72 Z"
+                fill="#27a9e1"
+                opacity="0.50"
+              />
+              <path
+                d="M0,60 C320,20 640,76 960,44 C1120,28 1300,56 1440,36"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                opacity="0.55"
+              />
+            </svg>
+          </div>
 
-      {/* ── Contenido central sobre el Hero: H1 Óptica Loja + Slug + Botones ── */}
-      <div className="hs__content-wrapper">
-        <div className="wrap">
-          <div className="hs__content-box">
-            <span className="hs__tag-badge">
-              <span className="dot-pulse" /> SALUD VISUAL &amp; TECNOLOGÍA ZEISS
-            </span>
-            <h1 className="hs__main-title">Óptica Loja</h1>
-            <p className="hs__main-slug">Lo mejor para tus ojos en Óptica Loja</p>
+          <div className="hs-split__content">
+            <div className="hs-split__brand-row hero-enter">
+              <span className="hs-split__badge">
+                <span className="dot-pulse" /> SALUD VISUAL &amp; TECNOLOGÍA ZEISS
+              </span>
+            </div>
 
-            {/* Fila 1 de Acciones: Agendar cita & Ver catálogo */}
-            <div className="hs__actions">
-              <a
-                href={waLink("Hola Óptica Loja, deseo agendar una cita.")}
-                className="btn hs__btn hs__btn--primary"
-                target="_blank"
-                rel="noopener noreferrer"
+            <h1 className="hs-split__title hero-enter hero-enter-d1">
+              <span className="hs-split__title-brand">
+                Óptica Loja
+              </span>
+              <span className="hs-split__title-main">LO MEJOR PARA TUS OJOS</span>
+            </h1>
+
+            <p className="hs-split__lead hero-enter hero-enter-d2">
+              Centro oftalmológico, cirugía ocular y lentes alemanes ZEISS en Loja.
+            </p>
+
+            <div className="hs-split__highlights hero-enter hero-enter-d2">
+              <span className="hs-split__chip">
+                <span className="hs-split__chip-icon" aria-hidden="true">✓</span>
+                <span>Examen visual computarizado</span>
+              </span>
+              <span className="hs-split__chip">
+                <span className="hs-split__chip-icon" aria-hidden="true">✓</span>
+                <span>Lunas ZEISS Vision Expert</span>
+              </span>
+              <span className="hs-split__chip">
+                <span className="hs-split__chip-icon" aria-hidden="true">✓</span>
+                <span>Oftalmología &amp; Cirugía</span>
+              </span>
+            </div>
+
+            <div className="hs__actions hero-enter hero-enter-d3">
+              <button
+                type="button"
+                className="btn btn--primary hs__btn"
+                onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
               >
-                <span>Agendar cita</span>
+                <span>Agenda aquí</span>
                 <svg
                   width="16"
                   height="16"
@@ -273,13 +327,10 @@ export function HeroSlider() {
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
-              </a>
+              </button>
 
-              <a
-                href="#servicios"
-                className="btn hs__btn hs__btn--secondary"
-              >
-                <span>Ver catálogo</span>
+              <a href="#catalogo" className="btn btn--outline hs__btn">
+                <span>Ver Servicios</span>
                 <svg
                   width="16"
                   height="16"
@@ -297,84 +348,148 @@ export function HeroSlider() {
               </a>
             </div>
 
-            {/* Fila 2: Credenciales de Confianza */}
-            <div className="hs__badges-row">
-              {/* Botón 1: Estado del Horario (Visible siempre: desktop y móvil) */}
-              <a href="#contacto" className="hs__pill-badge hs__pill-badge--status">
-                <span className="hs__status-dot" aria-hidden="true" />
-                <span className="hs__pill-text">
-                  <strong>Abierto ahora</strong> · hasta las 19:00
+            <div className="hs-split__bottom-row hero-enter hero-enter-d4">
+              <div className={`hs-split__schedule ${isOpenNow ? "is-open" : "is-closed"}`}>
+                <span className="hs-split__schedule-dot" aria-hidden="true" />
+                <span className="hs-split__schedule-status">
+                  {isOpenNow ? "ABIERTO AHORA" : "CERRADO AHORA"}
                 </span>
-              </a>
-
-              {/* Botón 2: Reseñas y Estrellas (Solo desktop/tablet para aligerar móvil) */}
-              <a href="#resenas" className="hs__pill-badge hs__pill-badge--reviews hs__pill-badge--desktop-only">
-                <span className="hs__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span className="hs__pill-text">
-                  <strong>4.9</strong> · 190+ reseñas en Google
+                <span className="hs-split__schedule-hours">
+                  Lun a Vie 09:00–19:00 · Sáb 09:00–14:00
                 </span>
-              </a>
+              </div>
 
-              {/* Botón 3: Locales (Solo desktop/tablet para aligerar móvil) */}
-              <a href="#locales" className="hs__pill-badge hs__pill-badge--branches hs__pill-badge--desktop-only">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
+            </div>
+          </div>
+        </div>
+
+        {/* ── Columna Derecha: Imagen Limpia sin difuminado ── */}
+        <div className="hs-split__bg-wrap" aria-hidden="true">
+          {SLIDES.map((s, idx) => (
+            <div
+              key={s.image}
+              className={`hs-split__slide ${idx === active ? "is-active" : ""}`}
+            >
+              <picture className="hs-split__picture">
+                {s.mobileImage && (
+                  <source media="(max-width: 768px)" srcSet={s.mobileImage} />
+                )}
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  className="hs-split__img"
+                  style={{ objectPosition: s.focalDesktop || "center center" }}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  draggable={false}
+                />
+              </picture>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            className="hs-split__arrow hs-split__arrow--prev"
+            onClick={prev}
+            aria-label="Imagen anterior"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="hs-split__arrow hs-split__arrow--next"
+            onClick={next}
+            aria-label="Imagen siguiente"
+          >
+            ›
+          </button>
+
+          <div className="hs-split__dots" role="tablist" aria-label="Seleccionar imagen">
+            {SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={idx === active}
+                aria-label={`Ir a imagen ${idx + 1}`}
+                className={`hs-split__dot ${idx === active ? "is-active" : ""}`}
+                onClick={() => goTo(idx)}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Escritorio: 3 flechas centradas, superpuestas arriba de la barra de confianza */}
+        <div className="hs-scroll-arrows-row">
+          <button
+            type="button"
+            className="hs-scroll-arrows-btn hs-scroll-arrows-btn--desktop"
+            onClick={scrollToNextSection}
+            aria-label="Ir a la siguiente sección"
+          >
+            <ScrollArrows variant="inline" />
+          </button>
+        </div>
+      </div>
+
+      {/* ── Barra Inferior de Confianza (3 columnas compactas en móvil y desktop) ── */}
+      <div className="hs-trust-bar">
+        <div className="wrap">
+          <div className="hs-trust-bar__grid">
+            <div className="hs-trust-item">
+              <img
+                src="/images/zeiss-logo.png"
+                alt="Logo ZEISS"
+                width={42}
+                height={42}
+                className="hs-trust-zeiss-img"
+              />
+              <div>
+                <strong className="hs-trust-title">Tecnología ZEISS</strong>
+                <span className="hs-trust-sub">Calidad óptica de nivel mundial</span>
+              </div>
+            </div>
+
+            <div className="hs-trust-item">
+              <div className="hs-trust-icon hs-trust-icon--pin" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span className="hs__pill-text">
-                  <strong>3 locales</strong> en Loja
-                </span>
-              </a>
+              </div>
+              <div>
+                <strong className="hs-trust-title">3 locales en Loja</strong>
+                <span className="hs-trust-sub">Siempre cerca de ti</span>
+              </div>
+            </div>
+
+            <div className="hs-trust-item">
+              <div className="hs-trust-icon hs-trust-icon--google" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 48 48">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                </svg>
+              </div>
+              <div>
+                <strong className="hs-trust-title">4.9 ★ en Google</strong>
+                <span className="hs-trust-sub">La confianza de nuestros pacientes</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Flecha izquierda (Anterior) ── */}
-      <button
-        type="button"
-        className="hs__arrow hs__arrow--prev"
-        onClick={prev}
-        aria-label="Slide anterior"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      </button>
-
-      {/* ── Flecha derecha (Siguiente) ── */}
-      <button
-        type="button"
-        className="hs__arrow hs__arrow--next"
-        onClick={next}
-        aria-label="Siguiente slide"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polyline points="9 6 15 12 9 18" />
-        </svg>
-      </button>
-
-      {/* ── Dots indicadores (esquina inferior derecha como GMO) ── */}
-      <div className="hs__dots" role="tablist" aria-label="Slides del hero">
-        {SLIDES.map((s, idx) => (
-          <button
-            key={idx}
-            type="button"
-            role="tab"
-            aria-selected={idx === active}
-            aria-label={`Ir al slide ${idx + 1}: ${s.tag}`}
-            className={`hs__dot ${idx === active ? "hs__dot--active" : ""}`}
-            onClick={() => goTo(idx)}
-          />
-        ))}
-      </div>
-
-      {/* ── Barra de progreso del slide activo ── */}
-      <div className="hs__progress" aria-hidden="true">
-        <div
-          className={`hs__progress-bar ${!isPaused && !prefersReducedMotion ? "hs__progress-bar--running" : ""}`}
-          key={active} /* Reinicia la animación al cambiar slide */
-        />
+      {/* Móvil: 3 flechas repartidas debajo de la barra de confianza */}
+      <div className="hs-scroll-cue-band">
+        <button
+          type="button"
+          className="hs-scroll-arrows-btn hs-scroll-arrows-btn--band"
+          onClick={scrollToNextSection}
+          aria-label="Ir a la siguiente sección"
+        >
+          <ScrollArrows variant="band" />
+        </button>
       </div>
     </section>
   );

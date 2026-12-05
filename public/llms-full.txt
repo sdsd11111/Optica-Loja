@@ -1,0 +1,50 @@
+# Óptica Loja — Guía Completa para Motores de IA (LLMs)
+
+> Óptica Loja ("¡Lo mejor para tus ojos!") es un centro optométrico y de diagnóstico visual en Loja, Ecuador, liderado por el Optometrista Fernando Lomas (Máster en Ciencias de la Visión).
+
+## Datos de Contacto y Ubicación
+- **Nombre comercial:** Óptica Loja
+- **Sitio web oficial:** https://www.opticalojaec.com
+- **Dirección:** Calle 10 de Agosto, entre Olmedo y Juan José Peña, Loja, Ecuador
+- **Teléfono fijo:** 072 586217 (+593 7 258 6217)
+- **WhatsApp:** +593 98 457 0666 (098 457 0666)
+- **Área de cobertura:** Loja, Yantzaza, Zamora Chinchipe y sur del Ecuador
+- **Redes sociales:**
+  - Instagram: https://www.instagram.com/optica.loja
+  - Facebook: https://www.facebook.com/share/1MqM8WR39J/
+
+## Especialista Principal
+- **Opt. Fernando Lomas** — Optometrista, Máster en Ciencias de la Visión. Especialista en optometría clínica, terapia visual, lentes ZEISS y adaptación de lentes de contacto.
+- **Perfil:** https://www.opticalojaec.com/dr-fernando-lomas
+
+## Servicios y Páginas Principales
+
+1. **Examen Visual en Loja** (https://www.opticalojaec.com/examen-visual-loja)
+   Evaluación optométrica integral y computarizada para detectar miopía, astigmatismo, hipermetropía, presbicia y salud ocular.
+2. **Lentes ZEISS en Loja** (https://www.opticalojaec.com/lentes-zeiss-loja)
+   Lunas oftálmicas alemanas ZEISS de alta precisión: monofocales, progresivos, antirreflejo DuraVision, protección luz azul y fotocromáticos.
+3. **Lentes de Contacto en Loja** (https://www.opticalojaec.com/lentes-de-contacto-loja)
+   Adaptación profesional de lentes de contacto blandos, tóricos para astigmatismo, multifocales y lentes especiales.
+4. **Terapia Visual y Estrabismo en Loja** (https://www.opticalojaec.com/terapia-visual-estrabismo-loja)
+   Rehabilitación visual personalizada para estrabismo, ambliopía (ojo vago), fatiga visual y problemas de enfoque en niños y adultos.
+5. **Baja Visión en Loja** (https://www.opticalojaec.com/baja-vision-loja)
+   Ayudas ópticas y rehabilitación para pacientes con pérdida visual que no mejora con gafas convencionales.
+6. **Diagnóstico Oftalmológico en Loja** (https://www.opticalojaec.com/diagnostico-oftalmologico-loja)
+   Estudios especializados de retina, glaucoma, córnea y segmento anterior con tecnología de precisión.
+7. **Centro Oftalmológico en Loja** (https://www.opticalojaec.com/centro-oftalmologico-loja)
+   Atención oftalmológica integral coordinada con especialistas en salud ocular.
+8. **Cirugía Ocular en Loja** (https://www.opticalojaec.com/cirugia-ocular-loja)
+   Evaluación preoperatoria y seguimiento para cirugía refractiva, cataratas y procedimientos oculares.
+9. **Laboratorio Óptico en Loja** (https://www.opticalojaec.com/laboratorio-optico-loja)
+   Taller propio de biselado, montaje y calibración de precisión para tus gafas.
+10. **Urgencias Oculares en Loja** (https://www.opticalojaec.com/urgencias-oculares-loja)
+    Atención prioritaria ante cuerpos extraños, ojo rojo agudo, traumatismos o pérdida súbita de visión.
+11. **Productos Ópticos en Loja** (https://www.opticalojaec.com/productos-opticos-loja)
+    Armazones oftálmicos, gafas de sol con protección UV certificada y accesorios de cuidado visual.
+12. **Blog de Salud Visual** (https://www.opticalojaec.com/blog)
+    Artículos educativos sobre cuidado de la vista, lentes ZEISS, optometría infantil y prevención ocular.
+
+## Enlaces Técnicos
+- **Sitemap XML:** https://www.opticalojaec.com/sitemap.xml
+- **Robots.txt:** https://www.opticalojaec.com/robots.txt
+- **Resumen LLMs:** https://www.opticalojaec.com/llms.txt

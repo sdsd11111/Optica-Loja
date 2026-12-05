@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/site";
+import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { InteractiveBentoShowcase } from "./InteractiveBentoShowcase";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -70,7 +71,7 @@ export function ExamenVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médica Imponente ─── */}
-      <section className="ev-hero" data-reveal="fade">
+      <section className="ev-hero hero-enter">
         <div className="wrap">
           <div className="ev-hero__grid">
             <div className="ev-hero__content">
@@ -89,23 +90,23 @@ export function ExamenVisualView() {
               </p>
 
               <div className="ev-hero__actions">
-                <a
+                <button
+                  type="button"
                   className="btn btn--primary ev-hero__btn"
-                  href={waLink("Hola Óptica Loja, quiero agendar mi Examen Visual Computarizado en la Matriz 10 de Agosto.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"))}
                 >
                   <span>Agendar Cita</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
-                </a>
+                </button>
                 
                 <a href="#gabinete" className="btn btn--outline">
                   <span>Ver Tecnología ↓</span>
                 </a>
               </div>
+              <HeroSchedulePill />
             </div>
 
             <div className="ev-hero__media">
@@ -482,7 +483,7 @@ export function ExamenVisualView() {
                 </span>
                 <h2 className="ev-cta__title">Tu visión merece atención profesional y sin prisas</h2>
                 <p className="ev-cta__desc">
-                  Reserva tu horario con nuestros optometristas en Loja. Lun a Sáb 08:30 - 19:00.
+                  Reserva tu horario con nuestros optometristas en Loja. Lun a Vie 09:00 - 19:00 · Sáb 09:00 - 14:00.
                 </p>
                 <div className="ev-cta__buttons">
                   <a
