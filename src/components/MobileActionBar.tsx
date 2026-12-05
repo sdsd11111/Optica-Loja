@@ -3,22 +3,18 @@
 import { site, waLink } from "@/lib/site";
 
 export function MobileActionBar() {
-  const scrollToCita = (e: React.MouseEvent) => {
+  const openCitaWizard = (e: React.MouseEvent) => {
     e.preventDefault();
-    const el = document.getElementById("citas");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.hash = "#citas";
-    }
+    window.dispatchEvent(new CustomEvent("optica:open-cita-wizard"));
   };
 
   return (
     <nav className="mobile-action-bar" aria-label="Acciones rápidas">
-      {/* 1. Agendar cita */}
+      {/* 1. Agendar cita (abre el popup de agendamiento) */}
       <a
         href="#citas"
-        onClick={scrollToCita}
+        onClick={openCitaWizard}
+        aria-haspopup="dialog"
         className="mobile-action-btn mobile-action-btn--primary"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
