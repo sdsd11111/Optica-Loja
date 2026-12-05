@@ -290,7 +290,7 @@ export function LentesZeissView() {
       <section className="lz-hero">
         <div className="wrap">
           <div className="lz-hero__grid">
-            <div className="lz-hero__content hero-enter">
+            <div className="lz-hero__content hero-enter-stagger">
               <div className="lz-hero__badges">
                 <span className="badge-zeiss">
                   <span className="dot-pulse" /> Distribuidor Autorizado ZEISS Vision Expert

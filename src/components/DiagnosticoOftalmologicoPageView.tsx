@@ -295,7 +295,7 @@ export function DiagnosticoOftalmologicoPageView() {
       <section className="diag-hero">
         <div className="wrap">
           <div className="diag-hero__grid">
-            <div className="diag-hero__content hero-enter">
+            <div className="diag-hero__content hero-enter-stagger">
               <div className="diag-hero__badges">
                 <span className="badge-tech">
                   <span className="dot-pulse" /> Pentacam® HR · OCT · Campimetría

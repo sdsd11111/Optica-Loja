@@ -41,7 +41,7 @@ export function CentroOftalmologicoView() {
       <section className="co-hero">
         <div className="wrap">
           <div className="co-hero__grid">
-            <div className="co-hero__content hero-enter">
+            <div className="co-hero__content hero-enter-stagger">
               <div className="co-hero__badges">
                 <span className="badge-surgery">
                   <span className="dot-pulse" /> Quirófano Propio & Emergencias

@@ -116,7 +116,7 @@ export function LentesContactoView() {
       <section className="lc-hero">
         <div className="wrap">
           <div className="lc-hero__grid">
-            <div className="lc-hero__content hero-enter">
+            <div className="lc-hero__content hero-enter-stagger">
               <div className="lc-hero__badges">
                 <span className="badge-contact">
                   <span className="dot-pulse" /> Adaptación Profesional & Bioseguridad

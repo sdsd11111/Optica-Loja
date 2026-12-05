@@ -105,7 +105,7 @@ export function BajaVisionView() {
       <section className="bv-hero">
         <div className="wrap">
           <div className="bv-hero__grid">
-            <div className="bv-hero__content hero-enter">
+            <div className="bv-hero__content hero-enter-stagger">
               <div className="bv-hero__badges">
                 <span className="badge-geriatric">
                   <span className="dot-pulse" /> Rehabilitación Visual & Tercera Edad

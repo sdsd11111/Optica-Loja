@@ -128,7 +128,7 @@ export function CirugiaOcularView() {
       <section className="bv-hero">
         <div className="wrap">
           <div className="bv-hero__grid">
-            <div className="bv-hero__content hero-enter">
+            <div className="bv-hero__content hero-enter-stagger">
               <div className="bv-hero__badges">
                 <span className="badge-surgery">
                   <span className="dot-pulse" /> Quirófano Propio en Loja

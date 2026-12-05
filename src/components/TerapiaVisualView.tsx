@@ -102,7 +102,7 @@ export function TerapiaVisualView() {
       <section className="tv-hero">
         <div className="wrap">
           <div className="tv-hero__grid">
-            <div className="tv-hero__content hero-enter">
+            <div className="tv-hero__content hero-enter-stagger">
               <div className="tv-hero__badges">
                 <span className="badge-pediatric">
                   <span className="dot-pulse" /> Único Centro Especializado en Loja

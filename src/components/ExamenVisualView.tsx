@@ -75,7 +75,7 @@ export function ExamenVisualView() {
       <section className="ev-hero">
         <div className="wrap">
           <div className="ev-hero__grid">
-            <div className="ev-hero__content hero-enter">
+            <div className="ev-hero__content hero-enter-stagger">
               <div className="ev-hero__badges">
                 <span className="badge-clinic">
                   <span className="dot-pulse" /> Consulta Optométrica de Precisión

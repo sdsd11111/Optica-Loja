@@ -1956,12 +1956,37 @@ html.animations-ready .hero-enter { animation-play-state: running !important; }
 .hero-enter-d3 { animation-delay: 240ms; }
 .hero-enter-d4 { animation-delay: 320ms; }
 
+/* Entrada escalonada del contenido de los héroes de servicio: cada bloque
+   (badges, título, texto, botones, horario) entra por separado, como en el
+   home. La imagen queda fuera de esta animación para que no se vea borrosa. */
+.hero-enter-stagger > * {
+  animation: heroEnterUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-play-state: paused !important;
+  will-change: transform, opacity, filter;
+}
+html.animations-ready .hero-enter-stagger > * {
+  animation-play-state: running !important;
+}
+.hero-enter-stagger > *:nth-child(1) { animation-delay: 40ms; }
+.hero-enter-stagger > *:nth-child(2) { animation-delay: 110ms; }
+.hero-enter-stagger > *:nth-child(3) { animation-delay: 180ms; }
+.hero-enter-stagger > *:nth-child(4) { animation-delay: 250ms; }
+.hero-enter-stagger > *:nth-child(5) { animation-delay: 320ms; }
+.hero-enter-stagger > *:nth-child(6) { animation-delay: 390ms; }
+
 @media (max-width: 768px) {
   .hero-enter { animation-duration: 0.7s; }
   .hero-enter-d1 { animation-delay: 60ms; }
   .hero-enter-d2 { animation-delay: 120ms; }
   .hero-enter-d3 { animation-delay: 180ms; }
   .hero-enter-d4 { animation-delay: 240ms; }
+  .hero-enter-stagger > * { animation-duration: 0.7s; }
+  .hero-enter-stagger > *:nth-child(1) { animation-delay: 30ms; }
+  .hero-enter-stagger > *:nth-child(2) { animation-delay: 90ms; }
+  .hero-enter-stagger > *:nth-child(3) { animation-delay: 150ms; }
+  .hero-enter-stagger > *:nth-child(4) { animation-delay: 210ms; }
+  .hero-enter-stagger > *:nth-child(5) { animation-delay: 270ms; }
+  .hero-enter-stagger > *:nth-child(6) { animation-delay: 330ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1978,6 +2003,14 @@ html.animations-ready .hero-enter { animation-play-state: running !important; }
   .hero-enter-d2 { animation-delay: 120ms !important; }
   .hero-enter-d3 { animation-delay: 180ms !important; }
   .hero-enter-d4 { animation-delay: 240ms !important; }
+  .hero-enter-stagger > * {
+    animation: heroEnterSoft 0.7s ease both !important;
+    animation-play-state: paused !important;
+  }
+  html.animations-ready .hero-enter-stagger.hero-enter-stagger > * {
+    animation-play-state: running !important;
+    animation-duration: 0.7s !important;
+  }
   [data-reveal-boot],
   [data-reveal-boot] > * {
     animation: revealBootSoft 0.8s ease both !important;
@@ -15049,7 +15082,9 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
 }
 
 @media (max-width: 768px) {
-  .hero-scroll-cue { gap: 0.35rem; }
+  /* En los héroes de servicio el contenido llega hasta el borde inferior y la
+     flecha flotante se montaba encima del horario. En móvil se oculta. */
+  .hero-scroll-cue { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
