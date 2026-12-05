@@ -6,6 +6,7 @@ import { waLink } from "@/lib/site";
 import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export function CentroOftalmologicoView() {
   const [activeTab, setActiveTab] = useState<"clinica" | "quirofano" | "especialistas">("clinica");
@@ -37,10 +38,10 @@ export function CentroOftalmologicoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médico-Quirúrgica de Vanguardia ─── */}
-      <section className="co-hero hero-enter">
+      <section className="co-hero">
         <div className="wrap">
           <div className="co-hero__grid">
-            <div className="co-hero__content">
+            <div className="co-hero__content hero-enter">
               <div className="co-hero__badges">
                 <span className="badge-surgery">
                   <span className="dot-pulse" /> Quirófano Propio & Emergencias
@@ -96,11 +97,14 @@ export function CentroOftalmologicoView() {
             <div className="co-hero__media">
               <div className="co-hero__card-image">
                 <img
-                  src="/images/Lomas-cirugia 1.jpeg"
+                  src={heroSrc("/centro-oftalmologico/lomas-cirugia", 960)}
+                  srcSet={heroSrcSet("/centro-oftalmologico/lomas-cirugia", [480, 720, 960])}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Centro Quirúrgico y Diagnóstico Oftalmológico Óptica Loja"
                   className="co-hero__img"
                   loading="eager"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="co-hero__floating-card">
                   <div className="co-floating-icon">

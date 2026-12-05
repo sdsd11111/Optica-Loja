@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { LentesZeissView } from "@/components/LentesZeissView";
 import { buildMeta } from "@/lib/seo";
 
@@ -10,5 +11,9 @@ export const metadata: Metadata = buildMeta({
 });
 
 export default function Page() {
+  preload("/images/optica-6.jpg", {
+    as: "image",
+    fetchPriority: "high",
+  });
   return <LentesZeissView />;
 }

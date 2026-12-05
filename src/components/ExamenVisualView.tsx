@@ -7,6 +7,7 @@ import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { InteractiveBentoShowcase } from "./InteractiveBentoShowcase";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export function ExamenVisualView() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -71,10 +72,10 @@ export function ExamenVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médica Imponente ─── */}
-      <section className="ev-hero hero-enter">
+      <section className="ev-hero">
         <div className="wrap">
           <div className="ev-hero__grid">
-            <div className="ev-hero__content">
+            <div className="ev-hero__content hero-enter">
               <div className="ev-hero__badges">
                 <span className="badge-clinic">
                   <span className="dot-pulse" /> Consulta Optométrica de Precisión
@@ -112,11 +113,14 @@ export function ExamenVisualView() {
             <div className="ev-hero__media">
               <div className="ev-hero__card-image">
                 <img
-                  src="/examen-visual/hero-examen-visual.webp"
+                  src={heroSrc("/examen-visual/hero-examen-visual")}
+                  srcSet={heroSrcSet("/examen-visual/hero-examen-visual")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Optometrista realizando examen visual computarizado en Óptica Loja"
                   className="ev-hero__img"
                   loading="eager"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="ev-hero__floating-card">
                   <div className="ev-floating-icon">

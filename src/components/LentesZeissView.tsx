@@ -287,10 +287,10 @@ export function LentesZeissView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Precisión Alemana ZEISS ─── */}
-      <section className="lz-hero hero-enter">
+      <section className="lz-hero">
         <div className="wrap">
           <div className="lz-hero__grid">
-            <div className="lz-hero__content">
+            <div className="lz-hero__content hero-enter">
               <div className="lz-hero__badges">
                 <span className="badge-zeiss">
                   <span className="dot-pulse" /> Distribuidor Autorizado ZEISS Vision Expert

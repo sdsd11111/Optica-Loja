@@ -7,6 +7,7 @@ import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { AccordionStepsShowcase } from "./AccordionStepsShowcase";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export function TerapiaVisualView() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -98,10 +99,10 @@ export function TerapiaVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO PEDIÁTRICO AL 70% DEL VIEWPORT ─── */}
-      <section className="tv-hero hero-enter">
+      <section className="tv-hero">
         <div className="wrap">
           <div className="tv-hero__grid">
-            <div className="tv-hero__content">
+            <div className="tv-hero__content hero-enter">
               <div className="tv-hero__badges">
                 <span className="badge-pediatric">
                   <span className="dot-pulse" /> Único Centro Especializado en Loja
@@ -140,11 +141,14 @@ export function TerapiaVisualView() {
             <div className="tv-hero__media">
               <div className="tv-hero__card-image">
                 <img
-                  src="/terapia-visual/hero-terapia-visual.webp"
+                  src={heroSrc("/terapia-visual/hero-terapia-visual")}
+                  srcSet={heroSrcSet("/terapia-visual/hero-terapia-visual")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Sesión de terapia visual en Óptica Loja"
                   className="tv-hero__img"
                   loading="eager"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="tv-hero__floating-card">
                   <div className="tv-floating-icon">

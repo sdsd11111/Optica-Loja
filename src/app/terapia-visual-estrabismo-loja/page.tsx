@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { TerapiaVisualView } from "@/components/TerapiaVisualView";
 import { buildMeta } from "@/lib/seo";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export const metadata: Metadata = buildMeta({
   title: "Terapia Visual para Estrabismo y Ambliopía en Loja | Óptica Loja",
@@ -10,5 +12,11 @@ export const metadata: Metadata = buildMeta({
 });
 
 export default function Page() {
+  preload(heroSrc("/terapia-visual/hero-terapia-visual"), {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: heroSrcSet("/terapia-visual/hero-terapia-visual"),
+    imageSizes: SERVICE_HERO_SIZES,
+  });
   return <TerapiaVisualView />;
 }

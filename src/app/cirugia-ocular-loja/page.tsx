@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { CirugiaOcularView } from "@/components/CirugiaOcularView";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export const metadata: Metadata = {
   title: "Cirugía Ocular en Loja | Catarata, Pterigión, Glaucoma y Láser",
@@ -26,5 +28,11 @@ export const metadata: Metadata = {
 };
 
 export default function CirugiaOcularPage() {
+  preload(heroSrc("/centro-oftalmologico/quirofano-cirugia-ocular"), {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: heroSrcSet("/centro-oftalmologico/quirofano-cirugia-ocular"),
+    imageSizes: SERVICE_HERO_SIZES,
+  });
   return <CirugiaOcularView />;
 }

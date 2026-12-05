@@ -6,6 +6,7 @@ import { waLink } from "@/lib/site";
 import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export function BajaVisionView() {
   const [activeDevice, setActiveDevice] = useState<number>(0);
@@ -101,10 +102,10 @@ export function BajaVisionView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Esperanza Visual & Autonomía ─── */}
-      <section className="bv-hero hero-enter">
+      <section className="bv-hero">
         <div className="wrap">
           <div className="bv-hero__grid">
-            <div className="bv-hero__content">
+            <div className="bv-hero__content hero-enter">
               <div className="bv-hero__badges">
                 <span className="badge-geriatric">
                   <span className="dot-pulse" /> Rehabilitación Visual & Tercera Edad
@@ -160,11 +161,14 @@ export function BajaVisionView() {
             <div className="bv-hero__media">
               <div className="bv-hero__card-image">
                 <img
-                  src="/baja-vision/hero-baja-vision.webp"
+                  src={heroSrc("/baja-vision/hero-baja-vision")}
+                  srcSet={heroSrcSet("/baja-vision/hero-baja-vision")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Atención médica y baja visión en Óptica Loja"
                   className="bv-hero__img"
                   loading="eager"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="bv-hero__floating-card">
                   <div className="bv-floating-icon">

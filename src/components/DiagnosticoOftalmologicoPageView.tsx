@@ -6,6 +6,7 @@ import { waLink } from "@/lib/site";
 import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 interface EquipoDiagnostico {
   id: string;
@@ -291,10 +292,10 @@ export function DiagnosticoOftalmologicoPageView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: TECNOLOGÍA CLÍNICA DE TERCER NIVEL ─── */}
-      <section className="diag-hero hero-enter">
+      <section className="diag-hero">
         <div className="wrap">
           <div className="diag-hero__grid">
-            <div className="diag-hero__content">
+            <div className="diag-hero__content hero-enter">
               <div className="diag-hero__badges">
                 <span className="badge-tech">
                   <span className="dot-pulse" /> Pentacam® HR · OCT · Campimetría
@@ -354,9 +355,14 @@ export function DiagnosticoOftalmologicoPageView() {
                   <span className="diag-tag-chip">Mapeo Tomográfico Activo</span>
                 </div>
                 <img
-                  src="/diagnostico-oftalmologico/hero-diagnostico-oftalmologico.webp"
+                  src={heroSrc("/diagnostico-oftalmologico/hero-diagnostico-oftalmologico")}
+                  srcSet={heroSrcSet("/diagnostico-oftalmologico/hero-diagnostico-oftalmologico")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Centro de Diagnóstico Oftalmológico Óptica Loja - Pentacam HR y OCT"
                   className="diag-hero__img"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="diag-hero__caption">
                   <div className="caption-dot" />

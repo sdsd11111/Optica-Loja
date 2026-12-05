@@ -6,6 +6,7 @@ import { waLink } from "@/lib/site";
 import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export function LentesContactoView() {
   const [selectedCategory, setSelectedCategory] = useState<number>(0);
@@ -112,10 +113,10 @@ export function LentesContactoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Libertad Visual & Adaptación Corneal ─── */}
-      <section className="lc-hero hero-enter">
+      <section className="lc-hero">
         <div className="wrap">
           <div className="lc-hero__grid">
-            <div className="lc-hero__content">
+            <div className="lc-hero__content hero-enter">
               <div className="lc-hero__badges">
                 <span className="badge-contact">
                   <span className="dot-pulse" /> Adaptación Profesional & Bioseguridad
@@ -154,11 +155,14 @@ export function LentesContactoView() {
             <div className="lc-hero__media">
               <div className="lc-hero__card-image">
                 <img
-                  src="/lentes-de-contacto/hero-lentes-contacto.webp"
+                  src={heroSrc("/lentes-de-contacto/hero-lentes-contacto")}
+                  srcSet={heroSrcSet("/lentes-de-contacto/hero-lentes-contacto")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Adaptación de lentes de contacto en Óptica Loja"
                   className="lc-hero__img"
                   loading="eager"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="lc-hero__floating-card">
                   <div className="lc-floating-icon">

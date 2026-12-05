@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { DiagnosticoOftalmologicoPageView } from "@/components/DiagnosticoOftalmologicoPageView";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export const metadata: Metadata = {
   title: "Diagnóstico Oftalmológico en Loja | Pentacam HR, OCT y Campimetría",
@@ -26,5 +28,11 @@ export const metadata: Metadata = {
 };
 
 export default function DiagnosticoOftalmologicoPage() {
+  preload(heroSrc("/diagnostico-oftalmologico/hero-diagnostico-oftalmologico"), {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: heroSrcSet("/diagnostico-oftalmologico/hero-diagnostico-oftalmologico"),
+    imageSizes: SERVICE_HERO_SIZES,
+  });
   return <DiagnosticoOftalmologicoPageView />;
 }

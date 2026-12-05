@@ -6,6 +6,7 @@ import { waLink } from "@/lib/site";
 import { HeroSchedulePill } from "@/components/HeroSchedulePill";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 type CirugiaItem = {
   id: string;
@@ -124,10 +125,10 @@ export function CirugiaOcularView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO CLÍNICO ─── */}
-      <section className="bv-hero hero-enter">
+      <section className="bv-hero">
         <div className="wrap">
           <div className="bv-hero__grid">
-            <div className="bv-hero__content">
+            <div className="bv-hero__content hero-enter">
               <div className="bv-hero__badges">
                 <span className="badge-surgery">
                   <span className="dot-pulse" /> Quirófano Propio en Loja
@@ -167,9 +168,14 @@ export function CirugiaOcularView() {
             <div className="bv-hero__media">
               <div className="bv-hero__card-image">
                 <img
-                  src="/centro-oftalmologico/quirofano-cirugia-ocular.webp"
+                  src={heroSrc("/centro-oftalmologico/quirofano-cirugia-ocular")}
+                  srcSet={heroSrcSet("/centro-oftalmologico/quirofano-cirugia-ocular")}
+                  sizes={SERVICE_HERO_SIZES}
                   alt="Quirófano oftalmológico de alta precisión en Óptica Loja"
                   className="bv-hero__img"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                 />
               </div>
             </div>

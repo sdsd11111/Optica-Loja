@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { ExamenVisualView } from "@/components/ExamenVisualView";
 import { buildMeta } from "@/lib/seo";
+import { SERVICE_HERO_SIZES, heroSrc, heroSrcSet } from "@/lib/heroImages";
 
 export const metadata: Metadata = buildMeta({
   title: "Examen Visual Computarizado en Loja | Óptica Loja",
@@ -10,5 +12,11 @@ export const metadata: Metadata = buildMeta({
 });
 
 export default function Page() {
+  preload(heroSrc("/examen-visual/hero-examen-visual"), {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: heroSrcSet("/examen-visual/hero-examen-visual"),
+    imageSizes: SERVICE_HERO_SIZES,
+  });
   return <ExamenVisualView />;
 }
