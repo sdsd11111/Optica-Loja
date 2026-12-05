@@ -137,7 +137,7 @@ Causa: la variable `NEXT_PUBLIC_SITE_URL` en Vercel está configurada con la URL
 
 ## 3. Reglas del proyecto para no romper nada
 
-1. Trabajar en una rama: `perf/mobile-optimization`.
+1. Trabajar directamente en `main` (como siempre).
 2. **Un cambio por commit**, con su medición antes/después.
 3. No cambiar textos, imágenes visibles, colores, espaciados ni estructura.
 4. Los cambios de CSS solo pueden eliminar efectos imperceptibles (por ejemplo, el blur de un header que ya es 98 % opaco) o aislar estilos por ruta.
@@ -147,7 +147,7 @@ Causa: la variable `NEXT_PUBLIC_SITE_URL` en Vercel está configurada con la URL
    - `npm start` y probar en local con throttling.
    - Capturas de las 9 rutas en 390 px, 768 px y 1440 px.
    - Probar manualmente: menú, dropdowns, slides, tabs, modales, formularios, WhatsApp, anclas y scroll reveal.
-6. Desplegar primero a Preview de Vercel, medir, y recién luego a producción.
+6. Desplegar directo a producción (`git push origin main`) y medir.
 7. Si una métrica empeora o algo se ve distinto, revertir ese commit.
 
 ---
@@ -156,7 +156,7 @@ Causa: la variable `NEXT_PUBLIC_SITE_URL` en Vercel está configurada con la URL
 
 ### Fase 0 — Línea base y red de seguridad (30 min)
 
-- [ ] Crear rama `perf/mobile-optimization`.
+- [ ] Confirmar que se trabaja en `main` (sin ramas de preview).
 - [ ] Guardar el reporte Lighthouse actual (`npx lighthouse ... --output=json`).
 - [ ] Capturas de las 9 rutas en móvil/tablet/desktop.
 - [ ] Anotar métricas base y pesos de red (este documento).
@@ -271,7 +271,7 @@ Propuesta:
 
 **Impacto esperado:** CSS del home de 343 KB → ~120–150 KB; −35 a −50 KB comprimidos y menos tiempo de parseo/estilo.
 
-> Es la tarea de mayor riesgo del plan. Si se hace, hacerla sola en su rama y con diff visual de todas las rutas. Si no hay tiempo, se puede posponer sin bloquear las demás mejoras.
+> Es la tarea de mayor riesgo del plan. Si se hace, hacerla sola en un commit y con diff visual de todas las rutas. Si no hay tiempo, se puede posponer sin bloquear las demás mejoras.
 
 #### 2.3 Aligerar efectos en móvil
 
@@ -337,14 +337,14 @@ Con `@media (max-width: 768px)`:
    - Home + 8 páginas de servicio.
    - Estados: menú abierto, modal de cita, tabs de diagnóstico, slider de reseñas, lightbox.
 6. **Pruebas funcionales:** navegación, anclas, WhatsApp, teléfono, formularios, selector de sede, botones “Agendar”.
-7. **Preview de Vercel:** validar en URL de preview antes de producción.
+7. **Producción:** validar directamente en el dominio oficial después del deploy.
 8. **Rollback:** cada fase en commits separados; si algo falla, `git revert` del commit puntual.
 
 ---
 
 ## 7. Orden recomendado de ejecución
 
-1. **Fase 0** (rama + baseline).
+1. **Fase 0** (baseline).
 2. **Fase 1.1 y 1.2** (imágenes y preloads): mayor impacto visible en LCP con riesgo casi nulo.
 3. **Fase 1.3 y 1.4** (scroll y header): mejora la sensación de fluidez.
 4. **Fase 1.5** (prefetch): ajuste fino.
@@ -422,7 +422,7 @@ El canonical, `og:url`, sitemap y robots apuntan hoy a `https://optica-loja.verc
 | Chunks de otras rutas precargados | 7 | **0** |
 | LCP (local) | 4,8 s | **~3,9–4,2 s** |
 
-> El TBT local es inestable porque la máquina de desarrollo tiene otros procesos consumiendo CPU. La validación definitiva debe hacerse en Vercel Preview y con PageSpeed Insights, en un entorno limpio.
+> El TBT local es inestable porque la máquina de desarrollo tiene otros procesos consumiendo CPU. La validación definitiva debe hacerse en producción y con PageSpeed Insights, en un entorno limpio.
 
 ### Validación realizada
 
@@ -436,6 +436,6 @@ pm run build sin errores.
 
 ### Siguiente paso
 
-1. Desplegar esta rama a **Preview de Vercel** y correr Lighthouse/PageSpeed en el entorno limpio de Vercel.
+1. Desplegar `main` a **producción** (`git push origin main`) y correr Lighthouse/PageSpeed en el dominio oficial.
 2. Configurar NEXT_PUBLIC_SITE_URL=https://www.opticalojaec.com en Vercel (el código ya fuerza el dominio oficial aunque la variable apunte a *.vercel.app).
 3. Si se quiere exprimir más: dividir el CSS restante por ruta, cargar el modal de cita bajo demanda y optimizar las imágenes de las 8 páginas de servicio (Fase 3).
