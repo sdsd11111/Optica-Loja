@@ -172,124 +172,276 @@ function StarsBadge() {
   );
 }
 
+// Duración de una vuelta completa del marquee. Debe coincidir con la
+// animación `infiniteScroll` de globals.css.
+const MARQUEE_SECONDS = 38;
+
 function InfiniteSlider() {
   const trackRef = useRef<HTMLDivElement>(null);
   const positionRef = useRef(0);
-  const pausedRef = useRef(false);
-  const halfWidthRef = useRef(0);
+  const copyWidthRef = useRef(0);
+  const inViewRef = useRef(true);
+  const dragRef = useRef<{
+    startX: number;
+    startPos: number;
+    lastDx: number;
+    pointerId: number;
+  } | null>(null);
+  const movedRef = useRef(false);
+  const snapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /**
+   * Posición actual leyendo la matriz que el navegador está aplicando. Es
+   * clave para "congelar" el marquee exactamente donde va cuando el usuario
+   * lo toca, sin saltos.
+   */
+  const getCurrentPosition = () => {
+    const track = trackRef.current;
+    if (!track) return positionRef.current;
+    const raw = getComputedStyle(track).transform;
+    if (!raw || raw === "none") return positionRef.current;
+    const matrix = new DOMMatrixReadOnly(raw);
+    const width = copyWidthRef.current || 1;
+    let pos = -matrix.m41 % width;
+    if (pos < 0) pos += width;
+    return pos;
+  };
+
+  const applyPosition = (pos: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const copyWidth = copyWidthRef.current || track.scrollWidth / 3 || 1;
+    let next = pos % copyWidth;
+    if (next < 0) next += copyWidth;
+    positionRef.current = next;
+    track.style.transform = `translate3d(${-next}px, 0, 0)`;
+  };
+
+  const measure = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    // Distancia real entre la primera tarjeta de la copia 1 y la de la copia
+    // 2 = un periodo exacto del loop (el track no tiene gap final, por eso
+    // scrollWidth / 3 no sirve).
+    const cards = track.querySelectorAll<HTMLElement>(".google-review-card");
+    const period =
+      cards.length > realReviews.length
+        ? cards[realReviews.length].offsetLeft - cards[0].offsetLeft
+        : 0;
+    copyWidthRef.current = period > 0 ? period : track.scrollWidth / 3 || 1;
+  };
+
+  const getStep = () => {
+    const track = trackRef.current;
+    if (!track) return 340;
+    const card = track.querySelector<HTMLElement>(".google-review-card");
+    const gap = parseFloat(getComputedStyle(track).gap || "20") || 20;
+    return (card ? card.offsetWidth : 320) + gap;
+  };
+
+  const clearTimers = () => {
+    if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+  };
+
+  /**
+   * Detiene la animación CSS y deja el track en `positionRef` con un
+   * transform inline. A partir de aquí el arrastre/flechas mandan.
+   */
+  const freezeMarquee = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const pos = getCurrentPosition();
+    positionRef.current = pos;
+    // Primero dejamos escrito el transform; luego quitamos la animación.
+    // Así no hay ni un frame de parpadeo al cambiar de mecanismo.
+    track.style.transform = `translate3d(${-pos}px, 0, 0)`;
+    track.classList.add("is-dragging");
+    track.style.transition = "none";
+    track.style.animationPlayState = "";
+    clearTimers();
+  };
+
+  /**
+   * Devuelve el control a la animación CSS (que corre en el compositor, sin
+   * trabajo por frame en el hilo principal: esto es lo que hace que en el
+   * celular se vea fluido y no "a tirones").
+   */
+  const resumeMarquee = (readingPauseMs = 2000) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const width = copyWidthRef.current || 1;
+    let pos = positionRef.current % width;
+    if (pos < 0) pos += width;
+    positionRef.current = pos;
+
+    const seconds = (pos / width) * MARQUEE_SECONDS;
+    track.style.setProperty("--marquee-delay", `-${seconds.toFixed(3)}s`);
+    track.style.transition = "";
+    track.classList.remove("is-dragging");
+    track.style.transform = "";
+    // Pequeña pausa de lectura tras interactuar y luego sigue el autoplay.
+    track.style.animationPlayState = "paused";
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      const t = trackRef.current;
+      if (!t) return;
+      if (inViewRef.current) t.style.animationPlayState = "";
+    }, readingPauseMs);
+  };
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    // El desplazamiento visible lo hace la animación CSS `infiniteScroll`
-    // (definida en globals.css). Antes había además un bucle rAF que leía
-    // scrollWidth y escribía transform en cada frame, pero la animación CSS
-    // tiene prioridad: ese trabajo no se veía y solo consumía CPU.
-    // Aquí únicamente pausamos la animación cuando el slider está fuera de
-    // pantalla, sin cambiar nada de lo que ve el usuario.
-    const intersectionObserver = new IntersectionObserver(
+    measure();
+    // Fuentes/imágenes pueden cambiar el ancho real después del montaje.
+    const measureTimer = window.setTimeout(measure, 800);
+
+    // El marquee corre en compositor; solo lo pausamos fuera de pantalla.
+    const io = new IntersectionObserver(
       ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (track.classList.contains("is-dragging")) return;
         track.style.animationPlayState = entry.isIntersecting ? "" : "paused";
       },
-      { rootMargin: "200px 0px" }
+      { rootMargin: "150px 0px" }
     );
-    intersectionObserver.observe(track);
+    io.observe(track);
+
+    const onResize = () => measure();
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
 
     return () => {
-      intersectionObserver.disconnect();
+      clearTimers();
+      clearTimeout(measureTimer);
+      io.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
       track.style.animationPlayState = "";
+      track.style.transform = "";
+      track.classList.remove("is-dragging");
     };
+    // measure solo lee refs del DOM.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const dragStartXRef = useRef<number | null>(null);
-  const dragStartPosRef = useRef(0);
-
-  const shiftBy = (delta: number) => {
+  // Encaja el track en la tarjeta más cercana tras soltar el dedo.
+  const settleToCard = (delta: number, startPos: number) => {
     const track = trackRef.current;
     if (!track) return;
-    const halfWidth = halfWidthRef.current || track.scrollWidth / 3 || 1;
-    let next = (positionRef.current + delta) % halfWidth;
-    if (next < 0) next += halfWidth;
-    positionRef.current = next;
-    track.style.transform = `translate3d(-${next}px, 0, 0)`;
+    const step = getStep();
+    const copyWidth = copyWidthRef.current || track.scrollWidth / 3 || 1;
+    const startIndex = Math.round(startPos / step);
+    let index = Math.round(positionRef.current / step);
+    // Un flick corto (pero intencionado) también avanza una tarjeta.
+    if (Math.abs(delta) > 35 && index === startIndex) {
+      index = startIndex + (positionRef.current >= startPos ? 1 : -1);
+    }
+    let snapped = index * step;
+    snapped = ((snapped % copyWidth) + copyWidth) % copyWidth;
+    track.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+    applyPosition(snapped);
+    clearTimers();
+    snapTimerRef.current = setTimeout(() => resumeMarquee(2000), 380);
+  };
+
+  const shiftBy = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    freezeMarquee();
+    const step = getStep();
+    const start = positionRef.current;
+    // Sin normalizar el destino: al pasar del final se anima hacia adelante
+    // (contenido idéntico) y al reanudar se ajusta el delay.
+    const target = start + direction * step;
+    positionRef.current = target;
+    track.style.transition = "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
+    requestAnimationFrame(() => {
+      const t = trackRef.current;
+      if (t) t.style.transform = `translate3d(${-target}px, 0, 0)`;
+    });
+    clearTimers();
+    snapTimerRef.current = setTimeout(() => resumeMarquee(900), 440);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Un toque nuevo vuelve a habilitar los enlaces de las tarjetas.
+    movedRef.current = false;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     if ((e.target as HTMLElement).closest("a, button")) return;
-    pausedRef.current = true;
-    dragStartXRef.current = e.clientX;
-    dragStartPosRef.current = positionRef.current;
-    e.currentTarget.setPointerCapture(e.pointerId);
+
+    freezeMarquee();
+    dragRef.current = {
+      startX: e.clientX,
+      startPos: positionRef.current,
+      lastDx: 0,
+      pointerId: e.pointerId,
+    };
+    // En algunos navegadores móviles setPointerCapture puede lanzar; no debe
+    // romper el arrastre.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* no-op */
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) return;
-    const track = trackRef.current;
-    if (!track) return;
-    const dx = dragStartXRef.current - e.clientX;
-    const halfWidth = halfWidthRef.current || track.scrollWidth / 3 || 1;
-    let next = (dragStartPosRef.current + dx) % halfWidth;
-    if (next < 0) next += halfWidth;
-    positionRef.current = next;
-    track.style.transform = `translate3d(-${next}px, 0, 0)`;
+    const drag = dragRef.current;
+    if (!drag) return;
+    const dx = drag.startX - e.clientX;
+    drag.lastDx = dx;
+    if (Math.abs(dx) > 8) movedRef.current = true;
+    applyPosition(drag.startPos + dx);
   };
 
-  const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endDrag = (e?: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    dragRef.current = null;
 
-  const handlePointerEnd = () => {
-    if (dragStartXRef.current === null) return;
-    const track = trackRef.current;
-    dragStartXRef.current = null;
-    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
-    resumeTimeoutRef.current = setTimeout(() => {
-      if (track) track.style.transition = "";
-      pausedRef.current = false;
-    }, 1200);
+    if (movedRef.current) {
+      settleToCard(drag.lastDx, drag.startPos);
+    } else {
+      resumeMarquee(500);
+    }
+
+    if (e) {
+      try {
+        e.currentTarget.releasePointerCapture(drag.pointerId);
+      } catch {
+        /* no-op */
+      }
+    }
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Si fue un arrastre, el click no debe abrir el enlace de la tarjeta.
+    if (movedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   };
 
   return (
     <div
       className="infinite-slider-viewport"
       aria-label="Reseñas reales de clientes"
-      onPointerEnter={(e) => {
-        if (e.pointerType === "mouse") pausedRef.current = true;
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === "mouse") {
-          dragStartXRef.current = null;
-          pausedRef.current = false;
-        }
-      }}
+      onClickCapture={handleClickCapture}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={(e) => {
-        if (dragStartXRef.current === null) return;
-        const dx = dragStartXRef.current - e.clientX;
-        dragStartXRef.current = null;
-        const track = trackRef.current;
-        if (track) {
-          const card = track.querySelector(".google-review-card") as HTMLElement | null;
-          const gap = parseFloat(getComputedStyle(track).gap || "20") || 20;
-          const step = (card ? card.offsetWidth : 320) + gap;
-          const halfWidth = track.scrollWidth / 3 || 1;
-          let targetIndex = Math.round(dragStartPosRef.current / step);
-          if (dx > 35) targetIndex += 1;
-          else if (dx < -35) targetIndex -= 1;
-          let snapped = (targetIndex * step) % halfWidth;
-          if (snapped < 0) snapped += halfWidth;
-          positionRef.current = snapped;
-          track.style.transition = "transform 0.3s ease-out";
-          track.style.transform = `translateX(-${snapped}px)`;
-        }
-        if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
-        resumeTimeoutRef.current = setTimeout(() => {
-          if (track) track.style.transition = "";
-          pausedRef.current = false;
-        }, 1200);
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      style={{
+        position: "relative",
+        touchAction: "pan-y",
+        cursor: "grab",
+        userSelect: "none",
+        WebkitUserSelect: "none",
       }}
-      onPointerCancel={handlePointerEnd}
-      style={{ position: "relative", touchAction: "pan-y", cursor: "grab", userSelect: "none" }}
     >
       <style jsx global>{`
         @media (max-width: 767px) {
@@ -306,7 +458,7 @@ function InfiniteSlider() {
       <button
         type="button"
         className="infinite-slider-arrow infinite-slider-arrow--prev"
-        onClick={() => shiftBy(-340)}
+        onClick={() => shiftBy(-1)}
         aria-label="Reseña anterior"
       >
         ‹
@@ -314,7 +466,7 @@ function InfiniteSlider() {
       <button
         type="button"
         className="infinite-slider-arrow infinite-slider-arrow--next"
-        onClick={() => shiftBy(340)}
+        onClick={() => shiftBy(1)}
         aria-label="Siguiente reseña"
       >
         ›

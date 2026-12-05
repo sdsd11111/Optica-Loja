@@ -838,17 +838,30 @@ p { margin: 0 0 1em; }
 }
 .infinite-slider-track {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  /* El gap final extra hace que el ancho total sea exactamente 3 periodos:
+     así `translateX(-33.3333%)` cae justo en una copia y el loop no salta. */
+  padding-right: 1.25rem;
   width: max-content;
-  animation: infiniteScroll 42s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: infiniteScroll 38s linear infinite;
+  animation-delay: var(--marquee-delay, 0s);
 }
-.infinite-slider-viewport:hover .infinite-slider-track {
-  animation-play-state: paused;
+/* Mientras el usuario arrastra o usa las flechas, el transform inline manda. */
+.infinite-slider-viewport .infinite-slider-track.is-dragging {
+  animation: none !important;
 }
 @keyframes infiniteScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-33.333333%, 0, 0); }
+}
+/* El hover solo debe pausar con mouse real: en táctil el :hover se queda
+   "pegado" y congelaba el carrusel en el celular. */
+@media (hover: hover) and (pointer: fine) {
+  .infinite-slider-viewport:hover .infinite-slider-track:not(.is-dragging) {
+    animation-play-state: paused;
+  }
 }
 
 .google-review-card {
@@ -1770,6 +1783,16 @@ p { margin: 0 0 1em; }
   [data-reveal] {
     transform: none !important;
     transition: opacity 0.5s ease !important;
+  }
+
+  /* EXCEPCIÓN: el marquee de reseñas debe seguir moviéndose. En muchos
+     celulares "Reducir movimiento" está activo y esta regla global lo dejaba
+     congelado por completo. Solo reponemos duración e iteraciones (que es lo
+     que anula la regla global), sin tocar `animation-play-state`: así siguen
+     funcionando la pausa al arrastrar y la pausa fuera de pantalla. */
+  .infinite-slider-viewport .infinite-slider-track {
+    animation-duration: 38s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
@@ -4855,11 +4878,11 @@ html.animations-ready .hero-enter { animation-play-state: running !important; }
     box-shadow: 0 2px 8px rgba(0, 119, 182, 0.28);
   }
 
-  /* 2. WhatsApp (Verde Oficial) */
+  /* 2. WhatsApp (Verde oficial, oscurecido para cumplir contraste AA) */
   .mobile-action-btn--whatsapp {
-    background: #16a34a;
+    background: #15803d;
     color: #ffffff !important;
-    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28);
+    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.28);
   }
 
   /* 3. Llamar (Blanco con Borde) */
@@ -14937,7 +14960,8 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
 .hs-trust-sub {
   display: none;
   font-size: 0.84rem;
-  color: var(--muted, #475569);
+  /* #7a7d82 daba 4.13:1 sobre blanco y no pasaba WCAG AA (mínimo 4.5:1). */
+  color: #6b6f75;
   margin-top: 0.15rem;
 }
 @media (min-width: 768px) {

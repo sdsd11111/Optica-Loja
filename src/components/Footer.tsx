@@ -23,7 +23,7 @@ export function Footer() {
           </p>
 
           <div className="ftr__social-block">
-            <h4 className="ftr__social-title">Conéctate con nosotros</h4>
+            <h2 className="ftr__social-title">Conéctate con nosotros</h2>
             <div className="ftr__social-bar" aria-label="Redes sociales oficiales">
               {/* Instagram */}
               <a
@@ -112,7 +112,7 @@ export function Footer() {
 
         {/* ── COLUMNA 2: LOCALES CON ENLACES A GOOGLE MAPS ── */}
         <div className="ftr__col-locales">
-          <h4 className="ftr__col-title">Locales</h4>
+          <h2 className="ftr__col-title">Locales</h2>
           <ul className="ftr__locales-list">
             <li>
               <a
@@ -165,7 +165,7 @@ export function Footer() {
 
         {/* ── COLUMNA 3: HORARIOS DE ATENCIÓN ── */}
         <div className="ftr__col-horarios">
-          <h4 className="ftr__col-title">Horario</h4>
+          <h2 className="ftr__col-title">Horario</h2>
           <div className="ftr__horarios-card">
             <div className="ftr__horario-row ftr__horario-row--active">
               <span className="ftr__horario-dias">Lun a Vie</span>

@@ -391,11 +391,12 @@ export function HeroSlider() {
         </div>
 
         {/* ── Columna Derecha: Imagen Limpia sin difuminado ── */}
-        <div className="hs-split__bg-wrap" aria-hidden="true">
+        <div className="hs-split__bg-wrap">
           {SLIDES.map((s, idx) => (
             <div
               key={s.image}
               className={`hs-split__slide ${idx === active ? "is-active" : ""}`}
+              aria-hidden="true"
             >
               {(idx === 0 || extraSlidesReady) && (
                 <picture className="hs-split__picture">
@@ -444,7 +445,7 @@ export function HeroSlider() {
             ›
           </button>
 
-          <div className="hs-split__dots" role="tablist" aria-label="Seleccionar imagen">
+          <div className="hs-split__dots" role="tablist" aria-label="Seleccionar imagen" aria-hidden="true">
             {SLIDES.map((_, idx) => (
               <button
                 key={idx}
@@ -454,6 +455,7 @@ export function HeroSlider() {
                 aria-label={`Ir a imagen ${idx + 1}`}
                 className={`hs-split__dot ${idx === active ? "is-active" : ""}`}
                 onClick={() => goTo(idx)}
+                tabIndex={-1}
               />
             ))}
           </div>

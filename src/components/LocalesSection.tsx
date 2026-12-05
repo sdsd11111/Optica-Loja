@@ -377,14 +377,6 @@ export function LocalesSection() {
                     data-local-id={local.id}
                     className={`opti-local-item ${isActivo ? "is-activo" : ""}`}
                     onClick={() => scrollToCard(local.id)}
-                    tabIndex={0}
-                    role="button"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        scrollToCard(local.id);
-                      }
-                    }}
                     aria-label={`Local ${local.numero}: ${local.nombre}`}
                   >
                     <div className="opti-local-item__thumb">
@@ -508,6 +500,7 @@ export function LocalesSection() {
                   }`}
                   onClick={() => scrollToCard(l.id)}
                   aria-label={`Ver local ${l.numero}: ${l.nombre}`}
+                  tabIndex={-1}
                 />
               ))}
             </div>

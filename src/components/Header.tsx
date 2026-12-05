@@ -32,6 +32,7 @@ export function Header() {
           <button
             type="button"
             className="btn btn--primary btn--sm hdr-btn-menu"
+            aria-label="Abrir menú"
             aria-expanded={open}
             aria-controls="menu-lateral"
             onClick={() => setOpen(true)}

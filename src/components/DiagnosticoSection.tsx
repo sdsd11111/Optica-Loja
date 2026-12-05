@@ -500,6 +500,7 @@ export function DiagnosticoSection() {
                   onClick={() => handleSelectTab(dotIdx)}
                   className={`diag-nav-dot ${dotIdx === activo ? "diag-nav-dot--active" : ""}`}
                   aria-label={`Ver equipo ${dotIdx + 1}`}
+                  tabIndex={-1}
                 />
               ))}
             </div>
