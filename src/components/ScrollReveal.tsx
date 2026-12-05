@@ -91,21 +91,34 @@ export function ScrollReveal() {
     const onReady = () => scan(true);
     window.addEventListener("optica:reveal-ready", onReady);
 
+    // Respaldo para contenido que no alcanzó a observarse. Antes se ejecutaba
+    // querySelectorAll + getBoundingClientRect en CADA evento de scroll y
+    // touchmove (dos veces por frame en móvil). Ahora se agrupa en un rAF y
+    // se limita a un barrido cada 200 ms. El IntersectionObserver sigue siendo
+    // el mecanismo principal de revelado.
+    let scrollRaf = 0;
+    let lastScrollScan = 0;
+
     const onScroll = () => {
-      if (!isReady()) return;
-      document
-        .querySelectorAll("[data-reveal]:not([data-revealed='true']), [data-reveal-stagger]:not([data-revealed='true'])")
-        .forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * triggerRatio && rect.bottom > 0) {
-            revealElement(el);
-            observer.unobserve(el);
-          }
-        });
+      if (!isReady() || scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const now = performance.now();
+        if (now - lastScrollScan < 200) return;
+        lastScrollScan = now;
+        document
+          .querySelectorAll("[data-reveal]:not([data-revealed='true']), [data-reveal-stagger]:not([data-revealed='true'])")
+          .forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * triggerRatio && rect.bottom > 0) {
+              revealElement(el);
+              observer.unobserve(el);
+            }
+          });
+      });
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("touchmove", onScroll, { passive: true });
 
     // Seguridad tras hidratación/fuentes por si algún elemento visible no disparó
     const safetyTimer = window.setTimeout(() => onScroll(), 700);
@@ -113,10 +126,10 @@ export function ScrollReveal() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(scrollRaf);
       observer.disconnect();
       window.removeEventListener("optica:reveal-ready", onReady);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("touchmove", onScroll);
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, [pathname]);

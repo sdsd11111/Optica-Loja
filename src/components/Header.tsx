@@ -45,14 +45,14 @@ export function Header() {
           </button>
 
           {/* Logo Oficial Óptica Loja */}
-          <Link href="/" className="hdr-clean__logo" aria-label="Óptica Loja, ir al inicio">
+          <Link prefetch={false} href="/" className="hdr-clean__logo" aria-label="Óptica Loja, ir al inicio">
             <Logo height={56} />
           </Link>
 
           {/* Navegación Desktop (con dropdowns) */}
           <nav className="hdr-desktop-nav" aria-label="Navegación principal">
             {pathname !== "/" && (
-              <Link href="/" className="hdr-nav-link">
+              <Link prefetch={false} href="/" className="hdr-nav-link">
                 Inicio
               </Link>
             )}
@@ -69,14 +69,14 @@ export function Header() {
                 </svg>
               </button>
               <div className="hdr-dropdown__menu">
-                <Link href="/examen-visual-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Examen Visual Computarizado</Link>
-                <Link href="/terapia-visual-estrabismo-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Terapia Visual (Estrabismo y Ambliopía)</Link>
-                <Link href="/lentes-de-contacto-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Adaptación de Lentes de Contacto</Link>
-                <Link href="/baja-vision-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Baja Visión & Ayudas Ópticas</Link>
+                <Link prefetch={false} href="/examen-visual-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Examen Visual Computarizado</Link>
+                <Link prefetch={false} href="/terapia-visual-estrabismo-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Terapia Visual (Estrabismo y Ambliopía)</Link>
+                <Link prefetch={false} href="/lentes-de-contacto-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Adaptación de Lentes de Contacto</Link>
+                <Link prefetch={false} href="/baja-vision-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Baja Visión & Ayudas Ópticas</Link>
               </div>
             </div>
 
-            <Link href="/lentes-zeiss-loja" className={`hdr-nav-link ${isActive("/lentes-zeiss-loja") ? "is-active" : ""}`}>
+            <Link prefetch={false} href="/lentes-zeiss-loja" className={`hdr-nav-link ${isActive("/lentes-zeiss-loja") ? "is-active" : ""}`}>
               Lentes ZEISS
             </Link>
 
@@ -92,9 +92,9 @@ export function Header() {
                 </svg>
               </button>
               <div className="hdr-dropdown__menu">
-                <Link href="/centro-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Consulta & Atención Oftalmológica</Link>
-                <Link href="/diagnostico-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Diagnóstico Tecnológico (Pentacam, OCT)</Link>
-                <Link href="/cirugia-ocular-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Cirugía Ocular & Láser</Link>
+                <Link prefetch={false} href="/centro-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Consulta & Atención Oftalmológica</Link>
+                <Link prefetch={false} href="/diagnostico-oftalmologico-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Diagnóstico Tecnológico (Pentacam, OCT)</Link>
+                <Link prefetch={false} href="/cirugia-ocular-loja" className="hdr-dropdown__item" onClick={() => setActiveDropdown(null)}>Cirugía Ocular & Láser</Link>
               </div>
             </div>
 
@@ -135,7 +135,7 @@ export function Header() {
           >
             ✕
           </button>
-          <Link href="/" onClick={() => setOpen(false)} aria-label="Inicio" className="drawer-left__logo-link">
+          <Link prefetch={false} href="/" onClick={() => setOpen(false)} aria-label="Inicio" className="drawer-left__logo-link">
             <Logo height={44} />
           </Link>
           <div className="drawer-left__close-spacer" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function Header() {
                 {showHome && (
                   <div className="drawer-left__group">
                     <nav className="drawer-left__nav">
-                      <Link
+                      <Link prefetch={false}
                         href="/"
                         className="drawer-link-item"
                         onClick={() => setOpen(false)}
@@ -177,7 +177,7 @@ export function Header() {
                       <span className="drawer-left__title">{group.title}</span>
                       <nav className="drawer-left__nav">
                         {filtered.map((n) => (
-                          <Link
+                          <Link prefetch={false}
                             key={n.href}
                             href={n.href}
                             className={`drawer-link-item ${isActive(n.href) ? "is-active" : ""}`}

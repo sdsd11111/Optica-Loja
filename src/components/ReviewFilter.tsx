@@ -176,35 +176,29 @@ function InfiniteSlider() {
   const trackRef = useRef<HTMLDivElement>(null);
   const positionRef = useRef(0);
   const pausedRef = useRef(false);
-  const rafRef = useRef<number | null>(null);
+  const halfWidthRef = useRef(0);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    // Velocidad en píxeles por frame (a ~60fps → ~1px/frame = 60px/s)
-    const SPEED = 0.6;
-
-    function getHalfWidth() {
-      return track!.scrollWidth / 3; // dividido por 3 porque triplicamos
-    }
-
-    function animate() {
-      if (!pausedRef.current && track) {
-        positionRef.current += SPEED;
-        // Cuando llegamos al 1/3 del track (una copia completa), volvemos al inicio sin salto
-        if (positionRef.current >= getHalfWidth()) {
-          positionRef.current = 0;
-        }
-        track.style.transform = `translateX(-${positionRef.current}px)`;
-      }
-      rafRef.current = requestAnimationFrame(animate);
-    }
-
-    rafRef.current = requestAnimationFrame(animate);
+    // El desplazamiento visible lo hace la animación CSS `infiniteScroll`
+    // (definida en globals.css). Antes había además un bucle rAF que leía
+    // scrollWidth y escribía transform en cada frame, pero la animación CSS
+    // tiene prioridad: ese trabajo no se veía y solo consumía CPU.
+    // Aquí únicamente pausamos la animación cuando el slider está fuera de
+    // pantalla, sin cambiar nada de lo que ve el usuario.
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        track.style.animationPlayState = entry.isIntersecting ? "" : "paused";
+      },
+      { rootMargin: "200px 0px" }
+    );
+    intersectionObserver.observe(track);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      intersectionObserver.disconnect();
+      track.style.animationPlayState = "";
     };
   }, []);
 
@@ -214,11 +208,11 @@ function InfiniteSlider() {
   const shiftBy = (delta: number) => {
     const track = trackRef.current;
     if (!track) return;
-    const halfWidth = track.scrollWidth / 3 || 1;
+    const halfWidth = halfWidthRef.current || track.scrollWidth / 3 || 1;
     let next = (positionRef.current + delta) % halfWidth;
     if (next < 0) next += halfWidth;
     positionRef.current = next;
-    track.style.transform = `translateX(-${next}px)`;
+    track.style.transform = `translate3d(-${next}px, 0, 0)`;
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -234,11 +228,11 @@ function InfiniteSlider() {
     const track = trackRef.current;
     if (!track) return;
     const dx = dragStartXRef.current - e.clientX;
-    const halfWidth = track.scrollWidth / 3 || 1;
+    const halfWidth = halfWidthRef.current || track.scrollWidth / 3 || 1;
     let next = (dragStartPosRef.current + dx) % halfWidth;
     if (next < 0) next += halfWidth;
     positionRef.current = next;
-    track.style.transform = `translateX(-${next}px)`;
+    track.style.transform = `translate3d(-${next}px, 0, 0)`;
   };
 
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);

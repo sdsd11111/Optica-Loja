@@ -519,6 +519,8 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                 src="/home/local-matriz-10-agosto.webp"
                 alt=""
                 className="cr-col-info-visual__img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

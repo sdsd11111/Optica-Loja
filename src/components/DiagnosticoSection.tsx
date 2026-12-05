@@ -443,7 +443,7 @@ export function DiagnosticoSection() {
                     width={520}
                     height={320}
                     className="diag-fact-image"
-                    priority
+                    loading="lazy"
                   />
                   <div className="diag-fact-image-badge">
                     <span>{eq.tabLabel} · Matriz Centro</span>

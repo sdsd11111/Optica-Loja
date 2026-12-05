@@ -2,10 +2,30 @@
  * Datos del negocio. Todo lo marcado con VERIFICAR debe confirmarse con Fernando
  * antes de publicar (aparece en el sitio y en los datos estructurados de Google).
  */
+const OFFICIAL_SITE_URL = "https://www.opticalojaec.com";
+
+/**
+ * El dominio canónico oficial nunca debe ser el de un preview de Vercel.
+ * Si la variable de entorno apunta a *.vercel.app (por ejemplo, por una
+ * configuración antigua del proyecto), se usa el dominio oficial para que
+ * canonical, sitemap, robots y Open Graph sean siempre correctos.
+ */
+function resolveSiteUrl(value: string | undefined): string {
+  const candidate = value?.trim();
+  if (!candidate) return OFFICIAL_SITE_URL;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.hostname.endsWith(".vercel.app")) return OFFICIAL_SITE_URL;
+    return candidate.replace(/\/$/, "");
+  } catch {
+    return OFFICIAL_SITE_URL;
+  }
+}
+
 export const site = {
   name: "Óptica Loja",
   tagline: "¡Lo mejor para tus ojos!",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.opticalojaec.com").replace(/\/$/, ""),
+  url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
 
   // Teléfonos oficiales de Óptica Loja
   phone: "072 586217",

@@ -54,22 +54,45 @@ export function CitaWidget() {
     }
   }, []);
 
-  // Al llegar al 50% de scroll aparece el widget
+  // Al llegar al 50% de scroll aparece el widget.
+  // Antes cada evento de scroll leía sessionStorage y scrollHeight (forzando
+  // layout). Ahora se agrupa en un rAF y la altura se recalcula cada 500 ms.
   useEffect(() => {
     if (dismissed) { setBadgeVisible(false); return; }
 
+    let scrollRaf = 0;
+    let lastMeasure = 0;
+    let totalScrollable = 0;
+
     function handleScroll() {
-      if (sessionStorage.getItem("optica_cta_dismissed") === "true") {
-        setBadgeVisible(false); setDismissed(true); return;
-      }
-      const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScrollable <= 0) return;
-      if (window.scrollY / totalScrollable >= 0.5) setBadgeVisible(true);
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const now = performance.now();
+        if (now - lastMeasure > 500) {
+          lastMeasure = now;
+          totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
+          try {
+            if (sessionStorage.getItem("optica_cta_dismissed") === "true") {
+              setBadgeVisible(false);
+              setDismissed(true);
+              return;
+            }
+          } catch {
+            /* sessionStorage puede no estar disponible */
+          }
+        }
+        if (totalScrollable <= 0) return;
+        if (window.scrollY / totalScrollable >= 0.5) setBadgeVisible(true);
+      });
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+    };
   }, [dismissed]);
 
   function handleDismissBadge(e: React.MouseEvent | React.TouchEvent) {

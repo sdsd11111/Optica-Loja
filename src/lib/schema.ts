@@ -14,7 +14,7 @@ export function orgSchema() {
       "Óptica y centro de diagnóstico visual en Loja, Ecuador. Lentes ZEISS, examen visual, terapia visual para estrabismo y atención oftalmológica.",
     url: site.url,
     image: `${site.url}/og.png`,
-    logo: `${site.url}/logo-optica.jpg`,
+    logo: `${site.url}/logo-optica-oficial.png`,
     telephone: "+593" + site.phone.replace(/\s/g, "").replace(/^0/, ""),
     priceRange: "$$",
     address: {

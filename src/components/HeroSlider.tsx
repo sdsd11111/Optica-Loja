@@ -50,8 +50,12 @@ import { ScrollArrows } from "./ScrollArrows";
 interface SlideData {
   /** Ruta de la imagen para Desktop (horizontal) */
   image: string;
+  /** Variante liviana para Desktop (hasta 1280 px de ancho) */
+  imageSmall?: string;
   /** Ruta de la imagen para Móvil (vertical/cuadrada) opcional */
   mobileImage?: string;
+  /** Variante liviana para Móvil (hasta 540 px de ancho) */
+  mobileImageSmall?: string;
   /** Punto focal de la imagen en desktop (ej: 'center 25%') */
   focalDesktop?: string;
   /** Punto focal de la imagen en móvil (ej: 'center 40%') */
@@ -76,7 +80,9 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   {
     image: "/images/Home/hero-1-desktop-1920x750.webp",
+    imageSmall: "/images/Home/hero-1-desktop-1280.webp",
     mobileImage: "/images/Home/hero-1-mobile-1080x1200.webp",
+    mobileImageSmall: "/images/Home/hero-1-mobile-540.webp",
     focalDesktop: "center center",
     focalMobile: "center center",
     imageAlt: "Examen visual computarizado en Óptica Loja",
@@ -89,7 +95,9 @@ const SLIDES: SlideData[] = [
   },
   {
     image: "/images/Home/hero-2-desktop-1920x750.webp",
+    imageSmall: "/images/Home/hero-2-desktop-1280.webp",
     mobileImage: "/images/Home/hero-2-mobile-1080x1200.webp",
+    mobileImageSmall: "/images/Home/hero-2-mobile-540.webp",
     focalDesktop: "center center",
     focalMobile: "center center",
     imageAlt: "Lentes de precisión alemana ZEISS en Óptica Loja",
@@ -102,7 +110,9 @@ const SLIDES: SlideData[] = [
   },
   {
     image: "/images/Home/hero-3-desktop-1920x750.webp",
+    imageSmall: "/images/Home/hero-3-desktop-1280.webp",
     mobileImage: "/images/Home/hero-3-mobile-1080x1200.webp",
+    mobileImageSmall: "/images/Home/hero-3-mobile-540.webp",
     focalDesktop: "center center",
     focalMobile: "center center",
     imageAlt: "Armazones exclusivos y salud visual integral en Óptica Loja",
@@ -372,15 +382,26 @@ export function HeroSlider() {
             >
               <picture className="hs-split__picture">
                 {s.mobileImage && (
-                  <source media="(max-width: 768px)" srcSet={s.mobileImage} />
+                  <source
+                    media="(max-width: 768px)"
+                    srcSet={
+                      s.mobileImageSmall
+                        ? `${s.mobileImageSmall} 540w, ${s.mobileImage} 800w`
+                        : s.mobileImage
+                    }
+                    sizes="100vw"
+                  />
                 )}
                 <img
                   src={s.image}
+                  srcSet={s.imageSmall ? `${s.imageSmall} 1280w, ${s.image} 1920w` : undefined}
+                  sizes="(max-width: 768px) 100vw, 52vw"
                   alt={s.imageAlt}
                   className="hs-split__img"
                   style={{ objectPosition: s.focalDesktop || "center center" }}
                   loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  decoding="async"
                   draggable={false}
                 />
               </picture>
