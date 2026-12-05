@@ -14838,6 +14838,22 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
   }
   .hs-split__slide.is-active .hs-split__img { animation: none !important; }
 }
+
+/* Rendimiento móvil: el zoom Ken Burns y el scale-in del hero retrasaban el
+   pintado de la imagen principal (LCP). En móvil se ve igual pero sin esas
+   animaciones; el crossfade entre slides se mantiene. */
+@media (max-width: 768px) {
+  .hs-split__bg-wrap .hs-split__slide {
+    will-change: auto;
+  }
+  .hs-split__bg-wrap .hs-split__slide.is-active {
+    animation: none !important;
+  }
+  .hs-split__bg-wrap .hs-split__slide.is-active .hs-split__img {
+    animation: none !important;
+    will-change: auto;
+  }
+}
 .hs-split__arrow {
   position: absolute;
   top: 50%;
