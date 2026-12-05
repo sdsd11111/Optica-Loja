@@ -99,7 +99,7 @@ export function TerapiaVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO PEDIÁTRICO AL 70% DEL VIEWPORT ─── */}
-      <section className="tv-hero">
+      <section className="tv-hero hero-service">
         <div className="wrap">
           <div className="tv-hero__grid">
             <div className="tv-hero__content hero-enter-stagger">
@@ -138,7 +138,7 @@ export function TerapiaVisualView() {
               <HeroSchedulePill />
             </div>
 
-            <div className="tv-hero__media">
+            <div className="tv-hero__media hero-media">
               <div className="tv-hero__card-image">
                 <img
                   src={heroSrc("/terapia-visual/hero-terapia-visual")}

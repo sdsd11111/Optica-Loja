@@ -125,7 +125,7 @@ export function CirugiaOcularView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO CLÍNICO ─── */}
-      <section className="bv-hero">
+      <section className="bv-hero hero-service">
         <div className="wrap">
           <div className="bv-hero__grid">
             <div className="bv-hero__content hero-enter-stagger">
@@ -165,7 +165,7 @@ export function CirugiaOcularView() {
               <HeroSchedulePill />
             </div>
 
-            <div className="bv-hero__media">
+            <div className="bv-hero__media hero-media">
               <div className="bv-hero__card-image">
                 <img
                   src={heroSrc("/centro-oftalmologico/quirofano-cirugia-ocular")}
@@ -604,9 +604,6 @@ export function CirugiaOcularView() {
         @media (max-width: 767px) {
           .co-proc-media {
             order: -1;
-          }
-          :global(.bv-hero) {
-            padding-bottom: 2.25rem !important;
           }
         }
       `}</style>

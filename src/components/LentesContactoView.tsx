@@ -113,7 +113,7 @@ export function LentesContactoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Libertad Visual & Adaptación Corneal ─── */}
-      <section className="lc-hero">
+      <section className="lc-hero hero-service">
         <div className="wrap">
           <div className="lc-hero__grid">
             <div className="lc-hero__content hero-enter-stagger">
@@ -152,7 +152,7 @@ export function LentesContactoView() {
               <HeroSchedulePill />
             </div>
 
-            <div className="lc-hero__media">
+            <div className="lc-hero__media hero-media">
               <div className="lc-hero__card-image">
                 <img
                   src={heroSrc("/lentes-de-contacto/hero-lentes-contacto")}

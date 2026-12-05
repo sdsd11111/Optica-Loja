@@ -102,7 +102,7 @@ export function BajaVisionView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Esperanza Visual & Autonomía ─── */}
-      <section className="bv-hero">
+      <section className="bv-hero hero-service">
         <div className="wrap">
           <div className="bv-hero__grid">
             <div className="bv-hero__content hero-enter-stagger">
@@ -158,7 +158,7 @@ export function BajaVisionView() {
               </div>
             </div>
 
-            <div className="bv-hero__media">
+            <div className="bv-hero__media hero-media">
               <div className="bv-hero__card-image">
                 <img
                   src={heroSrc("/baja-vision/hero-baja-vision")}

@@ -38,7 +38,7 @@ export function CentroOftalmologicoView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médico-Quirúrgica de Vanguardia ─── */}
-      <section className="co-hero">
+      <section className="co-hero hero-service">
         <div className="wrap">
           <div className="co-hero__grid">
             <div className="co-hero__content hero-enter-stagger">
@@ -94,7 +94,7 @@ export function CentroOftalmologicoView() {
               </div>
             </div>
 
-            <div className="co-hero__media">
+            <div className="co-hero__media hero-media">
               <div className="co-hero__card-image">
                 <img
                   src={heroSrc("/centro-oftalmologico/lomas-cirugia", 960)}

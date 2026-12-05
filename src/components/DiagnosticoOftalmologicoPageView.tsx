@@ -292,7 +292,7 @@ export function DiagnosticoOftalmologicoPageView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: TECNOLOGÍA CLÍNICA DE TERCER NIVEL ─── */}
-      <section className="diag-hero">
+      <section className="diag-hero hero-service">
         <div className="wrap">
           <div className="diag-hero__grid">
             <div className="diag-hero__content hero-enter-stagger">
@@ -348,7 +348,7 @@ export function DiagnosticoOftalmologicoPageView() {
               </div>
             </div>
 
-            <div className="diag-hero__media">
+            <div className="diag-hero__media hero-media">
               <div className="diag-hero__card-preview">
                 <div className="diag-hero__scan-overlay">
                   <span className="scan-line" />

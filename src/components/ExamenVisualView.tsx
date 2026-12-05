@@ -72,7 +72,7 @@ export function ExamenVisualView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Presencia Médica Imponente ─── */}
-      <section className="ev-hero">
+      <section className="ev-hero hero-service">
         <div className="wrap">
           <div className="ev-hero__grid">
             <div className="ev-hero__content hero-enter-stagger">
@@ -110,7 +110,7 @@ export function ExamenVisualView() {
               <HeroSchedulePill />
             </div>
 
-            <div className="ev-hero__media">
+            <div className="ev-hero__media hero-media">
               <div className="ev-hero__card-image">
                 <img
                   src={heroSrc("/examen-visual/hero-examen-visual")}

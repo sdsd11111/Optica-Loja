@@ -287,7 +287,7 @@ export function LentesZeissView() {
       <JsonLd data={faqSchema(faqs)} />
 
       {/* ─── 1. HERO AL 70% DEL VIEWPORT: Precisión Alemana ZEISS ─── */}
-      <section className="lz-hero">
+      <section className="lz-hero hero-service">
         <div className="wrap">
           <div className="lz-hero__grid">
             <div className="lz-hero__content hero-enter-stagger">
@@ -342,7 +342,7 @@ export function LentesZeissView() {
               </div>
             </div>
 
-            <div className="lz-hero__media">
+            <div className="lz-hero__media hero-media">
               <div className="lz-hero__card-image">
                 <button
                   type="button"
