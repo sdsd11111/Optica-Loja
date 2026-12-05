@@ -62,8 +62,17 @@ export function ScrollReveal() {
       { threshold, rootMargin }
     );
 
+    // Registra todos los bloques desde el inicio. Así el observer no depende
+    // de que el primer barrido llegue después del script de arranque.
+    document.querySelectorAll(SELECTOR).forEach((el) => {
+      if (el.getAttribute("data-revealed") !== "true") observer.observe(el);
+    });
+
+    let initialScanDone = false;
     const scan = (withInitialDelay: boolean) => {
       if (!isReady()) return;
+      if (withInitialDelay && initialScanDone) return;
+      if (withInitialDelay) initialScanDone = true;
       document.querySelectorAll(`${SELECTOR}`).forEach((el, idx) => {
         if (el.getAttribute("data-revealed") === "true") return;
         const rect = el.getBoundingClientRect();
@@ -120,13 +129,22 @@ export function ScrollReveal() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Seguridad tras hidratación/fuentes por si algún elemento visible no disparó
-    const safetyTimer = window.setTimeout(() => onScroll(), 700);
-    timers.push(safetyTimer);
+    // Respaldo de arranque: espera a que el script de boot marque el documento
+    // como listo y hace UN solo barrido inicial (con animación de entrada).
+    let readyTimer = 0;
+    const ensureReady = () => {
+      if (isReady()) {
+        scan(true);
+        return;
+      }
+      readyTimer = window.setTimeout(ensureReady, 100);
+    };
+    readyTimer = window.setTimeout(ensureReady, 100);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.cancelAnimationFrame(scrollRaf);
+      window.clearTimeout(readyTimer);
       observer.disconnect();
       window.removeEventListener("optica:reveal-ready", onReady);
       window.removeEventListener("scroll", onScroll);

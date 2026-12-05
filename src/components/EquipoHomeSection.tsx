@@ -860,6 +860,7 @@ export function EquipoHomeSection() {
                         width={360}
                         height={320}
                         className="equipo-card__photo"
+                        fetchPriority="low"
                       />
                       <span className="equipo-card__zoom-hint" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

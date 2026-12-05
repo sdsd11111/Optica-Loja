@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 /**
  * HeroSlider: slider de imágenes full-width inspirado en gmo.com.ec.
  * Reemplaza al HeroLensWrapper (efecto de lente de optotipos).
@@ -26,6 +27,26 @@ export const metadata: Metadata = buildMeta({
 });
 
 export default function Home() {
+  // Precarga únicamente la primera imagen del hero (la del LCP). El navegador
+  // elige la variante móvil o desktop según el media query y el srcset, sin
+  // descargar las slides 2 y 3 antes de tiempo.
+  preload("/images/Home/hero-1-mobile-1080x1200.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(max-width: 768px)",
+    imageSrcSet:
+      "/images/Home/hero-1-mobile-540.webp 540w, /images/Home/hero-1-mobile-1080x1200.webp 800w",
+    imageSizes: "100vw",
+  });
+  preload("/images/Home/hero-1-desktop-1920x750.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(min-width: 769px)",
+    imageSrcSet:
+      "/images/Home/hero-1-desktop-1280.webp 1280w, /images/Home/hero-1-desktop-1920x750.webp 1920w",
+    imageSizes: "52vw",
+  });
+
   return (
     <>
       {/* ── 1. HERO SLIDER INTEGRADO (Óptica Loja Grande + Slug + Botones dentro del Hero) ── */}

@@ -382,3 +382,60 @@ Con `@media (max-width: 768px)`:
 ## 9. Nota sobre el dominio (hacer ya, independiente de la velocidad)
 
 El canonical, `og:url`, sitemap y robots apuntan hoy a `https://optica-loja.vercel.app`. Google podría indexar el dominio de Vercel en lugar del definitivo. Corregir `NEXT_PUBLIC_SITE_URL` en Vercel y redesplegar es un cambio de 2 minutos con impacto SEO directo.
+
+---
+
+## 10. Estado de ejecución (5 de diciembre de 2026)
+
+### Fase 1 — completada
+
+- Logo optimizado a WebP 520×180: **65 KB → 21 KB**.
+- Hero con srcSet, preload de la primera imagen y etchPriority.
+- Imágenes bajo el pliegue sin priority; imagen oculta con loading="lazy".
+- Listeners de scroll de ScrollReveal, CitaWidget y marquee de reseñas optimizados.
+- Blur imperceptible del header eliminado.
+- Prefetch de rutas desactivado en el header.
+- Cache-Control inmutable de 1 año para imágenes estáticas.
+- Next/Image con AVIF y caché de 31 días.
+- SEO: canonical, sitemap, robots, Open Graph y JSON-LD usando www.opticalojaec.com.
+
+### Fase 2 — completada
+
+- content-visibility: auto en secciones bajo el pliegue y footer.
+- **1.087 reglas CSS muertas eliminadas** (~140 KB de fuente, 29 %).
+  - CSS compilado: **342 KB → 231 KB**.
+  - CSS comprimido: **~60 KB → ~41 KB**.
+- Altura del hero en móvil movida de JavaScript a CSS: elimina un re-layout completo de la página.
+- Footer convertido a Server Component (menos JavaScript e hidratación).
+- Slides 2 y 3 del hero se montan después del LCP: no compiten con la imagen principal.
+- Sistema de reveal reforzado para que ningún bloque quede oculto.
+
+### Resultados de red (Lighthouse móvil, servidor local)
+
+| Métrica | Antes | Después |
+|---|---:|---:|
+| Peticiones | 48 | **26** |
+| Peso total | 1.031 KB | **630–650 KB** |
+| Imágenes iniciales | 581 KB | **295 KB** |
+| CSS comprimido | 60 KB | **41 KB** |
+| JavaScript | 233 KB | **166 KB** |
+| Chunks de otras rutas precargados | 7 | **0** |
+| LCP (local) | 4,8 s | **~3,9–4,2 s** |
+
+> El TBT local es inestable porque la máquina de desarrollo tiene otros procesos consumiendo CPU. La validación definitiva debe hacerse en Vercel Preview y con PageSpeed Insights, en un entorno limpio.
+
+### Validación realizada
+
+- 
+pm run typecheck y 
+pm run build sin errores.
+- Capturas completas de las 9 rutas antes/después de la limpieza CSS:
+  - 7 rutas idénticas pixel a pixel.
+  - 2 rutas con diferencias de renderizado menores al 0,02 % y 17 px en un degradado del footer.
+- Pruebas funcionales: slider (3 slides), flechas, menú lateral, modal de cita, widget al 50 % de scroll y reveals 15/15 al recorrer la página.
+
+### Siguiente paso
+
+1. Desplegar esta rama a **Preview de Vercel** y correr Lighthouse/PageSpeed en el entorno limpio de Vercel.
+2. Configurar NEXT_PUBLIC_SITE_URL=https://www.opticalojaec.com en Vercel (el código ya fuerza el dominio oficial aunque la variable apunte a *.vercel.app).
+3. Si se quiere exprimir más: dividir el CSS restante por ruta, cargar el modal de cita bajo demanda y optimizar las imágenes de las 8 páginas de servicio (Fase 3).

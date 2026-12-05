@@ -88,7 +88,6 @@ export function CitaWidget() {
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);

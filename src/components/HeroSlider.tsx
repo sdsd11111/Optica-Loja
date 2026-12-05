@@ -130,10 +130,19 @@ export function HeroSlider() {
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [heroHeight, setHeroHeight] = useState<string | undefined>(undefined);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  // Las slides 2 y 3 no se montan hasta después del LCP: así no compiten por
+  // ancho de banda con la imagen principal (la que mide el LCP).
+  const [extraSlidesReady, setExtraSlidesReady] = useState(false);
+  const extraSlidesReadyRef = useRef(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const enableExtraSlides = useCallback(() => {
+    if (extraSlidesReadyRef.current) return;
+    extraSlidesReadyRef.current = true;
+    setExtraSlidesReady(true);
+  }, []);
 
   /* Detecta la preferencia del sistema de forma reactiva (sin desajustes de
      hidratación y reaccionando si el usuario la cambia). */
@@ -168,57 +177,66 @@ export function HeroSlider() {
     return () => clearInterval(timer);
   }, []);
 
-  /* En móvil (≤768px): fuerza la altura del hero via JS para garantizar que
-     la MobileActionBar fija (74px) no tape el contenido del hero.
-     Se actualiza en resize para cubrir cambios de orientación. */
+  /* La altura mínima del hero en móvil se resuelve con CSS (100dvh - 114px).
+     Antes se fijaba por JavaScript después del montaje, lo que provocaba un
+     segundo render y un re-layout completo de la página. */
+  /* Monta las slides 2 y 3 en cuanto el navegador registra el LCP.
+     Si el observer no está disponible, se usa un respaldo corto. */
   useEffect(() => {
-    const MOBILE_BREAKPOINT = 768;
-    const BOTTOM_BAR_H = 74; // px — altura de la MobileActionBar
-    const ARROWS_BAND_H = 40; // px — franja de 3 flechas debajo de la barra
-
-    function updateHeight() {
-      if (window.innerWidth <= MOBILE_BREAKPOINT) {
-        setHeroHeight(`${window.innerHeight - BOTTOM_BAR_H - ARROWS_BAND_H}px`);
-      } else {
-        setHeroHeight(undefined); // desktop → CSS se encarga (90dvh)
-      }
+    let observer: PerformanceObserver | null = null;
+    let fallback = 0;
+    try {
+      observer = new PerformanceObserver((list) => {
+        if (list.getEntries().length > 0) {
+          enableExtraSlides();
+          observer?.disconnect();
+        }
+      });
+      observer.observe({ type: "largest-contentful-paint", buffered: true });
+    } catch {
+      enableExtraSlides();
     }
+    fallback = window.setTimeout(enableExtraSlides, 4000);
+    return () => {
+      observer?.disconnect();
+      if (fallback) window.clearTimeout(fallback);
+    };
+  }, [enableExtraSlides]);
 
-    updateHeight();
-    window.addEventListener("resize", updateHeight);
-    return () => window.removeEventListener("resize", updateHeight);
-  }, []);
   /** Cambia al slide anterior con wrapping circular */
   const prev = useCallback(() => {
+    enableExtraSlides();
     if (isTransitioning) return;
     setIsTransitioning(true);
     setActive((cur) => (cur - 1 + SLIDES.length) % SLIDES.length);
     setTimeout(() => setIsTransitioning(false), 700);
-  }, [isTransitioning]);
+  }, [isTransitioning, enableExtraSlides]);
 
   /** Cambia al slide siguiente con wrapping circular */
   const next = useCallback(() => {
+    enableExtraSlides();
     if (isTransitioning) return;
     setIsTransitioning(true);
     setActive((cur) => (cur + 1) % SLIDES.length);
     setTimeout(() => setIsTransitioning(false), 700);
-  }, [isTransitioning]);
+  }, [isTransitioning, enableExtraSlides]);
 
   /** Ir a un slide específico por índice */
   const goTo = useCallback(
     (idx: number) => {
+      enableExtraSlides();
       if (isTransitioning || idx === active) return;
       setIsTransitioning(true);
       setActive(idx);
       setTimeout(() => setIsTransitioning(false), 700);
     },
-    [active, isTransitioning]
+    [active, isTransitioning, enableExtraSlides]
   );
 
   /* Autoplay — se pausa al hover/focus. Con "reducir movimiento" el cambio es
      más lento y solo cross-fade (el CSS desactiva zoom/zoom lento). */
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || !extraSlidesReady) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -228,7 +246,7 @@ export function HeroSlider() {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [isPaused, prefersReducedMotion, next]);
+  }, [isPaused, prefersReducedMotion, next, extraSlidesReady]);
 
   /* Soporte de teclado: flechas izquierda/derecha */
   useEffect(() => {
@@ -245,7 +263,6 @@ export function HeroSlider() {
   return (
     <section
       className="hs-split"
-      style={heroHeight ? { minHeight: heroHeight } : undefined}
       aria-label="Slider principal de Óptica Loja"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -380,31 +397,33 @@ export function HeroSlider() {
               key={s.image}
               className={`hs-split__slide ${idx === active ? "is-active" : ""}`}
             >
-              <picture className="hs-split__picture">
-                {s.mobileImage && (
-                  <source
-                    media="(max-width: 768px)"
-                    srcSet={
-                      s.mobileImageSmall
-                        ? `${s.mobileImageSmall} 540w, ${s.mobileImage} 800w`
-                        : s.mobileImage
-                    }
-                    sizes="100vw"
+              {(idx === 0 || extraSlidesReady) && (
+                <picture className="hs-split__picture">
+                  {s.mobileImage && (
+                    <source
+                      media="(max-width: 768px)"
+                      srcSet={
+                        s.mobileImageSmall
+                          ? `${s.mobileImageSmall} 540w, ${s.mobileImage} 800w`
+                          : s.mobileImage
+                      }
+                      sizes="100vw"
+                    />
+                  )}
+                  <img
+                    src={s.image}
+                    srcSet={s.imageSmall ? `${s.imageSmall} 1280w, ${s.image} 1920w` : undefined}
+                    sizes="(max-width: 768px) 100vw, 52vw"
+                    alt={s.imageAlt}
+                    className="hs-split__img"
+                    style={{ objectPosition: s.focalDesktop || "center center" }}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    decoding="async"
+                    draggable={false}
                   />
-                )}
-                <img
-                  src={s.image}
-                  srcSet={s.imageSmall ? `${s.imageSmall} 1280w, ${s.image} 1920w` : undefined}
-                  sizes="(max-width: 768px) 100vw, 52vw"
-                  alt={s.imageAlt}
-                  className="hs-split__img"
-                  style={{ objectPosition: s.focalDesktop || "center center" }}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : "low"}
-                  decoding="async"
-                  draggable={false}
-                />
-              </picture>
+                </picture>
+              )}
             </div>
           ))}
 
