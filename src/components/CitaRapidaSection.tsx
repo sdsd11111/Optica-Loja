@@ -334,11 +334,8 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
       if (detail.localId) setLocalId(detail.localId);
       if (detail.especialistaId) setEspecialistaId(detail.especialistaId);
       setErrorPaso("");
-      setModalOpen(false);
-      setPasoActual(1);
-      setTimeout(() => {
-        document.getElementById("citas")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 20);
+      setPasoActual(2);
+      setModalOpen(true);
     };
     window.addEventListener("optica:agendar-especialista", onAgendarEspecialista);
     return () =>

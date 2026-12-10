@@ -414,8 +414,6 @@ function agendarConEspecialista(id: string) {
   window.dispatchEvent(
     new CustomEvent("optica:agendar-especialista", { detail: booking })
   );
-  // Respaldo por si el listener del agendador aún no está montado.
-  document.getElementById("citas")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* ─────────────────────────────────────────────────────────
