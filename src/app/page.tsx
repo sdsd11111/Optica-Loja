@@ -10,8 +10,6 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { CitaRapidaSection } from "@/components/CitaRapidaSection";
 import { EquipoHomeSection } from "@/components/EquipoHomeSection";
 import { DiagnosticoSection } from "@/components/DiagnosticoSection";
-import { CatalogoSection } from "@/components/CatalogoSection";
-import { LunasSection } from "@/components/LunasSection";
 import { LocalesSection } from "@/components/LocalesSection";
 import { ReviewFilter } from "@/components/ReviewFilter";
 import { AboutCollage } from "@/components/AboutCollage";
@@ -19,9 +17,9 @@ import { BrandWave } from "@/components/BrandWave";
 import { buildMeta } from "@/lib/seo";
 
 export const metadata: Metadata = buildMeta({
-  title: "Óptica Loja | Lentes ZEISS y salud visual en Loja",
+  title: "La Mejor Óptica de Loja | Lentes ZEISS y salud visual",
   description:
-    "Óptica y centro de diagnóstico en Loja: examen visual computarizado, lentes ZEISS, lentes de contacto y atención oftalmológica especializada. Más de 25 años en Loja.",
+    "La mejor óptica de Loja: examen visual computarizado, lentes ZEISS, lentes de contacto y atención oftalmológica especializada. Más de 25 años cuidando tu visión.",
   path: "/",
   absoluteTitle: true,
 });
@@ -29,7 +27,7 @@ export const metadata: Metadata = buildMeta({
 export default function Home() {
   // Precarga únicamente la primera imagen del hero (la del LCP). El navegador
   // elige la variante móvil o desktop según el media query y el srcset, sin
-  // descargar las slides 2 y 3 antes de tiempo.
+  // descargar la segunda slide antes de tiempo.
   preload("/images/Home/hero-1-mobile-1080x1200.webp", {
     as: "image",
     fetchPriority: "high",
@@ -38,13 +36,13 @@ export default function Home() {
       "/images/Home/hero-1-mobile-540.webp 540w, /images/Home/hero-1-mobile-1080x1200.webp 800w",
     imageSizes: "100vw",
   });
-  preload("/images/Home/hero-1-desktop-1920x750.webp", {
+  preload("/images/Home/hero-desktop/hero-1-1920.webp", {
     as: "image",
     fetchPriority: "high",
     media: "(min-width: 769px)",
     imageSrcSet:
-      "/images/Home/hero-1-desktop-1280.webp 1280w, /images/Home/hero-1-desktop-1920x750.webp 1920w",
-    imageSizes: "52vw",
+      "/images/Home/hero-desktop/hero-1-1280.webp 1280w, /images/Home/hero-desktop/hero-1-1920.webp 1920w",
+    imageSizes: "100vw",
   });
 
   return (
@@ -63,17 +61,10 @@ export default function Home() {
       {/* ── 2. DIAGNÓSTICO OFTALMOLÓGICO (PARALLAX CLÍNICO) ── */}
       <DiagnosticoSection />
 
-      {/* ── 3. CATÁLOGO: TODO PARA VER BIEN ── */}
-      <div data-reveal="left">
-        <CatalogoSection />
-      </div>
+      {/* Catálogo y Lunas se conservan en sus componentes
+          (CatalogoSection.tsx y LunasSection.tsx), fuera de la home. */}
 
-      {/* ── 3.1 LUNAS & TRATAMIENTOS DE ALTA PRECISIÓN ── */}
-      <div data-reveal="up">
-        <LunasSection />
-      </div>
-
-      {/* Línea divisoria celeste corporativa entre Lunas y Locales */}
+      {/* Línea divisoria celeste corporativa antes de Locales */}
       <div className="section-divider-cyan" aria-hidden="true" />
 
       {/* ── 4. NUESTROS LOCALES EN LOJA (Plano interactivo + 3 sedes) ── */}

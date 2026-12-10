@@ -436,17 +436,136 @@ p { margin: 0 0 1em; }
 .drawer-left__footer {
   margin-top: auto;
   padding-top: 1.25rem;
+  padding-bottom: 0.75rem;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: #ffffff;
+  box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.08);
 }
 .drawer-btn-wa {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  padding-block: 0.6rem;
+  font-size: 0.85rem;
+}
+.drawer-btn-book {
   width: 100%;
   text-align: center;
   justify-content: center;
   padding-block: 0.6rem;
   font-size: 0.85rem;
+}
+.drawer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.2rem;
+}
+.drawer-social__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.drawer-social__icons {
+  display: flex;
+  gap: 0.7rem;
+}
+.drawer-social .social-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+.drawer-social .social-icon-btn--fb {
+  background: #1877f2;
+}
+.drawer-social .social-icon-btn--ig {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+.drawer-social .social-icon-btn--tk {
+  background: #000000;
+  color: #ffffff;
+}
+/* Al abrir el menú, ocultar la barra fija inferior y el FAB */
+body.drawer-open .mobile-action-bar,
+body.drawer-open .fab {
+  display: none !important;
+}
+
+/* Lunas ZEISS al final del menú móvil */
+.drawer-zeiss-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  margin: 0.2rem 0 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1.5px solid #bae6fd;
+  text-decoration: none;
+  color: #0c4a6e;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.drawer-zeiss-card:hover {
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+}
+.drawer-zeiss-card__logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.drawer-zeiss-card__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.drawer-zeiss-card__text strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.drawer-zeiss-card__text small {
+  font-size: 0.7rem;
+  color: #475569;
+  line-height: 1.25;
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 768px) {
+  .drawer-left__title {
+    font-size: 0.68rem;
+  }
+  .drawer-left__nav a {
+    font-size: 0.9rem;
+    padding: 0.62rem 0.8rem;
+  }
+  .drawer-left__nav {
+    gap: 0.25rem;
+    margin-bottom: 1.1rem;
+  }
+  .drawer-arrow {
+    font-size: 0.95rem;
+  }
 }
 
 
@@ -2093,11 +2212,6 @@ html.animations-ready .hero-enter-stagger > * {
 /* En móvil, la tarjeta flotante del hero deja de superponerse a la foto:
    pasa a mostrarse debajo de la imagen, dentro del mismo marco. */
 @media (max-width: 900px) {
-  /* Reserva una franja inferior en los heroes secundarios para que las
-     3 flechas queden debajo de las tarjetas de confianza, sin pisarlas. */
-  section.hero-enter {
-    padding-bottom: 5.5rem !important;
-  }
   [class$="__card-image"] {
     aspect-ratio: auto !important;
     height: auto !important;
@@ -3533,11 +3647,16 @@ html.animations-ready .hero-enter-stagger > * {
   width: 100%;
 }
 
+.cr-col-info {
+  display: flex;
+  flex-direction: column;
+}
+
 .cr-desktop-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 4vw, 4rem);
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 1024px) {
@@ -3631,6 +3750,132 @@ html.animations-ready .hero-enter-stagger > * {
   background: #dcfce7;
 }
 
+/* Tarjetas de servicio del panel de agendamiento */
+.cr-service-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+  flex: 1;
+  justify-content: space-between;
+}
+.cr-service-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+.cr-service-choice:hover {
+  border-color: #7dd3fc;
+  box-shadow: 0 8px 20px rgba(14, 155, 208, 0.12);
+  transform: translateY(-1px);
+}
+.cr-service-choice.is-active {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+}
+.cr-service-choice__tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0284c7;
+}
+.cr-service-choice__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.cr-service-choice__emoji {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.cr-service-choice__title {
+  font-size: 1.02rem;
+  color: #0c4a6e;
+}
+.cr-service-choice__desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.4;
+}
+.cr-service-choice__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+.cr-service-choice__price {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0c4a6e;
+}
+.cr-service-choice__price small {
+  font-weight: 600;
+  color: #059669;
+}
+.cr-service-choice__note {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #b45309;
+}
+.cr-service-choice--tracking {
+  cursor: default;
+}
+.cr-service-choice--tracking:hover {
+  transform: none;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.cr-service-choice--tracking a {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0284c7;
+  text-decoration: none;
+}
+.cr-service-choice--tracking a:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.cr-badge-solo-lomas {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.cr-inline-local-row.is-blocked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cr-inline-local-row.is-blocked:hover {
+  border-color: inherit;
+  box-shadow: none;
+}
+.cr-opcion-local-card--blocked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .cr-guarantee-text {
   display: flex;
   flex-direction: column;
@@ -3694,6 +3939,9 @@ html.animations-ready .hero-enter-stagger > * {
 .cr-col-booking {
   position: sticky;
   top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
 }
 
 .cr-booking-card {
@@ -3705,6 +3953,10 @@ html.animations-ready .hero-enter-stagger > * {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  flex: 1;
+}
+.cr-booking-card__action {
+  margin-top: auto;
 }
 
 .cr-booking-card__header {
@@ -3907,6 +4159,49 @@ html.animations-ready .hero-enter-stagger > * {
   background: #0284c7;
   color: #ffffff !important;
   text-decoration: none;
+}
+
+/* En móvil, la fila de sede se reorganiza para que el texto no quede apretado:
+   radio + foto arriba, información a la derecha y "Cómo llegar" debajo. */
+@media (max-width: 640px) {
+  .cr-inline-local-row {
+    display: grid;
+    grid-template-columns: 18px 52px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 0.45rem 0.6rem;
+    padding: 0.7rem;
+  }
+  .cr-inline-radio {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-top: 0.2rem;
+  }
+  .cr-inline-thumb {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cr-inline-local-info {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .cr-inline-map-link {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 0.15rem;
+  }
+  .cr-inline-local-name {
+    font-size: 0.9rem;
+  }
+  .cr-inline-local-ref {
+    font-size: 0.75rem;
+    -webkit-line-clamp: 2;
+  }
+  .cr-inline-local-hours {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
 }
 
 .cr-inline-error {
@@ -4454,6 +4749,71 @@ html.animations-ready .hero-enter-stagger > * {
   background: #0077b6;
   border-color: #0077b6;
   color: #ffffff;
+}
+
+/* Especialista según el servicio (Optometría / Oftalmología) */
+.cr-especialista-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.cr-especialista-fixed {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  color: #0c4a6e;
+  font-size: 0.88rem;
+}
+.cr-especialista-fixed strong { font-weight: 800; }
+.cr-especialistas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.cr-especialista-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1 1 210px;
+  min-width: 190px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cr-especialista-card:hover {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+}
+.cr-especialista-card.is-selected {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+.cr-especialista-card strong {
+  font-size: 0.9rem;
+  color: #0c4a6e;
+}
+.cr-especialista-card small {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #475569;
+}
+.cr-especialista-hint {
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  color: #0c4a6e;
+  background: #eff6ff;
+  border-left: 3px solid #0284c7;
+  border-radius: 0 8px 8px 0;
 }
 
 .cr-inputs-grid-2 {
@@ -13057,11 +13417,22 @@ html.animations-ready .hero-enter-stagger > * {
 
 .diag-bottom-strip__text {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #e2e8f0;
   line-height: 1.5;
   flex: 1;
   min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.diag-bottom-strip__text strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+.diag-bottom-strip__text span {
+  color: #cbd5e1;
+  font-size: 0.84rem;
 }
 
 .diag-bottom-strip__link {
@@ -14596,20 +14967,22 @@ html.animations-ready .hero-enter-stagger > * {
   z-index: 1;
 }
 
-/* Onda corporativa de fondo en la columna izquierda del hero */
+/* Onda corporativa sutil, pegada al borde inferior del hero.
+   En escritorio se extiende a todo el ancho para que no quede cortada. */
 .hs-hero-wave {
   position: absolute;
   left: 0;
-  right: 0;
+  right: auto;
   bottom: 0;
-  height: clamp(150px, 22vh, 210px);
+  width: 100vw;
+  height: clamp(80px, 10vh, 112px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.22;
   overflow: hidden;
   line-height: 0;
-  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 42%, transparent 100%);
 }
 .hs-hero-wave svg {
   width: 100%;
@@ -14632,19 +15005,50 @@ html.animations-ready .hero-enter-stagger > * {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+/* Móvil: primero el H1, luego el badge y al final el tagline. */
+@media (max-width: 1023px) {
+  .hs-split__title-brand {
+    order: 0;
+    font-size: clamp(1.5rem, 6.6vw, 1.95rem);
+    line-height: 1.08;
+  }
+  .hs-split__brand-row { order: 1; }
+  .hs-split__title-main {
+    order: 2;
+    font-size: clamp(0.92rem, 3.8vw, 1.12rem);
+    color: #0f172a;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .hs-split__badge {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.7rem;
+  }
+}
+/* Escritorio: se mantiene badge → H1 → tagline. */
+@media (min-width: 1024px) {
+  .hs-split__brand-row { order: 0; }
+  .hs-split__title-brand { order: 1; }
+  .hs-split__title-main { order: 2; }
+}
 .hs-split__badge {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
-  background: rgba(2, 132, 199, 0.1);
-  border: 1px solid rgba(2, 132, 199, 0.24);
-  color: #0369a1;
-  font-size: 0.78rem;
+  background: #0e7fc0;
+  border: 1px solid #0e7fc0;
+  color: #ffffff;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(14, 127, 192, 0.28);
+}
+.hs-split__badge .dot-pulse {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
 }
 @media (min-width: 1024px) {
   .hs-split__badge {
@@ -14658,12 +15062,15 @@ html.animations-ready .hero-enter-stagger > * {
   gap: 0.2rem;
   color: var(--ink, #0f172a);
   margin: 0;
+  font-family: var(--font-display), var(--font-body), sans-serif;
 }
 .hs-split__title-brand {
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  margin: 0;
+  color: #0284c7;
 }
 .hs-split__title-main {
   font-size: clamp(1.85rem, 6.8vw, 3.5rem);
@@ -14806,11 +15213,82 @@ html.animations-ready .hero-enter-stagger > * {
   overflow: hidden;
 }
 @media (min-width: 1024px) {
+  /* Escritorio: la fotografía abarca todo el hero, detrás del texto. */
   .hs-split__bg-wrap {
-    width: 52%;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
     aspect-ratio: auto;
     max-height: none;
-    min-height: 480px;
+    z-index: 0;
+  }
+  /* La foto cubre todo el hero; se escala un poco desde la izquierda para
+     correrla levemente a la derecha sin dejar hueco. */
+  .hs-split__bg-wrap .hs-split__picture {
+    width: 120%;
+    margin-left: 0;
+  }
+  /* Velo claro solo sobre la zona del texto. La foto sigue visible debajo,
+     así el lado izquierdo no queda vacío. */
+  .hs-split__bg-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.4) 26%,
+      rgba(255, 255, 255, 0.18) 40%,
+      rgba(224, 242, 254, 0.05) 52%,
+      rgba(224, 242, 254, 0) 60%
+    );
+  }
+  /* Halo blanco suave detrás del bloque de texto: da contraste sin tapar
+     la fotografía con un panel duro. */
+  .hs-split__content::before {
+    content: "";
+    position: absolute;
+    inset: -2rem -2.7rem;
+    z-index: -1;
+    border-radius: 42px;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.78) 46%,
+      rgba(255, 255, 255, 0) 78%
+    );
+  }
+  /* Colores más contrastados del bloque de texto. */
+  .hs-split__title-brand { color: #0284c7; }
+  .hs-split__title-main { color: #0f172a; }
+  .hs-split__lead { color: #1e3a5f; }
+  .hs-split__chip {
+    background: #e8f5ff;
+    border-color: #0a7fc4;
+    color: #0b3b5c;
+  }
+  .hs-split__schedule {
+    background: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    animation: none;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  }
+  .hs-split__schedule.is-closed {
+    background: #fff5f5;
+    border: 1.5px solid #dc2626;
+    color: #8f1616;
+  }
+  .hs-split__schedule.is-open {
+    background: #f0fdf4;
+    border: 1.5px solid #059669;
+    color: #065f46;
   }
 }
 .hs-split__slide {
@@ -14943,6 +15421,15 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
 .hs-split__dot.is-active {
   width: 18px;
   background: #ffffff;
+}
+@media (min-width: 1024px) {
+  /* Sobre las fotos claras a ancho completo, los puntos blancos se perdían. */
+  .hs-split__dots { opacity: 0.8; }
+  .hs-split__dot {
+    background: rgba(15, 23, 42, 0.42);
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.75);
+  }
+  .hs-split__dot.is-active { background: #0284c7; }
 }
 .hs-trust-bar {
   position: relative;
@@ -15101,11 +15588,6 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
     animation-play-state: running !important;
   }
 
-  /* Reserva espacio al final del hero para que las flechas quepan sin tapar
-     el horario ni ningún otro contenido. */
-  .hero-service {
-    padding-bottom: 6.25rem !important;
-  }
   .hero-scroll-cue { gap: 0.35rem; }
 }
 
@@ -15145,6 +15627,21 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
 }
 .hs-scroll-arrows-row .hs-scroll-arrows-btn { pointer-events: auto; }
 
+/* ============================================================
+   HERO ESCRITORIO — una sola imagen (local-matriz)
+   Mantiene el resto del hero tal como estaba; solo la foto cambia.
+   ============================================================ */
+@media (min-width: 1024px) {
+  .hs-split__slide {
+    opacity: 0 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hs-split__slide:first-child { opacity: 1 !important; }
+  .hs-split__arrow,
+  .hs-split__dots { display: none; }
+}
+
 .hs-scroll-arrows-btn {
   display: inline-flex;
   align-items: center;
@@ -15169,6 +15666,15 @@ html.animations-ready .hs-split__slide.is-active { animation-play-state: running
   box-shadow: none;
 }
 .hs-scroll-arrows-btn--desktop:hover { color: #0090ff; background: transparent; }
+@media (min-width: 1024px) {
+  /* Las tres flechas quedan sobre la foto: azul corporativo + halo claro. */
+  .hs-scroll-arrows-btn--desktop { color: #0284c7; }
+  .hs-scroll-arrows-btn--desktop .scroll-arrows__item {
+    filter:
+      drop-shadow(0 1px 2px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  }
+}
 .hs-scroll-arrows-btn:focus-visible {
   outline: 3px solid rgba(0, 180, 255, 0.45);
   outline-offset: 4px;

@@ -18,24 +18,27 @@ export interface LocalOption {
   gmapsUrl?: string;
   foto: string;
   proximamente?: boolean;
+  /** WhatsApp propio de la sede (si no se define, usa el número principal). */
+  whatsapp?: string;
 }
 
 export const LOCALES: LocalOption[] = [
   {
     id: "matriz",
     nombre: "10 de Agosto (Matriz)",
-    referencia: "Calle 10 de Agosto, entre Olmedo y Juan José Peña (frente a Farmacias Económicas)",
+    referencia: "Calle 10 de Agosto, entre Olmedo y Juan José Peña (FRENTE A BRASA Y LEÑA)",
     horario: "Lun a Vie 09:00–19:00 · Sáb 09:00–14:00 · Dom Cerrado",
     gmapsUrl: "https://maps.app.goo.gl/auvJga39Z6uuZjGU7",
     foto: "/home/local-matriz-10-agosto.webp",
   },
   {
     id: "24demayo",
-    nombre: "24 de Mayo (Sucursal)",
-    referencia: "José Antonio Eguiguren y 24 de Mayo (Esq., a pasos del parque San Sebastián)",
+    nombre: "Lomas Visión (24 de Mayo)",
+    referencia: "José Antonio Eguiguren y 24 de Mayo (JUNTO A PLAZA CRISTÓBAL OJEDA DÁVILA)",
     horario: "Lun a Vie 09:00–19:00 · Sáb 09:00–14:00 · Dom Cerrado",
     gmapsUrl: "https://maps.app.goo.gl/13qziwxprYgy7VVr5",
     foto: "/home/local-24-mayo.webp",
+    whatsapp: "593987901678",
   },
   {
     id: "proxima_sede",
@@ -71,14 +74,13 @@ export const SERVICIOS: ServicioOption[] = [
     icono: "👁️",
   },
   {
-    id: "control",
-    titulo: "Control visual de rutina",
-    descripcion: "Revisamos tu visión actual y cómo te adaptas a tus lentes o graduación.",
-    precio: "Gratis",
+    id: "consulta",
+    titulo: "Consulta oftalmológica",
+    descripcion: "Evaluación médica especializada de tu salud visual con oftalmólogos.",
+    precio: "$50",
     duracion: "30 minutos",
-    atiende: "Optometrista",
-    nota: "Seguimiento preventivo",
-    icono: "✓",
+    atiende: "Oftalmólogo",
+    icono: "🩺",
   },
   {
     id: "asesoria",
@@ -96,6 +98,26 @@ export const SERVICIOS: ServicioOption[] = [
     precio: "Por WhatsApp",
     icono: "💬",
     esWhatsAppDirecto: true,
+  },
+];
+
+export interface EspecialistaOption {
+  id: string;
+  nombre: string;
+  area: string;
+  servicioId: string;
+  horario?: string;
+}
+
+export const ESPECIALISTAS: EspecialistaOption[] = [
+  { id: "fernando", nombre: "Mgtr. Fernando Lomas", area: "Optometría", servicioId: "examen" },
+  { id: "rosemary", nombre: "Dra. Rosemary Guamán", area: "Oftalmología", servicioId: "consulta" },
+  {
+    id: "victor",
+    nombre: "Dr. Víctor Lomas",
+    area: "Oftalmología",
+    servicioId: "consulta",
+    horario: "Lun a Vie 16:30–19:00",
   },
 ];
 
@@ -157,6 +179,7 @@ function getDiasDisponibles() {
       label,
       esDomingo,
       esHoy,
+      diaSemanaNum: d.getDay(),
     });
   }
   return dias;
@@ -169,20 +192,34 @@ const HORARIOS_BASE = [
 ];
 
 // Filtrar horarios que ya hayan pasado hoy en Ecuador (+30 min de margen)
-function getHorariosParaDia(isoDia: string, diasList: ReturnType<typeof getDiasDisponibles>) {
+// y aplicar el horario especial del Dr. Víctor Lomas (Lun a Vie, 16:30–19:00).
+function getHorariosParaDia(
+  isoDia: string,
+  diasList: ReturnType<typeof getDiasDisponibles>,
+  especialistaId?: string
+) {
   const diaObj = diasList.find((d) => d.iso === isoDia);
-  if (!diaObj || !diaObj.esHoy) {
-    return HORARIOS_BASE;
+  if (!diaObj) return HORARIOS_BASE;
+
+  let horarios = HORARIOS_BASE;
+
+  if (diaObj.esHoy) {
+    const hoyEc = getAhoraEcuador();
+    const minutosActuales = hoyEc.getHours() * 60 + hoyEc.getMinutes() + 20; // 20 min de anticipación
+    horarios = horarios.filter((h) => {
+      const [hh, mm] = h.split(":").map(Number);
+      const minutosHorario = hh * 60 + mm;
+      return minutosHorario > minutosActuales;
+    });
   }
 
-  const hoyEc = getAhoraEcuador();
-  const minutosActuales = hoyEc.getHours() * 60 + hoyEc.getMinutes() + 20; // 20 min de anticipación
+  if (especialistaId === "victor") {
+    // El Dr. Víctor Lomas solo atiende de lunes a viernes, 16:30–19:00.
+    if (diaObj.diaSemanaNum === 0 || diaObj.diaSemanaNum === 6) return [];
+    horarios = horarios.filter((h) => h >= "16:30" && h < "19:00");
+  }
 
-  return HORARIOS_BASE.filter((h) => {
-    const [hh, mm] = h.split(":").map(Number);
-    const minutosHorario = hh * 60 + mm;
-    return minutosHorario > minutosActuales;
-  });
+  return horarios;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -193,10 +230,12 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
   const [modalOpen, setModalOpen] = useState(false);
   const [pasoActual, setPasoActual] = useState<1 | 2 | 3 | 4 | 5>(1);
   const wizardBodyRef = useRef<HTMLDivElement>(null);
+  const bookingCardRef = useRef<HTMLDivElement>(null);
 
   // Estados del Formulario
   const [localId, setLocalId] = useState<string>("matriz");
   const [servicioId, setServicioId] = useState<string>("examen");
+  const [especialistaId, setEspecialistaId] = useState<string>("fernando");
 
   // Paso 3: Datos
   const [paraQuien, setParaQuien] = useState<"mi" | "otro">("mi");
@@ -207,7 +246,7 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
   const [edad, setEdad] = useState<string>("");
   const [unidadEdad, setUnidadEdad] = useState<"años" | "meses">("años");
   const [sintomas, setSintomas] = useState<string[]>([]);
-  const [usaLentes, setUsaLentes] = useState<string>("Sí, de medida");
+  const [usaLentes, setUsaLentes] = useState<string>("Sí, de armazón");
   const [buscaArmazon, setBuscaArmazon] = useState<string[]>([]);
   const [cedula, setCedula] = useState<string>("");
   const [ciudad, setCiudad] = useState<string>("Loja");
@@ -216,24 +255,36 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
   // Paso 4: Fecha y Hora dinámica para Ecuador
   const dias = getDiasDisponibles();
   const [diaSeleccionado, setDiaSeleccionado] = useState<string>(dias[0].iso);
-  const horariosDisponibles = getHorariosParaDia(diaSeleccionado, dias);
-  const primerHorario = horariosDisponibles[0] || "09:00";
+  const horariosDisponibles = getHorariosParaDia(diaSeleccionado, dias, especialistaId);
+  const primerHorario = horariosDisponibles[0] || "";
   const [horaSeleccionada, setHoraSeleccionada] = useState<string>(primerHorario);
 
-  // Al cambiar de día, asegurar que la hora seleccionada esté disponible
+  // Al cambiar de día o de especialista, asegurar que la hora siga disponible
   useEffect(() => {
-    const validos = getHorariosParaDia(diaSeleccionado, dias);
-    if (validos.length > 0 && !validos.includes(horaSeleccionada)) {
+    const validos = getHorariosParaDia(diaSeleccionado, dias, especialistaId);
+    if (validos.length === 0) {
+      if (horaSeleccionada) setHoraSeleccionada("");
+      return;
+    }
+    if (!validos.includes(horaSeleccionada)) {
       setHoraSeleccionada(validos[0]);
     }
-  }, [diaSeleccionado]);
+  }, [diaSeleccionado, especialistaId, servicioId]);
 
   // Error de validación por paso
   const [errorPaso, setErrorPaso] = useState<string>("");
 
   const localElegido = LOCALES.find((l) => l.id === localId) || LOCALES[0];
   const servicioElegido = SERVICIOS.find((s) => s.id === servicioId) || SERVICIOS[0];
+  const especialistaElegido = ESPECIALISTAS.find((e) => e.id === especialistaId);
+  const especialistasDelServicio = ESPECIALISTAS.filter((e) => e.servicioId === servicioId);
   const diaObj = dias.find((d) => d.iso === diaSeleccionado) || dias[0];
+  const victorFueraDeHorario =
+    especialistaId === "victor" && (diaObj.esDomingo || diaObj.diaSemanaNum === 6);
+
+  // Cada sede puede tener su propio WhatsApp; si no, usa el principal.
+  const waLinkLocal = (texto: string) =>
+    `https://api.whatsapp.com/send?phone=${localElegido.whatsapp || site.whatsapp}&text=${encodeURIComponent(texto)}`;
 
   // Controlar bloqueo de scroll de fondo
   useEffect(() => {
@@ -270,6 +321,30 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
     return () => window.removeEventListener("optica:open-cita-wizard", onOpenWizard);
   }, [modalOnly, pathname]);
 
+  // Agendar desde una tarjeta de especialista: preselecciona servicio, sede y
+  // especialista, y lleva a la sección "Elige tu sede" (sin volver a elegir).
+  useEffect(() => {
+    if (modalOnly) return;
+    const onAgendarEspecialista = (e: Event) => {
+      const detail = (
+        e as CustomEvent<{ servicioId?: string; localId?: string; especialistaId?: string }>
+      ).detail;
+      if (!detail) return;
+      if (detail.servicioId) setServicioId(detail.servicioId);
+      if (detail.localId) setLocalId(detail.localId);
+      if (detail.especialistaId) setEspecialistaId(detail.especialistaId);
+      setErrorPaso("");
+      setModalOpen(false);
+      setPasoActual(1);
+      setTimeout(() => {
+        document.getElementById("citas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 20);
+    };
+    window.addEventListener("optica:agendar-especialista", onAgendarEspecialista);
+    return () =>
+      window.removeEventListener("optica:agendar-especialista", onAgendarEspecialista);
+  }, [modalOnly]);
+
   // Toggle de síntomas y preferencias
   const toggleSintoma = (item: string) => {
     setSintomas((prev) =>
@@ -281,6 +356,25 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
     setBuscaArmazon((prev) =>
       prev.includes(item) ? prev.filter((b) => b !== item) : [...prev, item]
     );
+  };
+
+  const cambiarServicio = (id: string) => {
+    setServicioId(id);
+    if (id === "examen") setEspecialistaId("fernando");
+    else if (id === "consulta") {
+      setEspecialistaId("rosemary");
+      // La consulta oftalmológica solo se agenda en Lomas Visión.
+      setLocalId("24demayo");
+    } else setEspecialistaId("");
+    setErrorPaso("");
+  };
+
+  const elegirServicioPanel = (id: "examen" | "consulta") => {
+    setServicioId(id);
+    setEspecialistaId(id === "consulta" ? "rosemary" : "fernando");
+    if (id === "consulta") setLocalId("24demayo");
+    setErrorPaso("");
+    bookingCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   /* ─────────────────────────────────────────────────────────────────────────
@@ -298,12 +392,28 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
         setErrorPaso("Esta nueva sucursal abrirá próximamente. Por favor elige Matriz 10 de Agosto o Sucursal 24 de Mayo para tu atención actual.");
         return false;
       }
+      if (servicioId === "consulta" && localId !== "24demayo") {
+        setLocalId("24demayo");
+        setErrorPaso("La consulta oftalmológica solo está disponible en Lomas Visión (24 de Mayo).");
+        return false;
+      }
       return true;
     }
 
     if (n === 2) {
       if (!servicioId) {
         setErrorPaso("Elige un servicio para continuar.");
+        return false;
+      }
+      if (
+        (servicioId === "examen" || servicioId === "consulta") &&
+        !especialistasDelServicio.some((e) => e.id === especialistaId)
+      ) {
+        setErrorPaso(
+          servicioId === "consulta"
+            ? "Elige al oftalmólogo que te atenderá."
+            : "El examen visual lo realiza el Mgtr. Fernando Lomas."
+        );
         return false;
       }
       return true;
@@ -344,6 +454,12 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
     }
 
     if (n === 4) {
+      if (victorFueraDeHorario) {
+        setErrorPaso(
+          "El Dr. Víctor Lomas atiende solo de lunes a viernes, de 16:30 a 19:00. Elige otro día o cambia de especialista."
+        );
+        return false;
+      }
       if (!diaObj.esDomingo && !horaSeleccionada) {
         setErrorPaso("Elige una hora de atención disponible.");
         return false;
@@ -359,8 +475,8 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
     if (validarPaso(pasoActual)) {
       if (pasoActual === 2 && servicioElegido.esWhatsAppDirecto) {
         window.open(
-          waLink(
-            `Hola Óptica Loja 👋, quisiera realizar una consulta directa sobre sus servicios u optometría. Local de interés: ${localElegido.nombre}.`
+          waLinkLocal(
+            `Hola Óptica Loja, quisiera realizar una consulta directa sobre sus servicios u optometría. Local de interés: ${localElegido.nombre}.`
           ),
           "_blank"
         );
@@ -425,28 +541,50 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
     const nombreCompleto = `${nombres.trim()} ${apellidos.trim()}`;
     const edadTexto = `${edad.trim()} ${unidadEdad}`;
 
+    // Emojis de color: el endpoint api.whatsapp.com conserva los 4 bytes.
+    // Con wa.me, el redirect los convertía en "�".
+    const ic = {
+      header: "👋",
+      patient: "👤",
+      whatsapp: "📱",
+      local: "📍",
+      service: "👁️",
+      specialist: "🩺",
+      value: "💳",
+      date: "📅",
+      duration: "⏱️",
+      symptoms: "🩺",
+      lenses: "👓",
+      search: "🎯",
+      id: "🆔",
+      city: "🏙️",
+    };
+
     const lineas = [
-      `👋 *Solicitud de Cita — Óptica Loja*`,
+      `${ic.header} *SOLICITUD DE CITA — ÓPTICA LOJA*`,
       `━━━━━━━━━━━━━━━━━━━━`,
-      `👤 *Paciente:* ${nombreCompleto} (${edadTexto})`,
-      paraQuien === "otro" && nombreReserva.trim() ? `👥 *Reserva a nombre de:* ${nombreReserva.trim()}` : "",
-      `📱 *WhatsApp:* ${whatsapp.trim()}`,
-      `📍 *Local:* ${localElegido.nombre} (${localElegido.referencia})`,
-      `👁️ *Servicio:* ${servicioElegido.titulo}`,
-      `💳 *Valor:* ${servicioElegido.precio}${servicioElegido.nota ? ` (${servicioElegido.nota})` : ""}`,
-      `📅 *Fecha y Turno:* ${fechaTexto}`,
-      servicioElegido.duracion ? `⏱️ *Duración estimada:* ${servicioElegido.duracion}` : "",
-      sintomas.length > 0 ? `🩺 *Molestias:* ${sintomas.join(", ")}` : "",
-      `👓 *Uso actual de lentes:* ${usaLentes}`,
-      buscaArmazon.length > 0 ? `🎯 *Busca armazones:* ${buscaArmazon.join(", ")}` : "",
-      cedula.trim() ? `🪪 *Cédula:* ${cedula.trim()}` : "",
-      ciudad.trim() ? `🏙️ *Ciudad:* ${ciudad.trim()}` : "",
+      `${ic.patient} *Paciente:* ${nombreCompleto} (${edadTexto})`,
+      paraQuien === "otro" && nombreReserva.trim() ? `${ic.patient} *Reserva a nombre de:* ${nombreReserva.trim()}` : "",
+      `${ic.whatsapp} *WhatsApp:* ${whatsapp.trim()}`,
+      `${ic.local} *Local:* ${localElegido.nombre} (${localElegido.referencia})`,
+      `${ic.service} *Servicio:* ${servicioElegido.titulo}`,
+      especialistaElegido
+        ? `${ic.specialist} *Especialista:* ${especialistaElegido.nombre}${especialistaElegido.horario ? ` — ${especialistaElegido.horario}` : ""}`
+        : "",
+      `${ic.value} *Valor:* ${servicioElegido.precio}${servicioElegido.nota ? ` (${servicioElegido.nota})` : ""}`,
+      `${ic.date} *Fecha y Turno:* ${fechaTexto}`,
+      servicioElegido.duracion ? `${ic.duration} *Duración estimada:* ${servicioElegido.duracion}` : "",
+      sintomas.length > 0 ? `${ic.symptoms} *Molestias:* ${sintomas.join(", ")}` : "",
+      `${ic.lenses} *Uso actual de lentes:* ${usaLentes}`,
+      buscaArmazon.length > 0 ? `${ic.search} *Busca armazones:* ${buscaArmazon.join(", ")}` : "",
+      cedula.trim() ? `${ic.id} *Cédula:* ${cedula.trim()}` : "",
+      ciudad.trim() ? `${ic.city} *Ciudad:* ${ciudad.trim()}` : "",
       `━━━━━━━━━━━━━━━━━━━━`,
       `Por favor confirmarme la disponibilidad del turno. ¡Muchas gracias!`,
     ].filter(Boolean);
 
     const mensaje = lineas.join("\n");
-    window.open(waLink(mensaje), "_blank", "noopener,noreferrer");
+    window.open(waLinkLocal(mensaje), "_blank", "noopener,noreferrer");
     setModalOpen(false);
   };
 
@@ -467,67 +605,68 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
               </p>
             </div>
 
-            {/* 3 Fichas de Información Rápida (2 arriba y 1 abajo span 2) */}
-            <div className="cr-guarantees--3cards">
-              {/* Card 1: Duración */}
-              <div className="cr-guarantee-card">
-                <span className="cr-guarantee-icon" aria-hidden="true">⏱️</span>
-                <div className="cr-guarantee-text">
-                  <span className="cr-guarantee-label">Duración</span>
-                  <strong>30 minutos</strong>
-                </div>
-              </div>
-
-              {/* Card 2: Te Atiende */}
-              <div className="cr-guarantee-card">
-                <span className="cr-guarantee-icon" aria-hidden="true">👁️</span>
-                <div className="cr-guarantee-text">
-                  <span className="cr-guarantee-label">Te atiende</span>
-                  <strong>Optometrista y Oftalmólogo</strong>
-                </div>
-              </div>
-
-              {/* Card 3: Costo del Examen ($15 · Gratis con lentes) Span 2 */}
-              <div className="cr-guarantee-card cr-guarantee-card--span2 cr-guarantee-card--highlight">
-                <span className="cr-guarantee-icon" aria-hidden="true">💳</span>
-                <div className="cr-guarantee-text">
-                  <span className="cr-guarantee-label">Costo del examen</span>
-                  <strong>$15 · Gratis si compras tus lentes</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Botón de rastreo de lentes */}
-            <div className="cr-trust-action" style={{ marginTop: "0.75rem" }}>
-              <a
-                href={waLink("Hola Óptica Loja 👓, quisiera consultar si mis lentes ya están listos. Están a nombre de: ")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cr-tracking-btn"
+            {/* Opciones principales: Optometría, Oftalmología y Seguimiento */}
+            <div className="cr-service-choices">
+              <button
+                type="button"
+                className={`cr-service-choice ${servicioId === "examen" ? "is-active" : ""}`}
+                onClick={() => elegirServicioPanel("examen")}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <span>¿Ya encargaste tus lentes? Pregunta si están listos</span>
-              </a>
-            </div>
+                <span className="cr-service-choice__head">
+                  <span className="cr-service-choice__emoji" aria-hidden="true">👁️</span>
+                  <span className="cr-service-choice__tag">Más solicitado</span>
+                </span>
+                <strong className="cr-service-choice__title">Examen de Optometría</strong>
+                <span className="cr-service-choice__desc">Medida de la vista y diagnóstico refractivo.</span>
+                <span className="cr-service-choice__meta">
+                  <span>⏱️ 30 minutos</span>
+                  <span>👤 Optometrista</span>
+                </span>
+                <span className="cr-service-choice__price">
+                  $15 <small>· Gratis al comprar tus lentes</small>
+                </span>
+              </button>
 
-            {/* Imagen integrada solo en la columna izquierda */}
-            <div className="cr-col-info-visual" aria-hidden="true">
-              <img
-                src="/home/local-matriz-10-agosto.webp"
-                alt=""
-                className="cr-col-info-visual__img"
-                loading="lazy"
-                decoding="async"
-              />
+              <button
+                type="button"
+                className={`cr-service-choice ${servicioId === "consulta" ? "is-active" : ""}`}
+                onClick={() => elegirServicioPanel("consulta")}
+              >
+                <span className="cr-service-choice__head">
+                  <span className="cr-service-choice__emoji" aria-hidden="true">🩺</span>
+                  <span className="cr-service-choice__tag">Consulta médica</span>
+                </span>
+                <strong className="cr-service-choice__title">Consulta Oftalmológica</strong>
+                <span className="cr-service-choice__desc">Evaluación médica integral de salud ocular.</span>
+                <span className="cr-service-choice__meta">
+                  <span>⏱️ 30 minutos</span>
+                  <span>👤 Oftalmólogo</span>
+                </span>
+                <span className="cr-service-choice__price">Valor: $50</span>
+                <span className="cr-service-choice__note">Solo en Lomas Visión (24 de Mayo)</span>
+              </button>
+
+              <div className="cr-service-choice cr-service-choice--tracking">
+                <span className="cr-service-choice__head">
+                  <span className="cr-service-choice__emoji" aria-hidden="true">📦</span>
+                  <span className="cr-service-choice__tag">Seguimiento</span>
+                </span>
+                <strong className="cr-service-choice__title">¿Ya solicitaste tus lentes?</strong>
+                <span className="cr-service-choice__desc">Consulta el estado de tu pedido y verifica si ya están listos para entrega.</span>
+                <a
+                  href={waLink("Hola Óptica Loja, quisiera consultar si mis lentes ya están listos. Están a nombre de: ")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar estado aquí →
+                </a>
+              </div>
             </div>
           </div>
 
           {/* ──── COLUMNA 2 (DERECHA): Selector Directo del Paso 1 (3 Sedes con Foto) ──── */}
           <div className="cr-col-booking">
-            <div className="cr-booking-card">
+            <div className="cr-booking-card" ref={bookingCardRef}>
               {/* Stepper visual de 5 pasos */}
               <ol className="cr-inline-stepper" aria-label="Progreso de agendamiento">
                 {[
@@ -562,26 +701,36 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
               <div className="cr-inline-local-list" role="radiogroup" aria-label="Sede de atención">
                 {LOCALES.map((l, idx) => {
                   const isSelected = localId === l.id;
+                  const bloqueada = servicioId === "consulta" && l.id !== "24demayo";
                   return (
                     <div
                       key={l.id}
                       role="radio"
                       aria-checked={isSelected}
-                      tabIndex={0}
+                      aria-disabled={bloqueada}
+                      tabIndex={bloqueada ? -1 : 0}
                       onClick={() => {
+                        if (bloqueada) {
+                          setErrorPaso("La consulta oftalmológica solo está disponible en Lomas Visión (24 de Mayo).");
+                          return;
+                        }
                         setLocalId(l.id);
                         setErrorPaso("");
                       }}
                       onKeyDown={(e) => {
                         if (e.key === " " || e.key === "Enter") {
                           e.preventDefault();
+                          if (bloqueada) {
+                            setErrorPaso("La consulta oftalmológica solo está disponible en Lomas Visión (24 de Mayo).");
+                            return;
+                          }
                           setLocalId(l.id);
                           setErrorPaso("");
                         }
                       }}
                       className={`cr-inline-local-row ${isSelected ? "is-selected" : ""} ${
                         l.proximamente ? "is-coming-soon" : ""
-                      }`}
+                      } ${bloqueada ? "is-blocked" : ""}`}
                     >
                       {/* Indicador de Radio */}
                       <span className="cr-inline-radio" aria-hidden="true">
@@ -607,6 +756,9 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                           </strong>
                           {l.proximamente && (
                             <span className="cr-badge-proximamente">Próximamente</span>
+                          )}
+                          {bloqueada && (
+                            <span className="cr-badge-solo-lomas">Solo Lomas Visión</span>
                           )}
                         </div>
                         <p className="cr-inline-local-ref">{l.referencia}</p>
@@ -765,16 +917,24 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                     <div className="cr-opciones-local">
                       {LOCALES.map((l, idx) => {
                         const isSelected = localId === l.id;
+                        const bloqueada = servicioId === "consulta" && l.id !== "24demayo";
                         return (
                           <label
                             key={l.id}
-                            className={`cr-opcion-local-card ${isSelected ? "cr-opcion-local-card--active" : ""} ${l.proximamente ? "cr-opcion-local-card--coming-soon" : ""}`}
+                            className={`cr-opcion-local-card ${isSelected ? "cr-opcion-local-card--active" : ""} ${l.proximamente ? "cr-opcion-local-card--coming-soon" : ""} ${bloqueada ? "cr-opcion-local-card--blocked" : ""}`}
+                            onClick={(e) => {
+                              if (bloqueada) {
+                                e.preventDefault();
+                                setErrorPaso("La consulta oftalmológica solo está disponible en Lomas Visión (24 de Mayo).");
+                              }
+                            }}
                           >
                             <input
                               type="radio"
                               name="local_sel"
                               value={l.id}
                               checked={isSelected}
+                              disabled={bloqueada}
                               onChange={() => {
                                 setLocalId(l.id);
                                 setErrorPaso("");
@@ -798,6 +958,9 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                                 <strong className="cr-local-card-title">{l.nombre}</strong>
                                 {l.proximamente && (
                                   <span className="cr-badge-proximamente">Próximamente</span>
+                                )}
+                                {bloqueada && (
+                                  <span className="cr-badge-solo-lomas">Solo Lomas Visión</span>
                                 )}
                               </div>
                               <p className="cr-local-card-desc">{l.referencia}</p>
@@ -852,10 +1015,7 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                               name="servicio_sel"
                               value={s.id}
                               checked={isSelected}
-                              onChange={() => {
-                                setServicioId(s.id);
-                                setErrorPaso("");
-                              }}
+                              onChange={() => cambiarServicio(s.id)}
                               className="sr-only"
                             />
                             <div className="cr-servicio-card-icon" aria-hidden="true">
@@ -878,6 +1038,56 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                         );
                       })}
                     </div>
+
+                    {servicioId === "examen" && (
+                      <div className="cr-especialista-block">
+                        <span className="cr-group-label">Especialista asignado</span>
+                        <div className="cr-especialista-fixed">
+                          <span aria-hidden="true">👤</span>
+                          <strong>Mgtr. Fernando Lomas</strong>
+                          <span>· Optometría</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {servicioId === "consulta" && (
+                      <div className="cr-especialista-block">
+                        <span className="cr-group-label">Elige al oftalmólogo</span>
+                        <div className="cr-especialistas-grid">
+                          {especialistasDelServicio.map((e) => {
+                            const isSelected = especialistaId === e.id;
+                            return (
+                              <label
+                                key={e.id}
+                                className={`cr-especialista-card ${isSelected ? "is-selected" : ""}`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="especialista_sel"
+                                  value={e.id}
+                                  checked={isSelected}
+                                  onChange={() => {
+                                    setEspecialistaId(e.id);
+                                    setErrorPaso("");
+                                  }}
+                                  className="sr-only"
+                                />
+                                <strong>{e.nombre}</strong>
+                                <small>
+                                  {e.area}
+                                  {e.horario ? ` · ${e.horario}` : ""}
+                                </small>
+                              </label>
+                            );
+                          })}
+                        </div>
+                        {especialistaId === "victor" && (
+                          <p className="cr-especialista-hint">
+                            El Dr. Víctor Lomas atiende solo de lunes a viernes, de 16:30 a 19:00.
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     <div className="cr-wizard-footer cr-wizard-footer--between">
                       <button
@@ -1066,7 +1276,7 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                     <div className="cr-field-group">
                       <label className="cr-group-label">¿Usas lentes actualmente?</label>
                       <div className="cr-chips-row">
-                        {["Sí, de medida", "Sí, de contacto", "No uso lentes"].map((opt) => (
+                        {["Sí, de armazón", "Sí, de contacto", "No uso lentes"].map((opt) => (
                           <label
                             key={opt}
                             className={`cr-chip-btn ${usaLentes === opt ? "is-selected" : ""}`}
@@ -1198,7 +1408,16 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                     </div>
 
                     {/* Selección de Turno de 30 minutos o Aviso de Domingo */}
-                    {diaObj.esDomingo ? (
+                    {victorFueraDeHorario ? (
+                      <div className="cr-aviso-domingo" style={{ background: "#eff6ff", borderColor: "#bfdbfe" }}>
+                        <strong className="cr-aviso-domingo-title" style={{ color: "#1e40af" }}>
+                          🩺 El Dr. Víctor Lomas atiende de lunes a viernes
+                        </strong>
+                        <p className="cr-aviso-domingo-desc" style={{ color: "#1d4ed8" }}>
+                          Su horario es de 16:30 a 19:00. Elige un día entre semana o cambia de especialista en el paso anterior.
+                        </p>
+                      </div>
+                    ) : diaObj.esDomingo ? (
                       <div className="cr-aviso-domingo">
                         <strong className="cr-aviso-domingo-title">
                           👓 Atención los domingos (Cerrado en sede física)
@@ -1256,7 +1475,13 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                         onClick={avanzarPaso}
                       >
                         <span>
-                          {diaObj.esDomingo ? "Consultar urgencia por WhatsApp →" : "Siguiente: Revisar cita →"}
+                          {victorFueraDeHorario
+                            ? "Elige otro día →"
+                            : diaObj.esDomingo
+                              ? "Consultar urgencia por WhatsApp →"
+                              : horariosDisponibles.length === 0
+                                ? "Elige otra fecha →"
+                                : "Siguiente: Revisar cita →"}
                         </span>
                       </button>
                     </div>
@@ -1301,6 +1526,16 @@ export function CitaRapidaSection({ modalOnly = false }: { modalOnly?: boolean }
                           <strong>{servicioElegido.titulo}</strong>
                         </dd>
                       </div>
+
+                      {especialistaElegido && (
+                        <div className="cr-resumen-row">
+                          <dt>Especialista</dt>
+                          <dd>
+                            <strong>{especialistaElegido.nombre}</strong>
+                            {especialistaElegido.horario ? ` — ${especialistaElegido.horario}` : ""}
+                          </dd>
+                        </div>
+                      )}
 
                       <div className="cr-resumen-row">
                         <dt>Valor</dt>

@@ -70,7 +70,7 @@ export const site = {
 };
 
 export const waLink = (text: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  `https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent(text)}`;
 
 export const navGroups = [
   {

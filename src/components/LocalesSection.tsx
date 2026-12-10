@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /* ─────────────────────────────────────────────
    TIPOS
@@ -26,6 +26,8 @@ export interface LocalInfo {
   horarioSabado: string;
   gmapsUrl: string;
   waMensaje: string;
+  /** WhatsApp propio de la sede (si no se define, usa el principal). */
+  whatsapp?: string;
   esProximo?: boolean;
 }
 
@@ -41,7 +43,7 @@ const LOCALES_LISTA: LocalInfo[] = [
     nombre: "10 de Agosto (Matriz)",
     tituloLista: "10 de Agosto (Sede Central)",
     direccion: "Calle 10 de Agosto, entre Olmedo y Juan José Peña",
-    referencia: "Frente a Farmacias Económicas, en la tradicional calle óptica de Loja",
+    referencia: "Frente a Brasa y Leña, en la tradicional calle óptica de Loja",
     imagen: "/home/local-matriz-10-agosto.webp",
     imagenAlt: "Fachada y local central de Óptica Loja en la calle 10 de Agosto",
     pinLeft: "34%",
@@ -53,7 +55,7 @@ const LOCALES_LISTA: LocalInfo[] = [
     gmapsUrl:
       "https://maps.app.goo.gl/auvJga39Z6uuZjGU7",
     waMensaje:
-      "Hola Óptica Loja 👋 Deseo agendar una cita o consultar sobre la Sede Matriz en la 10 de Agosto.",
+      "Hola Óptica Loja, deseo agendar una cita o consultar sobre la Sede Matriz en la 10 de Agosto.",
   },
   {
     id: "sucursal-24-mayo",
@@ -75,7 +77,8 @@ const LOCALES_LISTA: LocalInfo[] = [
     gmapsUrl:
       "https://maps.app.goo.gl/13qziwxprYgy7VVr5",
     waMensaje:
-      "Hola Óptica Loja 👋 Me comunico por la Sucursal Lomas Visión en la 24 de Mayo y Eguiguren.",
+      "Hola Óptica Loja, me comunico por la Sucursal Lomas Visión en la 24 de Mayo y Eguiguren.",
+    whatsapp: "593987901678",
   },
   {
     id: "sucursal-nueva-centro",
@@ -97,10 +100,16 @@ const LOCALES_LISTA: LocalInfo[] = [
     gmapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Optica+Loja+Ecuador",
     waMensaje:
-      "Hola Óptica Loja 👋 Quisiera información sobre la apertura de su nueva sucursal en el centro.",
+      "Hola Óptica Loja, quisiera información sobre la apertura de su nueva sucursal en el centro.",
     esProximo: true,
   },
 ];
+
+// Cada sede usa su propio WhatsApp si lo tiene; si no, el principal.
+function waLinkParaLocal(local: LocalInfo) {
+  const numero = local.whatsapp || site.whatsapp;
+  return `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(local.waMensaje)}`;
+}
 
 /* ─────────────────────────────────────────────
    COMPONENTE PRINCIPAL
@@ -458,7 +467,7 @@ export function LocalesSection() {
                               </svg>
                             </a>
                             <a
-                              href={waLink(local.waMensaje)}
+                              href={waLinkParaLocal(local)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="opti-local-btn opti-local-btn--wa"
@@ -471,7 +480,7 @@ export function LocalesSection() {
                           </>
                         ) : (
                           <a
-                            href={waLink(local.waMensaje)}
+                            href={waLinkParaLocal(local)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="opti-local-btn opti-local-btn--wa-full"

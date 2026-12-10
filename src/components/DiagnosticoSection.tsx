@@ -519,9 +519,7 @@ export function DiagnosticoSection() {
         <div className="diag-bottom-strip" data-reveal="up">
           <div className="diag-bottom-strip__text">
             <strong>¿No tienes claro cuál examen necesitas?</strong>
-            <span>
-              En tu consulta inicial de optometría ($15 o gratis con lentes) el especialista evalúa tu visión e indica con precisión si requieres algún estudio adicional.
-            </span>
+            <span>Te orientamos para elegir el examen adecuado según tus síntomas.</span>
           </div>
           <a
             className="diag-bottom-strip__link"

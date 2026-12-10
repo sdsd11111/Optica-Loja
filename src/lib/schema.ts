@@ -11,7 +11,8 @@ export function orgSchema() {
     "@id": `${site.url}/#negocio`,
     name: site.name,
     description:
-      "Óptica y centro de diagnóstico visual en Loja, Ecuador. Lentes ZEISS, examen visual, terapia visual para estrabismo y atención oftalmológica.",
+      "La mejor óptica de Loja, Ecuador. Lentes ZEISS, examen visual, terapia visual para estrabismo y atención oftalmológica.",
+    slogan: "La mejor óptica de Loja",
     url: site.url,
     image: `${site.url}/og.png`,
     logo: `${site.url}/logo-optica-oficial.png`,

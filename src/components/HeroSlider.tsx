@@ -43,8 +43,6 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { waLink } from "@/lib/site";
-import { scrollToNextSection } from "@/lib/scrollToNextSection";
-import { ScrollArrows } from "./ScrollArrows";
 
 /* ── Tipado del slide ─────────────────────────────────────────────────── */
 interface SlideData {
@@ -79,13 +77,15 @@ interface SlideData {
 /* ── Configuración de slides ─────────────────────────────────────────── */
 const SLIDES: SlideData[] = [
   {
-    image: "/images/Home/hero-1-desktop-1920x750.webp",
-    imageSmall: "/images/Home/hero-1-desktop-1280.webp",
+    // Fachada panorámica de la matriz (10 de Agosto). Imagen optimizada para
+    // el hero a ancho completo: 1920×800 y 1280×534.
+    image: "/images/Home/hero-desktop/hero-1-1920.webp",
+    imageSmall: "/images/Home/hero-desktop/hero-1-1280.webp",
     mobileImage: "/images/Home/hero-1-mobile-1080x1200.webp",
     mobileImageSmall: "/images/Home/hero-1-mobile-540.webp",
-    focalDesktop: "center center",
+    focalDesktop: "0% center",
     focalMobile: "center center",
-    imageAlt: "Examen visual computarizado en Óptica Loja",
+    imageAlt: "Fachada de Óptica Loja matriz, calle 10 de Agosto, Loja",
     tag: "ZEISS VISION EXPERT · LOJA",
     title: "Tu visión\nes nuestra prioridad",
     subtitle: "Examen visual computarizado sin costo con la compra de tus lentes. Más de 25 años cuidando la salud visual de Loja.",
@@ -94,33 +94,19 @@ const SLIDES: SlideData[] = [
     align: "left",
   },
   {
-    image: "/images/Home/hero-2-desktop-1920x750.webp",
-    imageSmall: "/images/Home/hero-2-desktop-1280.webp",
+    // Fachada panorámica de la sede Lomas Visión, también a ancho completo.
+    image: "/images/Home/hero-desktop/hero-2-1920.webp",
+    imageSmall: "/images/Home/hero-desktop/hero-2-1280.webp",
     mobileImage: "/images/Home/hero-2-mobile-1080x1200.webp",
     mobileImageSmall: "/images/Home/hero-2-mobile-540.webp",
     focalDesktop: "center center",
     focalMobile: "center center",
-    imageAlt: "Lentes de precisión alemana ZEISS en Óptica Loja",
+    imageAlt: "Fachada de Óptica Loja Lomas Visión en Loja",
     tag: "TECNOLOGÍA ALEMANA",
     title: "Lunas ZEISS\nde precisión",
     subtitle: "Centro de Certificación ZEISS Vision Expert en Loja. Nitidez óptica de máxima calidad con garantía alemana.",
     ctaLabel: "Solicitar asesoría ZEISS",
     ctaHref: waLink("Hola Óptica Loja, quiero información sobre lentes ZEISS."),
-    align: "left",
-  },
-  {
-    image: "/images/Home/hero-3-desktop-1920x750.webp",
-    imageSmall: "/images/Home/hero-3-desktop-1280.webp",
-    mobileImage: "/images/Home/hero-3-mobile-1080x1200.webp",
-    mobileImageSmall: "/images/Home/hero-3-mobile-540.webp",
-    focalDesktop: "center center",
-    focalMobile: "center center",
-    imageAlt: "Armazones exclusivos y salud visual integral en Óptica Loja",
-    tag: "CALIDAD Y SALUD VISUAL",
-    title: "Armazones exclusivos\ny estilo visual",
-    subtitle: "Amplia variedad de monturas y lentes formulados para toda la familia con la garantía de más de 25 años.",
-    ctaLabel: "Conocer promociones",
-    ctaHref: waLink("Hola Óptica Loja, deseo información sobre armazones y promociones."),
     align: "left",
   },
 ];
@@ -132,7 +118,7 @@ export function HeroSlider() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  // Las slides 2 y 3 no se montan hasta después del LCP: así no compiten por
+  // La segunda slide no se monta hasta después del LCP: así no compite por
   // ancho de banda con la imagen principal (la que mide el LCP).
   const [extraSlidesReady, setExtraSlidesReady] = useState(false);
   const extraSlidesReadyRef = useRef(false);
@@ -180,7 +166,7 @@ export function HeroSlider() {
   /* La altura mínima del hero en móvil se resuelve con CSS (100dvh - 114px).
      Antes se fijaba por JavaScript después del montaje, lo que provocaba un
      segundo render y un re-layout completo de la página. */
-  /* Monta las slides 2 y 3 en cuanto el navegador registra el LCP.
+  /* Monta la segunda slide en cuanto el navegador registra el LCP.
      Si el observer no está disponible, se usa un respaldo corto. */
   useEffect(() => {
     let observer: PerformanceObserver | null = null;
@@ -301,18 +287,17 @@ export function HeroSlider() {
           </div>
 
           <div className="hs-split__content">
-            <div className="hs-split__brand-row hero-enter">
-              <span className="hs-split__badge">
-                <span className="dot-pulse" /> SALUD VISUAL &amp; TECNOLOGÍA ZEISS
-              </span>
-            </div>
-
-            <h1 className="hs-split__title hero-enter hero-enter-d1">
-              <span className="hs-split__title-brand">
-                Óptica Loja
-              </span>
+            <div className="hs-split__title hero-enter hero-enter-d1">
+              <h1 className="hs-split__title-brand">
+                LA MEJOR ÓPTICA DE LOJA
+              </h1>
+              <div className="hs-split__brand-row">
+                <span className="hs-split__badge">
+                  <span className="dot-pulse" /> SALUD VISUAL &amp; TECNOLOGÍA ZEISS
+                </span>
+              </div>
               <span className="hs-split__title-main">LO MEJOR PARA TUS OJOS</span>
-            </h1>
+            </div>
 
             <p className="hs-split__lead hero-enter hero-enter-d2">
               Centro oftalmológico, cirugía ocular y lentes alemanes ZEISS en Loja.
@@ -355,24 +340,6 @@ export function HeroSlider() {
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </button>
-
-              <a href="#catalogo" className="btn btn--outline hs__btn">
-                <span>Ver Servicios</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-              </a>
             </div>
 
             <div className="hs-split__bottom-row hero-enter hero-enter-d4">
@@ -414,7 +381,7 @@ export function HeroSlider() {
                   <img
                     src={s.image}
                     srcSet={s.imageSmall ? `${s.imageSmall} 1280w, ${s.image} 1920w` : undefined}
-                    sizes="(max-width: 768px) 100vw, 52vw"
+                    sizes="100vw"
                     alt={s.imageAlt}
                     className="hs-split__img"
                     style={{ objectPosition: s.focalDesktop || "center center" }}
@@ -460,18 +427,6 @@ export function HeroSlider() {
             ))}
           </div>
         </div>
-
-        {/* Escritorio: 3 flechas centradas, superpuestas arriba de la barra de confianza */}
-        <div className="hs-scroll-arrows-row">
-          <button
-            type="button"
-            className="hs-scroll-arrows-btn hs-scroll-arrows-btn--desktop"
-            onClick={scrollToNextSection}
-            aria-label="Ir a la siguiente sección"
-          >
-            <ScrollArrows variant="inline" />
-          </button>
-        </div>
       </div>
 
       {/* ── Barra Inferior de Confianza (3 columnas compactas en móvil y desktop) ── */}
@@ -494,7 +449,7 @@ export function HeroSlider() {
 
             <div className="hs-trust-item">
               <div className="hs-trust-icon hs-trust-icon--pin" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
               </div>
@@ -520,18 +475,6 @@ export function HeroSlider() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Móvil: 3 flechas repartidas debajo de la barra de confianza */}
-      <div className="hs-scroll-cue-band">
-        <button
-          type="button"
-          className="hs-scroll-arrows-btn hs-scroll-arrows-btn--band"
-          onClick={scrollToNextSection}
-          aria-label="Ir a la siguiente sección"
-        >
-          <ScrollArrows variant="band" />
-        </button>
       </div>
     </section>
   );

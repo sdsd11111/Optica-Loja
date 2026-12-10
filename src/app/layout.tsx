@@ -7,7 +7,6 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { CitaWidget } from "@/components/CitaWidget";
 import { CitaRapidaSection } from "@/components/CitaRapidaSection";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import { HeroScrollCue } from "@/components/HeroScrollCue";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { GlobalImageLightbox } from "@/components/GlobalImageLightbox";
@@ -165,7 +164,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CitaWidget />
           <CitaRapidaSection modalOnly />
           <MobileActionBar />
-          <HeroScrollCue />
           <JsonLd data={orgSchema()} />
           <ScrollReveal />
           <GlobalImageLightbox />

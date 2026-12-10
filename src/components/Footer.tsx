@@ -83,7 +83,7 @@ export function Footer() {
 
               {/* WhatsApp Oficial */}
               <a
-                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Óptica Loja 👋 Deseo información y agendar una cita.")}`}
+                href={`https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent("Hola Óptica Loja 👋 Deseo información y agendar una cita.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Escribir por WhatsApp a Óptica Loja (se abre en nueva pestaña)"

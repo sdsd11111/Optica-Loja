@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const SUCURSALES = [
   {
@@ -14,6 +15,7 @@ const SUCURSALES = [
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.4!2d-79.2042!3d-3.9985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cb3a5a8a3d1a4f%3A0x1!2sOptica+Loja+10+de+Agosto!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec",
     mapsQuery: "Optica+Loja+Calle+10+de+Agosto+Loja+Ecuador",
     proximamente: false,
+    whatsapp: undefined,
   },
   {
     id: "24mayo",
@@ -25,6 +27,7 @@ const SUCURSALES = [
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.5!2d-79.2010!3d-3.9960!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cb3a5b1234abcd%3A0x2!2sOptica+Lomas+Vision+24+de+Mayo+Loja!5e0!3m2!1ses!2sec!4v1700000000001!5m2!1ses!2sec",
     mapsQuery: "Lomas+Vision+Jose+Antonio+Eguiguren+24+de+Mayo+Loja+Ecuador",
     proximamente: false,
+    whatsapp: "593987901678",
   },
   {
     id: "centro",
@@ -35,6 +38,7 @@ const SUCURSALES = [
     embedUrl: null,
     mapsQuery: null,
     proximamente: true,
+    whatsapp: undefined,
   },
 ];
 
@@ -116,7 +120,8 @@ export function CitaWidget() {
     e.preventDefault();
     const sucursal = SUCURSALES.find((s) => s.id === tabActivo)!;
     const msg = `Hola Óptica Loja, soy ${formData.nombre}. Quiero agendar una cita para: ${formData.servicio}. Sede de preferencia: ${sucursal.label}. Mi teléfono: ${formData.telefono}`;
-    window.open(waLink(msg), "_blank");
+    const numero = sucursal.whatsapp || site.whatsapp;
+    window.open(`https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(msg)}`, "_blank");
     handleCloseModal();
   }
 
@@ -292,10 +297,7 @@ export function CitaWidget() {
                 </div>
 
                 <button type="submit" className="cita-modal-submit-btn">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                    <path d="M8 12h.01M12 12h.01M16 12h.01" strokeWidth="3" />
-                  </svg>
+                  <WhatsAppIcon size={20} />
                   {sucursalActiva.proximamente
                     ? "Consultar por WhatsApp"
                     : "Confirmar cita por WhatsApp"}
