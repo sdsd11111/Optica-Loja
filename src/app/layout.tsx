@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -14,20 +15,8 @@ import { LightboxProvider } from "@/components/LightboxModal";
 import { orgSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
-// Tipografía Sans Serif de élite: Geist para display/títulos/métricas e Inter para cuerpo
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
+// Tipografía local: Geist Sans (display) e Inter Variable (cuerpo).
+// Así el build no depende de descargar fuentes desde Google Fonts.
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -141,7 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es-EC"
-      className={`${geistSans.variable} ${inter.variable}`}
+      className={`${GeistSans.variable}`}
       style={{ backgroundColor: "#f8fbfe", colorScheme: "light" }}
       suppressHydrationWarning
     >

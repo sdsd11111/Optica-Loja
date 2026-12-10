@@ -28,6 +28,9 @@
   --coral-soft: #fff1ec;
   --line: #cce8f6;                /* Borde turquesa sutil */
   --wrap: 1180px;
+  /* Tipografía local (sin dependencia de Google Fonts en el build) */
+  --font-display: var(--font-geist-sans, "Geist"), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 *,
